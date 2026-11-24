@@ -1,0 +1,89 @@
+# Site Guerreiros do Monte: especificação do MVP
+
+## Contexto
+- Clube de Desbravadores Guerreiros do Monte, em Machado Mineiro (distrito de Águas Vermelhas/MG), Associação Mineira Leste (USeB). Público de 10 a 15 anos. Reuniões aos domingos, das 8h30 às 11h.
+- O clube é 5 estrelas e tem cadastro atualizado no SGC e no clubes.adventistas.org.
+- Autor: Vitor, estudante de ADS na FIAP, aprendendo Next.js, React e TypeScript. JavaScript e front-end são território novo para ele.
+- Objetivos: requisito acadêmico e portfólio no GitHub. O site é uma versão de demonstração apresentada à diretoria. Se for aprovado, vira o site oficial do clube.
+- Repositório no GitHub pessoal do Vitor (vitorrodrigues-dev).
+
+## Decisões fechadas
+- Next.js (App Router) + TypeScript + Tailwind v4, com `output: 'export'` (site estático, sem back-end no MVP).
+- Conteúdo em MDX/JSON no repositório, validado com zod. Sem CMS no MVP.
+- Imagens pré-otimizadas por script com sharp (480/960/1600, AVIF + WebP, sem EXIF/GPS) e um `manifest.json` com largura, altura e blur. `images.unoptimized: true`.
+- Hospedagem na Vercel Hobby. O site deve continuar exportável, para migrar para Cloudflare Pages ou GitHub Pages se preciso.
+- Contato no MVP: botão de WhatsApp (`wa.me`) com o número do Vitor, só para demonstração. O número fica em variável de ambiente (`NEXT_PUBLIC_WHATSAPP`), em `.env.local` (fora do Git) e nas env vars da Vercel. Nunca hardcoded e nunca commitado. Se aprovado, troca para o número do diretor sem mexer no código.
+- "Encontre um clube" aponta para clubes.adventistas.org. A página do próprio clube no portal entra como link em "Sobre".
+- O brasão próprio do clube é o elemento principal. Emblema oficial dos Desbravadores só no rodapé; sai se a AML não autorizar.
+- Fase 2: formulário (Server Action + Resend + Turnstile, sem banco), Keystatic e domínio próprio.
+
+## Modo demonstração (até a diretoria aprovar)
+- Flag `NEXT_PUBLIC_SITE_MODE=demo`. Enquanto estiver em demo, o site inteiro fica `noindex` e o robots bloqueia tudo.
+- Faixa discreta no topo: "Versão de demonstração".
+- Ao aprovar, troca para `production` e o site passa a ser indexado.
+
+## Rotas
+- `/`: hero com brasão, o que é o clube, local e horário, CTA de WhatsApp e link "Encontre um clube".
+- `/sobre`: o clube e o que são os Desbravadores, com as classes por idade (Amigo a Guia) e o selo de clube 5 estrelas.
+- `/historia`: uma linha do tempo única que intercala os marcos dos Desbravadores e os do clube (ver abaixo).
+- `/galeria`: 12 a 24 fotos de grupo, curadas, com lightbox em `<dialog>` nativo. Sempre `noindex`.
+- `/participe`: como participar, FAQ para pais (idade, custo, uniforme, segurança, religião) e link para o mapa (sem iframe).
+- `/privacidade`: política curta e canal para pedir a remoção de uma foto.
+
+## Linha do tempo (conteúdo)
+- 1950: o Clube de Desbravadores é oficializado mundialmente pela Associação Geral.
+- 1955: primeiro clube sul-americano, em 4 de abril, na igreja de Miraflores, em Lima (Peru).
+- 1959: os primeiros clubes do Brasil surgem em Santa Catarina e em São Paulo. Não usar "o primeiro".
+- 27/02/2016: fundação dos Guerreiros do Monte na IASD de Machado Mineiro, com apoio inicial do Clube Anjos da Fronteira (Divisa Alegre).
+- Jan/2017: o clube retoma as atividades com apoio dos Calebes de Lenço.
+- 29/06/2019: primeira uniformização, com batismo de desbravadores e presença do Clube Anjos da Fronteira e do pastor departamental de Desbravadores da AML, Agton Alves.
+- Hoje: clube 5 estrelas na Associação Mineira Leste.
+
+Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na igreja podem entrar.
+
+## Regras inegociáveis (fotos de menores)
+- Só fotos de grupo. Nenhuma foto individual de criança ou adolescente.
+- A autorização de imagem do clube cobre o Instagram. A extensão para o site é confirmada com a diretoria na apresentação. Se não houver autorização, as fotos saem.
+- Fotos originais nunca vão para o repositório. Só as versões processadas pelo script.
+- Nenhum nome de criança no `alt`, em legenda, em nome de arquivo ou em metadado. O `alt` descreve a cena.
+- Nada de foto de pessoas na imagem OG: só o brasão.
+- A galeria fica sempre fora do índice: `noindex`, `Disallow` no robots e `X-Robots-Tag`.
+
+## SEO
+- Template de título: `%s | Guerreiros do Monte – Desbravadores de Machado Mineiro`. Sempre citar Machado Mineiro, porque existem outros clubes com o mesmo nome.
+- `metadata` com `metadataBase`, Open Graph, `twitter: summary_large_image` e `canonical`.
+- Imagem OG gerada com `app/opengraph-image.tsx` (`next/og`): card verde e preto com o brasão.
+- `app/sitemap.ts` e `app/robots.ts`, os dois respeitando o modo demo.
+- JSON-LD `Organization`/`NGO` com `foundingDate` 2016-02-27, `parentOrganization` (AML), `sameAs` (Instagram) e `addressLocality` "Machado Mineiro". Nunca `LocalBusiness`.
+- Compartilhamento com `navigator.share`, com fallback para `wa.me/?text=` e "copiar link". Nenhum widget de terceiros.
+
+## Design
+- Fundo `#0B0F0C`, texto `#F5F5F0`, superfície `#14532D`, acento `#4ADE80`, CTA `#FACC15` com texto preto.
+- Não usar `#008000` como texto sobre preto: o contraste reprova no AA.
+- Fontes via `next/font`: Inter ou Source Sans 3 no corpo, Barlow Condensed nos títulos. Corpo com 16 a 18px e `line-height` 1,6.
+- Transições de 150 a 250 ms em `opacity`/`transform`, respeitando `prefers-reduced-motion`. Cantos `rounded-xl`, espaçamento generoso.
+- Diagonais e silhueta da montanha do brasão como elemento gráfico entre seções. Nada de kit de UI pronto.
+- Mobile-first. Meta: Lighthouse ≥ 95 e zero erro no axe.
+
+## Como trabalhar comigo (regras para o assistente)
+- Uma etapa por vez, com um commit no fim de cada uma.
+- Antes de gerar código, explique em poucas linhas o que vai fazer e por quê.
+- Prefira Server Components. Use `'use client'` só onde há interação (lightbox, botão de compartilhar) e justifique cada uso.
+- Código legível acima de código esperto, com nomes explícitos e sem abstração antecipada.
+- No fim de cada etapa, liste 2 ou 3 conceitos que o Vitor precisa saber explicar numa entrevista.
+- Na etapa 5 (script sharp) e na etapa 6 (metadata/SEO), o Vitor escreve o código e o assistente revisa.
+
+## Etapas
+1. Scaffold (`create-next-app` com TS, Tailwind e App Router), `output: 'export'`, ESLint, `.env.example` e repositório no GitHub.
+2. Tokens de design, fontes, layout, header/nav mobile, footer e faixa de demo.
+3. Home.
+4. `/sobre`, `/historia` e `/participe`, com conteúdo em MDX/JSON + zod.
+5. Script sharp, manifest e `/galeria` com `<dialog>`.
+6. SEO: metadata, OG, sitemap, robots e JSON-LD, todos respeitando o modo demo.
+7. `/privacidade`, revisão de acessibilidade e Lighthouse.
+8. Deploy na Vercel e README com "como trocar horário, número e fotos".
+
+## Pendências
+- Brasão em alta resolução: o ideal é o arquivo original de quem desenhou. Se só houver foto, vetorizar antes de usar.
+- Na apresentação à diretoria: estender a autorização de imagem para o site, decidir o número de WhatsApp oficial e saber se a AML autoriza o emblema.
+- Confirmar o que é "clube remanescente" no registro da uniformização de 2019.
