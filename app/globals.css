@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens de design. Cada --color-X vira utilities como bg-X, text-X e border-X. */
+@theme {
+  /* Remove a paleta padrão do Tailwind: só existem as cores do projeto.
+     Evita, por exemplo, text-green-700 (perto do #008000, que reprova no AA sobre preto). */
+  --color-*: initial;
+
+  --color-background: #0B0F0C;
+  --color-foreground: #F5F5F0;
+  --color-foreground-muted: #C9D1CA; /* texto secundário: 12,37:1 sobre o fundo */
+  --color-surface: #14532D;
+  --color-accent: #4ADE80;
+  --color-cta: #FACC15;
+  --color-cta-foreground: #000000;
+  --color-border: #4B6B53; /* 3,24:1 sobre o fundo; usar só sobre --color-background */
 }
 
+/* Fontes: as variáveis --font-source-sans-3 e --font-barlow-condensed vêm do next/font
+   (classe aplicada no <html> pelo layout). "inline" faz a utility usar o var() direto,
+   já que o valor aqui é outra variável e não um valor fixo. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-source-sans-3);
+  --font-display: var(--font-barlow-condensed);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* 18px a partir de 48rem, o mesmo ponto do breakpoint md. */
+  @media (width >= 48rem) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Quem pede menos movimento no sistema não vê transições nem animações. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

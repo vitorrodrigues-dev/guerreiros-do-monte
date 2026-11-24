@@ -13,6 +13,7 @@
 - Imagens pré-otimizadas por script com sharp (480/960/1600, AVIF + WebP, sem EXIF/GPS) e um `manifest.json` com largura, altura e blur. `images.unoptimized: true`.
 - Hospedagem na Vercel Hobby. O site deve continuar exportável, para migrar para Cloudflare Pages ou GitHub Pages se preciso.
 - Contato no MVP: botão de WhatsApp (`wa.me`) com o número do Vitor, só para demonstração. O número fica em variável de ambiente (`NEXT_PUBLIC_WHATSAPP`), em `.env.local` (fora do Git) e nas env vars da Vercel. Nunca hardcoded e nunca commitado. Se aprovado, troca para o número do diretor sem mexer no código.
+- `.env.example` só com placeholders; nunca copiar de `.env.local`.
 - "Encontre um clube" aponta para clubes.adventistas.org. A página do próprio clube no portal entra como link em "Sobre".
 - O brasão próprio do clube é o elemento principal. Emblema oficial dos Desbravadores só no rodapé; sai se a AML não autorizar.
 - Fase 2: formulário (Server Action + Resend + Turnstile, sem banco), Keystatic e domínio próprio.
