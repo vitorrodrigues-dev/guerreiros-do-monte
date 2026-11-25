@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { mainNavigationLinks } from "@/lib/navigation";
+import { findAClubUrl, mainNavigationLinks } from "@/lib/navigation";
 
 // Calculado uma vez, quando o módulo roda no build (site estático): é o ano do build.
 const buildYear = new Date().getFullYear();
@@ -51,7 +51,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 pb-10 text-sm text-foreground-muted">
         <p>
           <a
-            href="https://clubes.adventistas.org"
+            href={findAClubUrl}
             className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4"
           >
             Encontre um clube

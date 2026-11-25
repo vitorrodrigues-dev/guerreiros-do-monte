@@ -7,3 +7,6 @@ export const mainNavigationLinks = [
   { href: "/galeria", label: "Galeria" },
   { href: "/participe", label: "Participe" },
 ];
+
+// Link "Encontre um clube" (portal oficial dos clubes). Usado pelo footer e pela Home.
+export const findAClubUrl = "https://clubes.adventistas.org";
