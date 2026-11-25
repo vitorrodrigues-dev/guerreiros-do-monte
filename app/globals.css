@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Tokens de design. Cada --color-X vira utilities como bg-X, text-X e border-X. */
+/* Tokens de design. Cada --color-X vira utilities como bg-X, text-X, border-X e fill-X. */
 @theme {
   /* Remove a paleta padrão do Tailwind: só existem as cores do projeto.
      Evita, por exemplo, text-green-700 (perto do #008000, que reprova no AA sobre preto). */
@@ -14,14 +14,91 @@
   --color-cta: #FACC15;
   --color-cta-foreground: #000000;
   --color-border: #4B6B53; /* 3,24:1 sobre o fundo; usar só sobre --color-background */
+
+  /* Etapa 3.5: visual de acampamento (mockup em design-ref/home-acampamento.html). */
+  /* Laranja do brasão. Texto pequeno só sobre background (8,41:1), background-raised (7,88:1)
+     e as montanhas do hero (≥ 5,95:1). Sobre surface (3,97:1) só texto grande. Sobre paper
+     (1,94:1) nunca. */
+  --color-ember: #F7931E;
+  --color-paper: #F2EBDD; /* fundo claro da faixa do tripé e moldura das polaroides */
+  --color-paper-foreground: #2B3A2F; /* texto corrido sobre paper: 10,12:1 */
+  --color-background-raised: #101812; /* faixa "O que rola no clube" */
+  --color-line: #1F2B23; /* linhas finas decorativas e listras do espaço de foto */
+  --color-mountain-far: #0F2417; /* montanha do fundo, no hero */
+  --color-mountain-mid: #12341F; /* montanha do meio, no hero */
+
+  /* Tamanhos dos títulos grandes. O valor do meio soma rem + vw: a parte em rem cresce com o
+     zoom do navegador (WCAG 1.4.4) e a parte em vw acompanha a largura da tela.
+     vw aqui é só tamanho de fonte, nunca largura de elemento. */
+  --text-hero: clamp(3.625rem, 1.5rem + 10vw, 8.75rem);
+  --text-hero--line-height: 0.95;
+  --text-section: clamp(2.75rem, 1.25rem + 6.5vw, 5.25rem);
+  --text-section--line-height: 0.95;
+  --text-closing: clamp(3rem, 1.25rem + 7.5vw, 6rem);
+  --text-closing--line-height: 0.95;
+
+  /* Animações contínuas. Na marcação, sempre com motion-safe:, que só vale com
+     prefers-reduced-motion: no-preference. */
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite alternate;
+  --animate-campfire: campfire 2.6s ease-in-out infinite alternate;
+
+  /* Estrela piscando: vai quase sumindo e volta (alternate). */
+  @keyframes twinkle {
+    to {
+      opacity: 0.12;
+    }
+  }
+
+  /* Brilho da fogueira: respira de leve, em tamanho e intensidade. */
+  @keyframes campfire {
+    0% {
+      opacity: 0.8;
+      transform: scale(0.98);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+    100% {
+      opacity: 0.85;
+      transform: scale(1);
+    }
+  }
 }
 
-/* Fontes: as variáveis --font-source-sans-3 e --font-barlow-condensed vêm do next/font
-   (classe aplicada no <html> pelo layout). "inline" faz a utility usar o var() direto,
-   já que o valor aqui é outra variável e não um valor fixo. */
+/* Fontes: as variáveis --font-* vêm do next/font (classe aplicada no <html> pelo layout).
+   "inline" faz a utility usar o var() direto, já que o valor aqui é outra variável. */
 @theme inline {
   --font-sans: var(--font-source-sans-3);
   --font-display: var(--font-barlow-condensed);
+  --font-stencil: var(--font-saira-stencil); /* só rótulos curtos */
+}
+
+/* Rótulo curto em estêncil (Saira Stencil), em caixa alta. Nunca para texto corrido. */
+@utility label-stencil {
+  @apply font-stencil font-normal tracking-[0.06em] uppercase;
+}
+
+/* Brilho de fogueira atrás do brasão: gradiente radial com o laranja do brasão.
+   Passa um pouco das bordas do brasão de propósito; o hero corta o excesso (overflow-hidden). */
+@utility campfire-glow {
+  position: absolute;
+  inset: -22% -18% -30%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-ember) 40%, transparent),
+    color-mix(in srgb, var(--color-ember) 10%, transparent) 55%,
+    transparent
+  );
+}
+
+/* Listras do espaço reservado para foto (a polaroide ainda sem foto). */
+@utility photo-placeholder {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-line) 0 12px,
+    var(--color-background-raised) 12px 24px
+  );
 }
 
 @layer base {
@@ -53,6 +130,27 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+}
+
+/* Entrada ao rolar: o elemento sobe e aparece quando entra na tela.
+   Só com movimento permitido e só em navegador que entende animation-timeline.
+   Nos outros casos a classe não faz nada e o conteúdo já aparece parado e visível. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      /* O atalho "animation" zera o animation-timeline, por isso ele vem antes. */
+      animation: reveal-on-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes reveal-on-scroll {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
 }
 

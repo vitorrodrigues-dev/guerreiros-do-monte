@@ -12,6 +12,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { mainNavigationLinks } from "@/lib/navigation";
 
+// Destaque do "Participe" no desktop: borda e texto amarelos, como no mockup da etapa 3.5.
+// Só aparência: no mobile o link fica igual aos outros e o comportamento do menu não muda.
+const participeHighlightClassName =
+  "md:border-2 md:border-cta md:px-4.5 md:font-semibold md:text-cta";
+
 export function MainMenu() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -82,7 +87,7 @@ export function MainMenu() {
               href={link.href}
               onClick={() => setIsMenuOpen(false)}
               aria-current={pathname === link.href ? "page" : undefined}
-              className="flex min-h-11 items-center rounded-xl px-3 underline-offset-4 hover:underline aria-[current=page]:text-accent aria-[current=page]:underline"
+              className={`flex min-h-11 items-center rounded-xl px-3 underline-offset-4 hover:underline aria-[current=page]:text-accent aria-[current=page]:underline ${link.href === "/participe" ? participeHighlightClassName : ""}`}
             >
               {link.label}
             </Link>

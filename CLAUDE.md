@@ -59,12 +59,16 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 - Compartilhamento com `navigator.share`, com fallback para `wa.me/?text=` e "copiar link". Nenhum widget de terceiros.
 
 ## Design
-- Fundo `#0B0F0C`, texto `#F5F5F0`, superfície `#14532D`, acento `#4ADE80`, CTA `#FACC15` com texto preto.
+- Cores (tokens em `app/globals.css`): fundo `#0B0F0C`, texto `#F5F5F0`, texto secundário `#C9D1CA`, superfície `#14532D`, acento `#4ADE80`, CTA `#FACC15` com texto preto, borda `#4B6B53`.
+- Visual de acampamento (etapa 3.5): `ember #F7931E` (laranja do brasão), `paper #F2EBDD` (fundo claro) com texto `paper-foreground #2B3A2F`, `background-raised #101812`, `line #1F2B23`, `mountain-far #0F2417` e `mountain-mid #12341F`.
+- Regra do ember: decorativo e rótulos curtos. Texto pequeno só sobre background, background-raised e as montanhas do hero (≥ 5,9:1). Sobre surface, só texto grande (3,97:1). Sobre paper, nunca (1,94:1). Accent também nunca sobre paper (1,47:1).
 - Não usar `#008000` como texto sobre preto: o contraste reprova no AA.
-- Fontes via `next/font`: Inter ou Source Sans 3 no corpo, Barlow Condensed nos títulos. Corpo com 16 a 18px e `line-height` 1,6.
-- Transições de 150 a 250 ms em `opacity`/`transform`, respeitando `prefers-reduced-motion`. Cantos `rounded-xl`, espaçamento generoso.
-- Diagonais e silhueta da montanha do brasão como elemento gráfico entre seções. Nada de kit de UI pronto.
-- Mobile-first. Meta: Lighthouse ≥ 95 e zero erro no axe.
+- Fontes via `next/font`: Source Sans 3 no corpo (16 a 18px, `line-height` 1,6); Barlow Condensed 700/800 nos títulos; Saira Stencil 400 (export `Saira_Stencil`) só em rótulos curtos, em caixa alta.
+- Títulos grandes com tokens fluidos (`text-hero`, `text-section`, `text-closing`): `clamp(mín, rem + vw, máx)`, para acompanhar o zoom.
+- Elementos gráficos entre seções: silhueta da montanha do brasão, borda de papel rasgado e textura de papel (filtro SVG com id único em cada uso). Nada de kit de UI pronto.
+- Cantos: `rounded-xl` (12px) em botões e links, `rounded-2xl` (16px) em cards, 20px na ficha do clube, `rounded-full` em círculos e tags.
+- Movimento só em CSS e só com `prefers-reduced-motion: no-preference`: transições de 150 a 250 ms em `opacity`/`transform`, estrelas piscando, brilho da fogueira e entrada ao rolar com `animation-timeline: view()` dentro de `@supports`. Sem biblioteca nem JavaScript de animação.
+- Mobile-first. Sem rolagem horizontal de 320 a 1280px. Meta: Lighthouse ≥ 95 e zero erro no axe.
 
 ## Como trabalhar comigo (regras para o assistente)
 - Uma etapa por vez, com um commit no fim de cada uma.

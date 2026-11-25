@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
+import { Barlow_Condensed, Saira_Stencil, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -11,12 +11,22 @@ const bodyFont = Source_Sans_3({
   variable: "--font-source-sans-3",
 });
 
-// Fonte dos títulos: não é variável, então o peso é obrigatório. Só o 700 é usado por enquanto.
+// Fonte dos títulos: não é variável, então os pesos são obrigatórios.
+// 700 na marca do header e do footer; 800 nos títulos da Home (mockup da etapa 3.5).
 const headingFont = Barlow_Condensed({
   subsets: ["latin"],
-  weight: "700",
+  weight: ["700", "800"],
   display: "swap",
   variable: "--font-barlow-condensed",
+});
+
+// Fonte de rótulos curtos, em estêncil. O mockup cita "Saira Stencil One", mas o catálogo
+// do next/font só tem "Saira Stencil" (a mesma família, agora variável). Só o peso 400.
+const stencilFont = Saira_Stencil({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-saira-stencil",
 });
 
 // Metadata mínima. Template de título, Open Graph e noindex do modo demo ficam para a etapa 6.
@@ -30,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${bodyFont.variable} ${headingFont.variable} h-full antialiased`}
+      className={`${bodyFont.variable} ${headingFont.variable} ${stencilFont.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {/* Primeiro elemento focável da página. Fica fora da tela até receber foco pelo Tab. */}
