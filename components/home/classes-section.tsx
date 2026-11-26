@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { HomeIcon } from "@/components/home/home-icons";
 import { featuredHonors, pathfinderClasses } from "@/lib/home-content";
 
@@ -20,8 +21,9 @@ export function ClassesSection() {
             a partir de md vira uma linha horizontal, com a linha tracejada em cima.
             role="list" (aqui e nas especialidades): sem marcador (list-style: none, do
             preflight do Tailwind), o Safari com VoiceOver deixa de anunciar a lista. */}
-        <ol role="list" className="reveal-on-scroll mt-11 grid md:grid-cols-6">
-          {pathfinderClasses.map((pathfinderClass) => {
+        {/* Cada classe entra em sequência ao rolar (--stagger = posição na trilha). */}
+        <ol role="list" className="mt-11 grid md:grid-cols-6">
+          {pathfinderClasses.map((pathfinderClass, index) => {
             // Guia é a última classe: destaque em amarelo, como no mockup.
             const isLastClass = pathfinderClass.name === "Guia";
             const ageCircleColors = isLastClass
@@ -31,7 +33,8 @@ export function ClassesSection() {
             return (
               <li
                 key={pathfinderClass.name}
-                className="ml-8 flex items-center gap-4 border-l-2 border-dashed border-border py-3 pl-7 md:ml-0 md:grid md:justify-items-center md:gap-2.5 md:border-t-2 md:border-l-0 md:py-0 md:pr-2 md:pl-2 md:text-center"
+                style={{ "--stagger": index } as CSSProperties}
+                className="reveal-on-scroll ml-8 flex items-center gap-4 border-l-2 border-dashed border-border py-3 pl-7 md:ml-0 md:grid md:justify-items-center md:gap-2.5 md:border-t-2 md:border-l-0 md:py-0 md:pr-2 md:pl-2 md:text-center"
               >
                 {/* O círculo com a idade é só visual: a idade é lida no texto sr-only abaixo. */}
                 <span
@@ -59,9 +62,13 @@ export function ClassesSection() {
             Centenas de temas pra aprender. Cada um vira um distintivo costurado na faixa.
           </p>
 
-          <ul role="list" className="reveal-on-scroll mt-8 grid grid-cols-3 gap-x-3 gap-y-5.5 md:grid-cols-6">
-            {featuredHonors.map((honor) => (
-              <li key={honor.name} className="grid justify-items-center gap-2.5 text-center">
+          <ul role="list" className="mt-8 grid grid-cols-3 gap-x-3 gap-y-5.5 md:grid-cols-6">
+            {featuredHonors.map((honor, index) => (
+              <li
+                key={honor.name}
+                style={{ "--stagger": index } as CSSProperties}
+                className="reveal-on-scroll grid justify-items-center gap-2.5 text-center"
+              >
                 {/* Distintivo: círculo verde com borda tracejada amarela. Decorativo. */}
                 <span className="flex size-22 items-center justify-center rounded-full bg-surface outline-2 -outline-offset-7 outline-cta outline-dashed">
                   <HomeIcon name={honor.icon} className="size-9.5 text-foreground" />

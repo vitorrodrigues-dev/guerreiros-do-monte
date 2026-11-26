@@ -39,6 +39,103 @@ const clockTime = z.iso.time({ precision: -1 });
 // Link externo: só https.
 const httpsUrl = z.url({ protocol: /^https$/ });
 
+// ---------- Horário das reuniões (lib/club-facts.ts) ----------
+
+// Um lugar só para o dia e o horário: a ficha da Home, /sobre e /participe leem daqui.
+export const meetingScheduleSchema = z
+  .strictObject({
+    // Como aparece sozinho, na ficha: "Domingos".
+    dayLabel: displayText,
+    // Como aparece no meio de uma frase: "aos domingos".
+    dayInSentence: displayText,
+    // dateTime vai no <time> (para a máquina); label é o que aparece na tela.
+    start: z.strictObject({ dateTime: clockTime, label: displayText }),
+    end: z.strictObject({ dateTime: clockTime, label: displayText }),
+  })
+  // "08:30" < "11:00" funciona como texto porque os dois têm o mesmo formato HH:MM.
+  .refine((schedule) => schedule.start.dateTime < schedule.end.dateTime, {
+    message: "o fim da reunião precisa ser depois do começo",
+    path: ["end"],
+  });
+
+// ---------- Fotos (public/galeria/manifest.json, gerado por scripts/otimizar-fotos.mjs) ----------
+
+// slug: vira nome de arquivo e URL ("acampamento-2025-480.avif"). Só letras minúsculas sem
+// acento, números e hífen entre palavras. Sem "/", "." nem espaço: não sai da pasta e não
+// precisa de escape em URL. O script confere o mesmo formato na entrada.
+export const photoSlugSchema = z
+  .string()
+  .max(60)
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "só letras minúsculas sem acento, números e hífen entre palavras");
+
+// Maior largura que o script gera (CLAUDE.md: 480, 960 e 1600, sem ampliar a original).
+const largestPhotoWidth = 1600;
+const photoWidth = z.int().min(1).max(largestPhotoWidth);
+
+// No máximo 24 fotos na /galeria (CLAUDE.md). Sem mínimo: pode ter menos de 12.
+const maxGalleryPhotos = 24;
+
+// Miniatura borrada embutida como texto. Só base64 (letras, números, "+", "/" e "=" no fim):
+// sem aspas nem parênteses, então ela entra com segurança no url("...") do CSS.
+// O limite de tamanho impede embutir uma foto inteira no HTML por engano.
+const blurDataUrl = z
+  .string()
+  .max(4000)
+  .regex(/^data:image\/(webp|avif|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/, "data URL de imagem em base64");
+
+// true se cada número for maior que o anterior (larguras em ordem, sem repetir).
+function isStrictlyAscending(numbers: number[]) {
+  return numbers.every((value, index) => index === 0 || value > numbers[index - 1]);
+}
+
+const manifestPhotoSchema = z
+  .strictObject({
+    slug: photoSlugSchema,
+    // O alt descreve a cena, sem nome de ninguém (CLAUDE.md).
+    alt: displayText.max(200),
+    // Medidas da maior versão gerada.
+    width: photoWidth,
+    height: z.int().min(1).max(4000),
+    // Larguras que existem de verdade em public/galeria/ (de 1 a 3, em ordem crescente).
+    widths: z.array(photoWidth).min(1).max(3),
+    blurDataUrl,
+    // true: foto usada só numa página (ex.: /participe), fora da /galeria.
+    pageOnly: z.boolean(),
+  })
+  .refine((photo) => isStrictlyAscending(photo.widths), {
+    message: "widths precisa estar em ordem crescente, sem repetir",
+    path: ["widths"],
+  })
+  .refine((photo) => photo.widths.at(-1) === photo.width, {
+    message: "width precisa ser a maior largura de widths",
+    path: ["width"],
+  });
+export type ManifestPhoto = z.infer<typeof manifestPhotoSchema>;
+
+export const photoManifestSchema = z
+  .array(manifestPhotoSchema)
+  .refine((photos) => new Set(photos.map((photo) => photo.slug)).size === photos.length, {
+    message: "slug repetido no manifest",
+  })
+  .refine((photos) => photos.filter((photo) => !photo.pageOnly).length <= maxGalleryPhotos, {
+    message: `no máximo ${maxGalleryPhotos} fotos na galeria`,
+  });
+
+// Posição do recorte (CSS object-position), em %: "horizontal vertical", como "50% 66%".
+// Não é "o ponto que fica no centro". Na vertical: 0% encosta o topo da foto no topo da
+// moldura (mostra a parte de cima), 100% encosta a base na base (mostra a parte de baixo) e
+// 50% centraliza. Ex.: numa foto 2:3 recortada em 4:3, "50% 66%" mostra de 33% a 83% da altura.
+const objectPosition = z.string().regex(/^\d{1,3}% \d{1,3}%$/, 'use "X% Y%", como "50% 66%"');
+
+// Foto citada por uma página (polaroides da Home, /sobre e /participe).
+// - "4:3": recorte 4:3, posicionado por focus. Só quando o recorte não corta ninguém.
+// - "original": a foto inteira, na proporção dela.
+const pagePhotoSchema = z.discriminatedUnion("framing", [
+  z.strictObject({ slug: photoSlugSchema, framing: z.literal("4:3"), focus: objectPosition }),
+  z.strictObject({ slug: photoSlugSchema, framing: z.literal("original") }),
+]);
+export type PagePhotoReference = z.infer<typeof pagePhotoSchema>;
+
 // ---------- Home (lib/home-content.ts) ----------
 
 // Nomes dos ícones desenhados em components/home/home-icons.tsx.
@@ -94,7 +191,7 @@ export const clubActivitiesSchema = z
     z.strictObject({
       title: displayText,
       pillars: z.array(pillarNameSchema).min(1),
-      photoCaption: displayText,
+      photo: pagePhotoSchema,
       description: displayText,
     }),
   )
@@ -114,6 +211,7 @@ export const aboutContentSchema = z.strictObject({
   club: textSectionSchema.extend({
     historyLinkText: displayText,
     sealCaption: displayText,
+    photo: pagePhotoSchema,
   }),
   pathfinders: textSectionSchema,
 });
@@ -189,18 +287,53 @@ const faqItemSchema = z.strictObject({
   answer: z.array(displayText).min(1),
 });
 
+// ---------- /galeria (lib/gallery-content.ts) ----------
+
+export const galleryContentSchema = z.strictObject({
+  intro: pageIntroSchema,
+  photos: z.strictObject({
+    title: displayText,
+    hint: displayText,
+    removalText: displayText,
+    removalLinkText: displayText,
+  }),
+  // Sem manifest (ou com a galeria vazia): a página continua no ar, com este aviso.
+  empty: z.strictObject({
+    title: displayText,
+    text: displayText,
+    linkText: displayText,
+  }),
+});
+
+// ---------- /privacidade (lib/privacy-content.ts) ----------
+
+export const privacyContentSchema = z.strictObject({
+  intro: pageIntroSchema,
+  // Cada seção: um h2 e uma lista de frases curtas.
+  sections: z
+    .array(
+      z.strictObject({
+        title: displayText,
+        items: z.array(displayText).min(1),
+      }),
+    )
+    .min(1),
+  removal: z.strictObject({
+    title: displayText,
+    text: displayText,
+    // Sem número de WhatsApp válido, o botão some e entra este texto no lugar.
+    textWithoutWhatsapp: displayText,
+  }),
+});
+
 export const participateContentSchema = z.strictObject({
   intro: pageIntroSchema,
   basics: z.strictObject({
     label: shortLabel,
     title: displayText,
     age: z.strictObject({ term: shortLabel, text: displayText }),
-    meetings: z.strictObject({
-      term: shortLabel,
-      dayText: displayText,
-      start: z.strictObject({ dateTime: clockTime, label: displayText }),
-      end: z.strictObject({ dateTime: clockTime, label: displayText }),
-    }),
+    // O dia e o horário vêm de lib/club-facts.ts.
+    meetings: z.strictObject({ term: shortLabel }),
     locality: z.strictObject({
       term: shortLabel,
       text: displayText,
@@ -214,6 +347,7 @@ export const participateContentSchema = z.strictObject({
     label: shortLabel,
     title: displayText,
     items: z.array(faqItemSchema).min(1),
+    photo: pagePhotoSchema,
   }),
   contact: z.strictObject({
     title: displayText,

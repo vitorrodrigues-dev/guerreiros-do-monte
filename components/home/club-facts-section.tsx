@@ -1,4 +1,5 @@
 import { FiveStarSeal } from "@/components/five-star-seal";
+import { meetingSchedule } from "@/lib/club-facts";
 
 // Ficha do clube: só fatos que o CLAUDE.md afirma, mais o selo de clube 5 estrelas.
 //
@@ -18,14 +19,18 @@ export function ClubFactsSection() {
             id="titulo-ficha"
             className="mt-2 font-display text-4xl leading-none font-extrabold uppercase md:text-5xl lg:text-6xl"
           >
+            {/* Frase do mockup aprovado. Se o DIA da reunião mudar, muda aqui também (README). */}
             Reuniões todo domingo
           </h2>
 
           <dl className="mt-6 grid gap-4">
             <div>
               <dt className={factLabelClassName}>Horário</dt>
+              {/* Dia e horário: lib/club-facts.ts (um lugar só para o site inteiro). */}
               <dd className="mt-0.5 font-display text-4xl leading-none font-extrabold uppercase">
-                Domingos, <time dateTime="08:30">8h30</time> às&nbsp;<time dateTime="11:00">11h</time>
+                {meetingSchedule.dayLabel},{" "}
+                <time dateTime={meetingSchedule.start.dateTime}>{meetingSchedule.start.label}</time>{" "}
+                às&nbsp;<time dateTime={meetingSchedule.end.dateTime}>{meetingSchedule.end.label}</time>
               </dd>
             </div>
             <div>

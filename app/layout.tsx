@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Barlow_Condensed, Saira_Stencil, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { buildRobots, siteDescription, siteName, titleTemplate } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
 // Fonte do corpo: é variável (pesos 200 a 900 num arquivo só), por isso não precisa de "weight".
@@ -29,11 +31,18 @@ const stencilFont = Saira_Stencil({
   variable: "--font-saira-stencil",
 });
 
-// Metadata mínima. Template de título, Open Graph e noindex do modo demo ficam para a etapa 6.
+// Metadata base de todas as páginas (etapa 6). Cada page.tsx completa com a sua
+// (lib/seo.ts: título curto, descrição, canonical, Open Graph e robots).
+// - metadataBase: o domínio de NEXT_PUBLIC_SITE_URL. Com ele, "/sobre" vira URL absoluta
+//   no canonical e no og:url.
+// - title.template: a página escreve só "Sobre o clube"; o sufixo com "Machado Mineiro"
+//   vem daqui (CLAUDE.md).
+// - robots: no modo demo, o site inteiro fica fora do índice.
 export const metadata: Metadata = {
-  title: "Guerreiros do Monte – Desbravadores de Machado Mineiro",
-  description:
-    "Clube de Desbravadores Guerreiros do Monte, de Machado Mineiro (Águas Vermelhas/MG).",
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: { default: siteName, template: titleTemplate },
+  description: siteDescription,
+  robots: buildRobots(),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

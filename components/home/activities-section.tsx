@@ -1,23 +1,19 @@
 import type { CSSProperties } from "react";
+import { PagePhoto } from "@/components/page-photo";
+import { Polaroid, polaroidTilts } from "@/components/polaroid";
 import { clubActivities } from "@/lib/home-content";
 
-// Inclinação de cada polaroide e da fita, na ordem dos cards (valores do mockup).
-// O "%" no uso repete a lista se um dia houver mais atividades que inclinações.
-const photoTilts = [
-  { photo: "-1.6deg", tape: "-4deg" },
-  { photo: "1.4deg", tape: "3deg" },
-  { photo: "-0.8deg", tape: "-2deg" },
-  { photo: "1.8deg", tape: "4deg" },
-  { photo: "-1.9deg", tape: "-3deg" },
-  { photo: "1.1deg", tape: "2deg" },
-] as const;
+// Largura da foto dentro da polaroide (para o navegador escolher a versão no srcset):
+// 3 colunas a partir de md, 1 coluna no celular; menos a moldura de papel (2 × 10px).
+const activityPhotoSizes = "(min-width: 74rem) 21.5rem, (min-width: 48rem) calc(33vw - 3rem), calc(100vw - 3.25rem)";
 
 // "O que rola no clube": seis atividades, cada uma com polaroide, tags do tripé e texto.
 export function ActivitiesSection() {
   return (
+    // overflow-x-clip: as polaroides giram ao cair e passariam da borda da tela.
     <section
       aria-labelledby="titulo-atividades"
-      className="border-t border-line bg-background-raised px-4 pt-18 pb-22"
+      className="overflow-x-clip border-t border-line bg-background-raised px-4 pt-18 pb-22"
     >
       <div className="mx-auto max-w-6xl">
         <p className="label-stencil text-sm text-ember">Campo de provas</p>
@@ -30,8 +26,16 @@ export function ActivitiesSection() {
 
         <div className="mt-12 grid gap-11 md:grid-cols-3 md:gap-x-7 md:gap-y-13">
           {clubActivities.map((activity, index) => (
-            <article key={activity.title} className="reveal-on-scroll">
-              <Polaroid caption={activity.photoCaption} tilt={photoTilts[index % photoTilts.length]} />
+            // --stagger: posição na linha de 3 (0, 1, 2). A entrada ao rolar começa um pouco
+            // depois em cada card da linha, e eles chegam em sequência (globals.css).
+            <article
+              key={activity.title}
+              style={{ "--stagger": index % 3 } as CSSProperties}
+              className="reveal-on-scroll"
+            >
+              <Polaroid tilt={polaroidTilts[index % polaroidTilts.length]}>
+                <PagePhoto reference={activity.photo} sizes={activityPhotoSizes} />
+              </Polaroid>
 
               <ul aria-label="Frentes do tripé" className="mt-5 flex flex-wrap gap-1.5">
                 {activity.pillars.map((pillar) => (
@@ -53,33 +57,5 @@ export function ActivitiesSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-type PolaroidProps = {
-  caption: string;
-  tilt: (typeof photoTilts)[number];
-};
-
-// Polaroide com espaço reservado para a foto ("Aqui vai: ...").
-// Fica inclinada; no hover endireita e sobe um pouco, só com movimento permitido (motion-safe).
-// A inclinação chega pela variável CSS --tilt, lida pela classe rotate-(--tilt).
-// Uma classe de hover consegue sobrescrever a variável; um style={{ rotate }} direto não deixaria.
-function Polaroid({ caption, tilt }: PolaroidProps) {
-  return (
-    <div
-      style={{ "--tilt": tilt.photo } as CSSProperties}
-      className="relative rotate-(--tilt) rounded bg-paper px-2.5 pt-2.5 pb-3.5 shadow-[0_12px_26px_rgb(0_0_0/0.5)] transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:hover:rotate-0"
-    >
-      {/* Fita adesiva segurando a foto. Decorativa. */}
-      <span
-        aria-hidden="true"
-        style={{ "--tilt": tilt.tape } as CSSProperties}
-        className="absolute -top-2.75 left-1/2 h-6 w-23 -translate-x-1/2 rotate-(--tilt) bg-cta/60"
-      />
-      <div className="photo-placeholder flex aspect-4/3 items-center justify-center p-4.5 text-center">
-        <span className="label-stencil text-xs leading-normal text-paper">{caption}</span>
-      </div>
-    </div>
   );
 }

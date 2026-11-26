@@ -3,13 +3,14 @@ import { ClosingSection } from "@/components/home/closing-section";
 import { PageIntro } from "@/components/page-intro";
 import type { TimelineEvent } from "@/lib/content-schemas";
 import { historyContent } from "@/lib/history-content";
+import { buildPageMetadata } from "@/lib/seo";
 
-// Título da aba, escrito inteiro: o texto depois do "|" segue o template do CLAUDE.md.
-// Na etapa 6 (SEO), com o title.template no layout, este title vira só "História";
-// senão o sufixo aparece duas vezes.
-export const metadata: Metadata = {
-  title: "História | Guerreiros do Monte – Desbravadores de Machado Mineiro",
-};
+// Título curto: o sufixo vem do title.template do layout (lib/seo.ts).
+export const metadata: Metadata = buildPageMetadata({
+  title: "História",
+  description: historyContent.intro.lead,
+  path: "/historia",
+});
 
 // /historia. Server Component: vira HTML no build, sem JavaScript de página.
 // Só a linha do tempo do CLAUDE.md, em lib/history-content.ts (validada com zod).
@@ -56,14 +57,17 @@ function TimelineSection() {
             const markerClassName = isLastEvent ? "border-cta bg-cta" : scopeClassNames[event.scope].marker;
 
             return (
+              // timeline-step: ao rolar, um traço verde cobre a linha tracejada deste marco,
+              // de cima para baixo, e a linha do tempo "se desenha" (globals.css).
               <li
                 key={event.dateLabel}
-                className="reveal-on-scroll relative ml-2.5 border-l-2 border-dashed border-border pb-11 pl-8 last:border-transparent last:pb-0"
+                className="timeline-step reveal-on-scroll relative ml-2.5 border-l-2 border-dashed border-border pb-11 pl-8 last:border-transparent last:pb-0"
               >
-                {/* Bolinha sobre a linha tracejada. Decorativa: o tipo do marco está no rótulo. */}
+                {/* Bolinha sobre a linha tracejada. Decorativa: o tipo do marco está no rótulo.
+                    timeline-marker: cresce quando o marco entra na tela. */}
                 <span
                   aria-hidden="true"
-                  className={`absolute top-0.5 -left-2.75 size-5 rounded-full border-[3px] ${markerClassName}`}
+                  className={`timeline-marker absolute top-0.5 -left-2.75 z-10 size-5 rounded-full border-[3px] ${markerClassName}`}
                 />
 
                 <p className={`label-stencil text-sm ${scopeClassNames[event.scope].label}`}>

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 // Céu noturno do hero: estrelas, três camadas de montanha e quatro barracas.
 // Decorativo (aria-hidden). Ocupa a seção inteira: "xMidYMax slice" cobre toda a área,
 // corta o que sobra nas laterais e mantém as montanhas sempre embaixo.
@@ -38,6 +40,11 @@ const twinkleClassNames = {
   late: "motion-safe:animate-twinkle [animation-delay:1.2s]",
 } as const;
 
+// Parallax ao rolar (.parallax-layer em globals.css): quanto cada camada desce enquanto a
+// página rola a primeira tela. O céu desce mais e a montanha da frente quase nada, então o
+// fundo parece mais longe. Valores em unidades do viewBox (o SVG é escalado com a tela).
+const parallaxShift = (shift: number) => ({ "--parallax-shift": `${shift}px` }) as CSSProperties;
+
 export function NightSky() {
   return (
     <svg
@@ -47,7 +54,7 @@ export function NightSky() {
       preserveAspectRatio="xMidYMax slice"
       className="absolute inset-0 size-full"
     >
-      <g className="fill-foreground">
+      <g style={parallaxShift(220)} className="parallax-layer fill-foreground">
         {stars.map((star) => (
           <circle
             key={`${star.x}-${star.y}`}
@@ -62,24 +69,29 @@ export function NightSky() {
 
       {/* Montanhas: do fundo (mais escura) para a frente (surface). */}
       <path
-        className="fill-mountain-far"
+        style={parallaxShift(150)}
+        className="parallax-layer fill-mountain-far"
         d="M0 800V470L140 400L260 450L420 330L560 420L700 300L860 410L1000 340L1160 430L1300 360L1440 420V800Z"
       />
       <path
-        className="fill-mountain-mid"
+        style={parallaxShift(90)}
+        className="parallax-layer fill-mountain-mid"
         d="M0 800V560L120 520L240 560L380 470L520 540L640 500L760 560L900 480L1040 550L1200 500L1320 540L1440 510V800Z"
       />
-      <path
-        className="fill-surface"
-        d="M0 800V660L150 630L300 670L460 610L620 660L760 640L920 680L1080 620L1240 670L1440 640V800Z"
-      />
+      {/* A montanha da frente e as barracas descem juntas. */}
+      <g style={parallaxShift(40)} className="parallax-layer">
+        <path
+          className="fill-surface"
+          d="M0 800V660L150 630L300 670L460 610L620 660L760 640L920 680L1080 620L1240 670L1440 640V800Z"
+        />
 
-      {/* Barracas: dois pares, um de cada lado. */}
-      <g className="fill-background">
-        <path d="M150 690L195 630L240 690Z" />
-        <path d="M215 695L250 648L285 695Z" />
-        <path d="M1180 690L1230 622L1280 690Z" />
-        <path d="M1255 696L1292 646L1329 696Z" />
+        {/* Barracas: dois pares, um de cada lado. */}
+        <g className="fill-background">
+          <path d="M150 690L195 630L240 690Z" />
+          <path d="M215 695L250 648L285 695Z" />
+          <path d="M1180 690L1230 622L1280 690Z" />
+          <path d="M1255 696L1292 646L1329 696Z" />
+        </g>
       </g>
     </svg>
   );

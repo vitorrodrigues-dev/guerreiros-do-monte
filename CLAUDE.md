@@ -27,7 +27,7 @@
 - `/`: hero com brasão, o que é o clube, local e horário, CTA de WhatsApp e link "Encontre um clube".
 - `/sobre`: o clube e o que são os Desbravadores, com as classes por idade (Amigo a Guia) e o selo de clube 5 estrelas.
 - `/historia`: uma linha do tempo única que intercala os marcos dos Desbravadores e os do clube (ver abaixo).
-- `/galeria`: 12 a 24 fotos de grupo, curadas, com lightbox em `<dialog>` nativo. Sempre `noindex`.
+- `/galeria`: até 24 fotos de grupo, curadas (pode ter menos de 12), com lightbox em `<dialog>` nativo. Sempre `noindex`.
 - `/participe`: como participar, FAQ para pais (idade, custo, uniforme, segurança, religião) e link para o mapa (sem iframe).
 - `/privacidade`: política curta e canal para pedir a remoção de uma foto.
 
@@ -45,7 +45,7 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 ## Regras inegociáveis (fotos de menores)
 - Só fotos de grupo. Nenhuma foto individual de criança ou adolescente.
 - A autorização de imagem do clube cobre o Instagram. A extensão para o site é confirmada com a diretoria na apresentação. Se não houver autorização, as fotos saem.
-- Fotos originais nunca vão para o repositório. Só as versões processadas pelo script.
+- Fotos originais nunca vão para o repositório. Só as versões processadas pelo script, que entram no repositório (privado).
 - Nenhum nome de criança no `alt`, em legenda, em nome de arquivo ou em metadado. O `alt` descreve a cena.
 - Nada de foto de pessoas na imagem OG: só o brasão.
 - A galeria fica sempre fora do índice: `noindex`, `Disallow` no robots e `X-Robots-Tag`.
@@ -67,16 +67,16 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 - Títulos grandes com tokens fluidos (`text-hero`, `text-section`, `text-closing`): `clamp(mín, rem + vw, máx)`, para acompanhar o zoom.
 - Elementos gráficos entre seções: silhueta da montanha do brasão, borda de papel rasgado e textura de papel (filtro SVG com id único em cada uso). Nada de kit de UI pronto.
 - Cantos: `rounded-xl` (12px) em botões e links, `rounded-2xl` (16px) em cards, 20px na ficha do clube, `rounded-full` em círculos e tags.
-- Movimento só em CSS e só com `prefers-reduced-motion: no-preference`: transições de 150 a 250 ms em `opacity`/`transform`, estrelas piscando, brilho da fogueira e entrada ao rolar com `animation-timeline: view()` dentro de `@supports`. Sem biblioteca nem JavaScript de animação.
+- Movimento só em CSS e só com `prefers-reduced-motion: no-preference`: transições de interação de 150 a 250 ms em `opacity`/`transform`; animações de entrada e de ambiente podem passar de 250 ms (entradas até 900 ms): estrelas piscando, brilho da fogueira e entrada ao rolar com `animation-timeline: view()` dentro de `@supports`. Sem biblioteca nem JavaScript de animação.
 - Mobile-first. Sem rolagem horizontal de 320 a 1280px. Meta: Lighthouse ≥ 95 e zero erro no axe.
 
 ## Como trabalhar comigo (regras para o assistente)
-- Uma etapa por vez, com um commit no fim de cada uma.
+- Uma etapa por vez, com um commit no fim de cada uma. Exceção autorizada pelo Vitor: as etapas 5, 6 e 7 foram feitas numa sessão só.
 - Antes de gerar código, explique em poucas linhas o que vai fazer e por quê.
 - Prefira Server Components. Use `'use client'` só onde há interação (lightbox, botão de compartilhar) e justifique cada uso.
 - Código legível acima de código esperto, com nomes explícitos e sem abstração antecipada.
 - No fim de cada etapa, liste 2 ou 3 conceitos que o Vitor precisa saber explicar numa entrevista.
-- Na etapa 5 (script sharp) e na etapa 6 (metadata/SEO), o Vitor escreve o código e o assistente revisa.
+- Na etapa 5 (script sharp) e na etapa 6 (metadata/SEO), o assistente escreve o código, por exceção autorizada pelo Vitor, que revisa.
 
 ## Etapas
 1. Scaffold (`create-next-app` com TS, Tailwind e App Router), `output: 'export'`, ESLint, `.env.example` e repositório no GitHub.

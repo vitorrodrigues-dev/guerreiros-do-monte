@@ -1,0 +1,70 @@
+[
+  {
+    "source": "campori-governadorvaladares-2024.jpeg",
+    "slug": "campori-governadorvaladares-2024",
+    "alt": "Clube sentado diante das barracas e de um portal de bambu",
+    "mirror": false
+  },
+  {
+    "source": "atividade-na-lama.jpeg",
+    "slug": "atividade-na-lama",
+    "alt": "Grupo coberto de lama posando junto ao ar livre",
+    "mirror": false
+  },
+  {
+    "source": "acampamento-2025.jpeg",
+    "slug": "acampamento-2025",
+    "alt": "Grupo reunido junto a uma barraca, entre coqueiros",
+    "mirror": false
+  },
+  {
+    "source": "grupo-gala-campori-2024.jpeg",
+    "slug": "grupo-gala-campori-2024",
+    "alt": "Clube em uniforme de gala num pátio ao ar livre",
+    "mirror": false
+  },
+  {
+    "source": "clube-em-forma-original.jpeg",
+    "slug": "clube-em-forma-original",
+    "alt": "Clube em formação numa quadra coberta, com a bandeira à frente",
+    "mirror": false
+  },
+  {
+    "source": "grupo-rostos-pintados.jpeg",
+    "slug": "grupo-rostos-pintados",
+    "alt": "Turma de rostos pintados em foto de grupo ao ar livre",
+    "mirror": true
+  },
+  {
+    "source": "formacao-noturna.jpeg",
+    "slug": "formacao-noturna",
+    "alt": "Formação à noite sob um cordão de luzes",
+    "mirror": false
+  },
+  {
+    "source": "grupo-gala-salao.jpeg",
+    "slug": "grupo-gala-salao",
+    "alt": "Clube em uniforme de gala reunido num salão",
+    "mirror": false
+  },
+  {
+    "source": "unidadeMoriá.png",
+    "slug": "unidade-moria",
+    "alt": "Unidade em uniforme de gala, em foto de grupo numa sala",
+    "mirror": false
+  },
+  {
+    "source": "diretoria-campori-2024.jpeg",
+    "slug": "diretoria-campori-2024",
+    "alt": "Adultos do clube em uniforme de gala, em fila num pátio",
+    "mirror": false,
+    "crop": { "bottom": 0.25 }
+  },
+  {
+    "source": "portal-governadorvaldares1-2024.jpeg",
+    "slug": "portal-governadorvaldares1-2024",
+    "alt": "Portal de bambu com a faixa Desbravadores, entre barracas num gramado",
+    "mirror": false,
+    "pageOnly": true
+  }
+]

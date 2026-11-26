@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
+import { PagePhoto } from "@/components/page-photo";
+import { Polaroid, polaroidTilts } from "@/components/polaroid";
 import { MountainDivider } from "@/components/section-dividers";
 import { WhatsappLink } from "@/components/whatsapp-link";
+import { meetingSchedule } from "@/lib/club-facts";
 import { findAClubUrl } from "@/lib/navigation";
 import { participateContent } from "@/lib/participate-content";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-// Título da aba, escrito inteiro: o texto depois do "|" segue o template do CLAUDE.md.
-// Na etapa 6 (SEO), com o title.template no layout, este title vira só "Como participar";
-// senão o sufixo aparece duas vezes.
-export const metadata: Metadata = {
-  title: "Como participar | Guerreiros do Monte – Desbravadores de Machado Mineiro",
-};
+// Título curto: o sufixo vem do title.template do layout (lib/seo.ts).
+// A foto desta página (portal do Campori) não tem pessoas: sem noimageindex.
+export const metadata: Metadata = buildPageMetadata({
+  title: "Como participar",
+  description: participateContent.intro.lead,
+  path: "/participe",
+});
 
 // /participe. Server Component: vira HTML no build, sem JavaScript de página.
 // O FAQ usa <details>/<summary>, que abre e fecha sem JavaScript nenhum.
@@ -66,9 +71,9 @@ function BasicsSection() {
             <div>
               <dt className={termClassName}>{basics.meetings.term}</dt>
               <dd className={highlightedValueClassName}>
-                {basics.meetings.dayText},{" "}
-                <time dateTime={basics.meetings.start.dateTime}>{basics.meetings.start.label}</time>{" "}
-                às&nbsp;<time dateTime={basics.meetings.end.dateTime}>{basics.meetings.end.label}</time>
+                {meetingSchedule.dayLabel},{" "}
+                <time dateTime={meetingSchedule.start.dateTime}>{meetingSchedule.start.label}</time>{" "}
+                às&nbsp;<time dateTime={meetingSchedule.end.dateTime}>{meetingSchedule.end.label}</time>
               </dd>
             </div>
             <div>
@@ -110,7 +115,8 @@ function FaqSection() {
   return (
     <section
       aria-labelledby="titulo-perguntas"
-      className="border-t border-line bg-background-raised px-4 pt-18 pb-22"
+      // overflow-x-clip: a polaroide gira ao cair e passaria da borda da tela.
+      className="overflow-x-clip border-t border-line bg-background-raised px-4 pt-18 pb-22"
     >
       <div className="mx-auto max-w-6xl">
         {/* Ember sobre background-raised: 7,88:1. */}
@@ -122,27 +128,47 @@ function FaqSection() {
           {faq.title}
         </h2>
 
-        <div className="mt-9 grid max-w-3xl gap-4">
-          {faq.items.map((item) => (
-            <details key={item.question} className="group rounded-2xl border-2 border-border bg-background">
-              {/* list-none e o ::-webkit-details-marker escondem a setinha padrão
-                  (o segundo é para o Safari); o ícone +/× entra no lugar dela. */}
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 font-display text-2xl leading-tight font-bold [&::-webkit-details-marker]:hidden">
-                {item.question}
-                <OpenCloseIcon />
-              </summary>
-              <div className="grid gap-2 px-5 pb-5">
-                {item.answer.map((paragraph) => (
-                  <p key={paragraph} className="text-foreground-muted">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </details>
-          ))}
+        <div className="mt-9 grid items-start gap-12 lg:grid-cols-[minmax(0,48rem)_minmax(0,1fr)]">
+          <FaqList />
+          {/* Foto sem pessoas: o portal de bambu de um Campori. */}
+          <div className="mx-auto w-full max-w-md px-2 lg:mt-2">
+            <Polaroid tilt={polaroidTilts[1]}>
+              <PagePhoto
+                reference={faq.photo}
+                sizes="(min-width: 64rem) 20rem, (min-width: 30rem) 26rem, calc(100vw - 3.25rem)"
+              />
+            </Polaroid>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+// As perguntas do FAQ, cada uma num <details>.
+function FaqList() {
+  const { faq } = participateContent;
+
+  return (
+    <div className="grid gap-4">
+      {faq.items.map((item) => (
+        <details key={item.question} className="group rounded-2xl border-2 border-border bg-background">
+          {/* list-none e o ::-webkit-details-marker escondem a setinha padrão
+              (o segundo é para o Safari); o ícone +/× entra no lugar dela. */}
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 font-display text-2xl leading-tight font-bold [&::-webkit-details-marker]:hidden">
+            {item.question}
+            <OpenCloseIcon />
+          </summary>
+          <div className="grid gap-2 px-5 pb-5">
+            {item.answer.map((paragraph) => (
+              <p key={paragraph} className="text-foreground-muted">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
   );
 }
 

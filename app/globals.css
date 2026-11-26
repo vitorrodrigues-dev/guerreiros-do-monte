@@ -40,7 +40,7 @@
   /* Animações contínuas. Na marcação, sempre com motion-safe:, que só vale com
      prefers-reduced-motion: no-preference. */
   --animate-twinkle: twinkle 2.4s ease-in-out infinite alternate;
-  --animate-campfire: campfire 2.6s ease-in-out infinite alternate;
+  --animate-campfire: campfire 1.8s ease-in-out infinite alternate;
 
   /* Estrela piscando: vai quase sumindo e volta (alternate). */
   @keyframes twinkle {
@@ -49,19 +49,27 @@
     }
   }
 
-  /* Brilho da fogueira: respira de leve, em tamanho e intensidade. */
+  /* Brilho da fogueira: tremula em tamanho e intensidade, como chama viva. */
   @keyframes campfire {
     0% {
-      opacity: 0.8;
-      transform: scale(0.98);
+      opacity: 0.65;
+      transform: scale(0.94);
     }
-    50% {
+    30% {
       opacity: 1;
-      transform: scale(1.04);
+      transform: scale(1.07);
+    }
+    55% {
+      opacity: 0.78;
+      transform: scale(0.99);
+    }
+    80% {
+      opacity: 1;
+      transform: scale(1.11);
     }
     100% {
       opacity: 0.85;
-      transform: scale(1);
+      transform: scale(1.02);
     }
   }
 }
@@ -86,8 +94,8 @@
   inset: -22% -18% -30%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--color-ember) 40%, transparent),
-    color-mix(in srgb, var(--color-ember) 10%, transparent) 55%,
+    color-mix(in srgb, var(--color-ember) 50%, transparent),
+    color-mix(in srgb, var(--color-ember) 14%, transparent) 55%,
     transparent
   );
 }
@@ -133,25 +141,209 @@
   }
 }
 
-/* Entrada ao rolar: o elemento sobe e aparece quando entra na tela.
-   Só com movimento permitido e só em navegador que entende animation-timeline.
-   Nos outros casos a classe não faz nada e o conteúdo já aparece parado e visível. */
+/* Brasas do hero: escondidas por padrão. Só aparecem (e sobem) com movimento permitido. */
+.ember-spark {
+  display: none;
+}
+
+/* ====================================================================================
+   MOVIMENTO (só CSS, sem biblioteca nem JavaScript)
+
+   Regras:
+   - Tudo fica dentro de @media (prefers-reduced-motion: no-preference). Quem pede menos
+     movimento no sistema vê a página parada, com tudo visível.
+   - Entradas no carregamento (hero e topo das páginas internas) usam tempo: funcionam em
+     qualquer navegador e terminam visíveis (fill-mode "both").
+   - Entradas ao rolar usam animation-timeline (view() e scroll()) e ficam dentro de
+     @supports. Em navegador sem suporte, as classes não fazem nada: nada fica invisível.
+   - Entradas e ambiente: até 900 ms. Transições de interação (hover, foco, lightbox):
+     de 150 a 250 ms.
+   ==================================================================================== */
+
 @media (prefers-reduced-motion: no-preference) {
+  /* ---------- Entradas no carregamento ---------- */
+
+  /* Sobe e aparece. --order (0, 1, 2...) define a sequência: cada item começa 100 ms
+     depois do anterior. Usado no texto do hero e no topo das páginas internas.
+     Com 100 ms, o último item do hero (os botões, --order 6) começa em 0,68 s. */
+  .enter-on-load {
+    animation: rise-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--order, 0) * 100ms + 80ms);
+  }
+
+  /* Brasão do hero: cresce e aparece primeiro, antes do título. */
+  .crest-enter {
+    animation: crest-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Brasas da fogueira subindo (components/home/home-hero.tsx). Sem movimento permitido,
+     elas nem aparecem: um pontinho parado não seria brasa. */
+  .ember-spark {
+    display: block;
+    animation: ember-rise var(--duration, 3s) ease-out var(--delay, 0s) infinite both;
+  }
+
+  /* ---------- Lightbox (interação: 200 ms) ---------- */
+
+  /* Ao abrir: aparece e cresce um pouco. @starting-style diz de onde a transição parte
+     quando o <dialog> acaba de abrir. */
+  .lightbox[open] {
+    transition:
+      opacity 200ms ease-out,
+      scale 200ms ease-out;
+  }
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+
+  /* Ao trocar de foto: a nova aparece com um fade curto (cada foto é um elemento novo). */
+  .lightbox-photo {
+    transition: opacity 200ms ease-out;
+  }
+  @starting-style {
+    .lightbox-photo {
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Entradas ao rolar e parallax ---------- */
   @supports (animation-timeline: view()) {
+    /* Sobe e aparece quando entra na tela. --stagger (0, 1, 2...) atrasa o começo de cada
+       card da mesma linha: eles chegam em sequência enquanto a pessoa rola. */
     .reveal-on-scroll {
       /* O atalho "animation" zera o animation-timeline, por isso ele vem antes. */
       animation: reveal-on-scroll linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+      animation-range: entry calc(var(--stagger, 0) * 10%) entry calc(50% + var(--stagger, 0) * 10%);
+    }
+
+    /* Polaroide caindo no lugar: vem de cima, girada, passa um pouco e assenta.
+       Usa transform; a inclinação da polaroide fica na propriedade rotate e se soma. */
+    .polaroid-drop {
+      animation: polaroid-drop linear both;
+      animation-timeline: view();
+      animation-range: entry calc(5% + var(--stagger, 0) * 10%) entry calc(75% + var(--stagger, 0) * 10%);
+    }
+
+    /* Linha do tempo se desenhando (app/historia/page.tsx): cada trecho da linha cresce
+       de cima para baixo enquanto o marco passa pela tela. */
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -2px;
+      width: 2px;
+      background: var(--color-accent);
+      transform-origin: top;
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 50%;
+    }
+    .timeline-step:last-child::before {
+      content: none;
+    }
+
+    /* Bolinha de cada marco: cresce, passa um pouco e volta, quando o marco entra. */
+    .timeline-marker {
+      animation: pop-in linear both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 100%;
+    }
+
+    /* Parallax do hero: ao rolar a página, as camadas do fundo descem mais devagar que o
+       conteúdo. --parallax-shift: quanto cada camada desce (as do fundo, mais).
+       scroll(root): a linha do tempo é a rolagem da página, do topo até 100vh. */
+    .parallax-layer {
+      animation: parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
     }
   }
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@keyframes crest-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.82);
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift, 0px), -190px) scale(0.35);
+  }
+}
+
+/* Só deslocamento, sem scale: um scale encolheria a caixa dos links durante a animação. */
 @keyframes reveal-on-scroll {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(56px);
   }
+}
+
+/* As seções com polaroide usam overflow-x: clip, porque o giro passa um pouco da borda. */
+@keyframes polaroid-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px) rotate(-6deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(8px) rotate(1.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes parallax {
+  to {
+    translate: 0 var(--parallax-shift, 0px);
+  }
+}
+
+/* Lightbox da galeria (components/photo-gallery.tsx). Com ele aberto, a página de trás não
+   rola: o <dialog> cobre a tela inteira e a rolagem escondida tiraria a pessoa do lugar. */
+html:has(.lightbox[open]) {
+  overflow: hidden;
 }
 
 /* Quem pede menos movimento no sistema não vê transições nem animações. */

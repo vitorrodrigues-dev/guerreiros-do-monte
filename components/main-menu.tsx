@@ -12,10 +12,26 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { mainNavigationLinks } from "@/lib/navigation";
 
+// Links do menu. Entre md e lg (768 a 1023px) ficam mais compactos (fonte de 16px e menos
+// respiro): com 18px, o "Participe" quebrava para a linha de baixo em 768px quando a barra
+// de rolagem do Windows ocupa 15px da tela.
+// O respiro lateral (padding) fica separado: o "Participe" tem o seu, maior, e as duas
+// versões nunca vão juntas no mesmo link (classes que brigam dependem da ordem do CSS gerado).
+const menuLinkClassName =
+  "flex min-h-11 items-center rounded-xl underline-offset-4 hover:underline md:text-base lg:text-lg";
+const regularLinkPaddingClassName = "px-3 md:px-2.5 lg:px-3";
+
+// Página atual (aria-current="page"): texto accent, sublinhado grosso e um fundo sutil.
+// Não depende só da cor: o sublinhado também marca o item.
+const currentLinkClassName =
+  "aria-[current=page]:bg-surface/40 aria-[current=page]:text-accent aria-[current=page]:underline aria-[current=page]:decoration-2";
+
 // Destaque do "Participe" no desktop: borda e texto amarelos, como no mockup da etapa 3.5.
+// Quando /participe é a página atual, o botão fica cheio (fundo amarelo, texto preto) em vez
+// de ganhar o verde do item atual dentro da borda amarela.
 // Só aparência: no mobile o link fica igual aos outros e o comportamento do menu não muda.
 const participeHighlightClassName =
-  "md:border-2 md:border-cta md:px-4.5 md:font-semibold md:text-cta";
+  "px-3 md:border-2 md:border-cta md:px-3.5 md:font-semibold md:text-cta lg:px-4.5 md:aria-[current=page]:bg-cta md:aria-[current=page]:text-cta-foreground md:aria-[current=page]:no-underline";
 
 export function MainMenu() {
   const pathname = usePathname();
@@ -87,7 +103,7 @@ export function MainMenu() {
               href={link.href}
               onClick={() => setIsMenuOpen(false)}
               aria-current={pathname === link.href ? "page" : undefined}
-              className={`flex min-h-11 items-center rounded-xl px-3 underline-offset-4 hover:underline aria-[current=page]:text-accent aria-[current=page]:underline ${link.href === "/participe" ? participeHighlightClassName : ""}`}
+              className={`${menuLinkClassName} ${currentLinkClassName} ${link.href === "/participe" ? participeHighlightClassName : regularLinkPaddingClassName}`}
             >
               {link.label}
             </Link>

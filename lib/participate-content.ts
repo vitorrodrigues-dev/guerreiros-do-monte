@@ -11,10 +11,9 @@ import { participateContentSchema } from "@/lib/content-schemas";
 // [A CONFIRMAR] Precisa de uniforme? Quanto custa e quando é usado?
 // [A CONFIRMAR] Quem acompanha os desbravadores nas reuniões e nas saídas? Precisa de
 //   autorização dos pais para acampamentos?
-// [A CONFIRMAR] O site publica foto do meu filho? As regras do CLAUDE.md (só foto de grupo,
-//   nenhum nome de criança) valem para o desenvolvimento, mas o site ainda não tem fotos e a
-//   autorização de imagem para o site depende da diretoria. O tema vai para /privacidade
-//   (etapa 7).
+// [A CONFIRMAR] O site publica foto do meu filho? O site já tem fotos de grupo, mas a
+//   autorização de imagem para o site ainda depende da diretoria. Por enquanto o tema fica
+//   só em /privacidade (só fotos de grupo, nenhum nome, pedido de remoção pelo WhatsApp).
 // [A CONFIRMAR] Precisa ser adventista para participar?
 // [A CONFIRMAR] Como é a inscrição? (ficha, documentos, autorização dos responsáveis)
 // [A CONFIRMAR] Endereço do ponto de encontro. Por isso o link do mapa aponta para a
@@ -34,11 +33,9 @@ export const participateContent = participateContentSchema.parse({
       term: "Idade",
       text: "De 10 a 15 anos",
     },
+    // Dia e horário: lib/club-facts.ts.
     meetings: {
       term: "Reuniões",
-      dayText: "Domingos",
-      start: { dateTime: "08:30", label: "8h30" },
-      end: { dateTime: "11:00", label: "11h" },
     },
     locality: {
       term: "Localidade",
@@ -74,6 +71,12 @@ export const participateContent = participateContentSchema.parse({
         ],
       },
     ],
+    // Portal de bambu num Campori, sem pessoas (fora da /galeria: pageOnly no manifest).
+    // Recorte 4:3 perto do topo (mostra de 7% a 63% da altura): a bandeira e o portal ficam,
+    // o gramado de baixo sai.
+    // [A CONFIRMAR] o portal mostra o emblema oficial dos Desbravadores; o CLAUDE.md
+    //   condiciona o uso do emblema à autorização da AML.
+    photo: { slug: "portal-governadorvaldares1-2024", framing: "4:3", focus: "50% 15%" },
   },
   // Só aparece quando há número de WhatsApp válido (ver app/participe/page.tsx).
   // Texto neutro: no modo demonstração o número é o do Vitor, não o do clube.

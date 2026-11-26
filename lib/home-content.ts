@@ -59,44 +59,56 @@ export const featuredHonors = featuredHonorsSchema.parse([
   { name: "Computação", icon: "monitor" },
 ]);
 
-// "O que rola no clube". photoCaption é o texto do espaço reservado até a foto real chegar.
+// "O que rola no clube": cada atividade com a foto da polaroide (slug do manifest).
+// Enquadramento (regra: nenhuma pessoa cortada):
+// - "4:3" com focus: a foto cabe no recorte 4:3 sem cortar ninguém; focus é a posição do
+//   recorte (CSS object-position: na vertical, 0% mostra o topo da foto e 100% a base).
+//   Conferido foto a foto na etapa 5.
+// - "original": as fotos largas (lama, rostos pintados, formação noturna) perderiam gente
+//   nas laterais em 4:3, então ficam na proporção delas.
 export const clubActivities = clubActivitiesSchema.parse([
   {
     title: "Acampamentos",
     pillars: ["Físico", "Espiritual"],
-    photoCaption: "Aqui vai: o grupo montando as barracas",
+    // Foto vertical: o recorte 4:3 mostra de 33% a 83% da altura, onde está o grupo inteiro
+    // (os coqueiros de cima e parte do chão saem).
+    photo: { slug: "acampamento-2025", framing: "4:3", focus: "50% 66%" },
     description: "Dois, três dias de barraca, comida na fogueira e céu cheio de estrela.",
   },
   {
     title: "Campori",
     pillars: ["Físico", "Mental", "Espiritual"],
     // Participação do clube em Campori regional: confirmada pelo Vitor (etapa 3.5).
-    photoCaption: "Aqui vai: o clube no Campori regional",
+    // A foto já é 4:3: nada é recortado.
+    photo: { slug: "campori-governadorvaladares-2024", framing: "4:3", focus: "50% 50%" },
     description:
       "O acampamentão: clubes de todo canto, provas que valem ponto e uma multidão de lenço no pescoço.",
   },
   {
     title: "Ordem Unida",
     pillars: ["Físico", "Mental"],
-    photoCaption: "Aqui vai: o pelotão em formação",
+    // Foto vertical: o recorte 4:3 mostra de 35% a 91% da altura, onde está a formação
+    // inteira (sai o teto da quadra).
+    photo: { slug: "clube-em-forma-original", framing: "4:3", focus: "50% 80%" },
     description: "Comando, postura e o pelotão inteiro num passo só. Aqui é coisa séria.",
   },
   {
     title: "Provas de campo",
     pillars: ["Físico"],
-    photoCaption: "Aqui vai: a turma na lama, numa prova",
+    photo: { slug: "atividade-na-lama", framing: "original" },
     description: "Lama, obstáculo e trabalho em equipe. Ninguém termina sozinho.",
   },
   {
     title: "Gincanas",
     pillars: ["Físico", "Mental"],
-    photoCaption: "Aqui vai: uma gincana no domingo",
+    photo: { slug: "grupo-rostos-pintados", framing: "original" },
     description: "Desbravador também é zoeira: jogo, desafio por unidade e muita risada.",
   },
   {
     title: "Fogueira",
     pillars: ["Espiritual"],
-    photoCaption: "Aqui vai: a roda em volta da fogueira",
+    // [A CONFIRMAR] foto da fogueira: esta (formação à noite) é provisória, escolhida pelo Vitor.
+    photo: { slug: "formacao-noturna", framing: "original" },
     description: "A noite fecha com a turma em volta do fogo: louvor, história e uma palavra.",
   },
 ]);

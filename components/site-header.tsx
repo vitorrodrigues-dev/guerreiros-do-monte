@@ -30,7 +30,7 @@ export function SiteHeader() {
               loading="eager"
               className="h-11 w-auto shrink-0"
             />
-            <span className="font-display text-lg leading-tight font-bold uppercase sm:text-xl">
+            <span className="font-display text-lg leading-tight font-bold uppercase sm:text-xl md:text-lg lg:text-xl">
               Guerreiros do Monte
             </span>
           </Link>

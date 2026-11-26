@@ -1,3 +1,4 @@
+import { meetingSchedule } from "@/lib/club-facts";
 import { aboutContentSchema } from "@/lib/content-schemas";
 
 // Textos de /sobre. Formato em lib/content-schemas.ts; o parse quebra o build se algo
@@ -30,10 +31,13 @@ export const aboutContent = aboutContentSchema.parse({
     title: "Guerreiros do Monte",
     paragraphs: [
       "O clube foi fundado em 27 de fevereiro de 2016, na Igreja Adventista do Sétimo Dia de Machado Mineiro, e faz parte da Associação Mineira Leste.",
-      "As reuniões são aos domingos, das 8h30 às 11h.",
+      // Dia e horário: lib/club-facts.ts.
+      `As reuniões são ${meetingSchedule.dayInSentence}, das ${meetingSchedule.start.label} às ${meetingSchedule.end.label}.`,
     ],
     historyLinkText: "Veja a história do clube",
     sealCaption: "Clube 5 estrelas na Associação Mineira Leste, com cadastro atualizado.",
+    // Foto de grupo em uniforme de gala (manifest). Já é 4:3: aparece inteira.
+    photo: { slug: "grupo-gala-salao", framing: "original" },
   },
   pathfinders: {
     label: "Desbravadores",

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { HomeIcon } from "@/components/home/home-icons";
 import { PaperTexture } from "@/components/home/paper-texture";
 import { TornPaperEdge } from "@/components/section-dividers";
@@ -26,9 +27,11 @@ export function TripodSection() {
           </p>
 
           <div className="mt-9 grid gap-5 md:grid-cols-3 md:gap-6">
-            {tripodPillars.map((pillar) => (
+            {/* --stagger: os três cards chegam em sequência ao rolar (globals.css). */}
+            {tripodPillars.map((pillar, index) => (
               <article
                 key={pillar.name}
+                style={{ "--stagger": index } as CSSProperties}
                 className="reveal-on-scroll rounded-2xl bg-surface px-6 pt-6.5 pb-7 text-foreground outline-2 -outline-offset-9 outline-foreground/45 outline-dashed"
               >
                 <div className="flex items-center justify-between">

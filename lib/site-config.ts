@@ -36,4 +36,46 @@ if (!rawWhatsappNumber) {
   );
 }
 
-export const siteConfig = { mode, whatsappNumber };
+// Endereço público do site (ex.: https://guerreiros-do-monte.vercel.app), sem barra no fim.
+// Vira a base de todas as URLs absolutas: canonical, Open Graph, sitemap, robots e JSON-LD.
+// Acesso LITERAL, pelo mesmo motivo do NEXT_PUBLIC_SITE_MODE.
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
+// Aceita https, ou http só em localhost/127.0.0.1 (testes locais). Devolve só a origem
+// (protocolo + domínio + porta): o site fica na raiz do domínio.
+function parseSiteUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if (url.protocol === "https:" || (url.protocol === "http:" && isLocal)) {
+      return url.origin;
+    }
+    return null;
+  } catch {
+    return null; // new URL() lança erro quando o texto não é uma URL
+  }
+}
+
+const parsedSiteUrl = rawSiteUrl ? parseSiteUrl(rawSiteUrl) : null;
+
+// Plano B: no build da Vercel existe VERCEL_PROJECT_PRODUCTION_URL (o domínio de produção do
+// projeto, sem "https://"). É variável só do build (servidor): este arquivo nunca vai para o
+// navegador (o botão de compartilhar recebe a URL pronta do rodapé).
+const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+const vercelSiteUrl = vercelProductionHost ? parseSiteUrl(`https://${vercelProductionHost}`) : null;
+
+// Em produção, uma URL errada faria o canonical, o Open Graph, o sitemap e o JSON-LD apontarem
+// para localhost: melhor o build parar do que publicar assim.
+if (mode === "production" && parsedSiteUrl === null && vercelSiteUrl === null) {
+  throw new Error("NEXT_PUBLIC_SITE_URL ausente ou fora do formato (https://dominio). Em produção ela é obrigatória.");
+}
+
+const siteUrl = parsedSiteUrl ?? vercelSiteUrl ?? "http://localhost:3000";
+
+if (parsedSiteUrl === null) {
+  console.warn(
+    `NEXT_PUBLIC_SITE_URL ${rawSiteUrl ? "fora do formato (https://dominio)" : "não definido"}: as URLs absolutas (canonical, Open Graph, sitemap) usam ${siteUrl}.`,
+  );
+}
+
+export const siteConfig = { mode, whatsappNumber, siteUrl };

@@ -6,16 +6,21 @@ import { ClosingSection } from "@/components/home/closing-section";
 import { HomeIcon } from "@/components/home/home-icons";
 import { PaperTexture } from "@/components/home/paper-texture";
 import { PageIntro } from "@/components/page-intro";
+import { PagePhoto } from "@/components/page-photo";
+import { Polaroid, polaroidTilts } from "@/components/polaroid";
 import { TornPaperEdge } from "@/components/section-dividers";
 import { aboutContent } from "@/lib/about-content";
 import { tripodPillars } from "@/lib/home-content";
+import { buildPageMetadata } from "@/lib/seo";
 
-// Título da aba, escrito inteiro: o texto depois do "|" segue o template do CLAUDE.md.
-// Na etapa 6 (SEO), com o title.template no layout, este title vira só "Sobre o clube";
-// senão o sufixo aparece duas vezes.
-export const metadata: Metadata = {
-  title: "Sobre o clube | Guerreiros do Monte – Desbravadores de Machado Mineiro",
-};
+// Título curto: o sufixo "| Guerreiros do Monte – Desbravadores de Machado Mineiro" vem do
+// title.template do layout. A foto de grupo pede noimageindex (lib/seo.ts).
+export const metadata: Metadata = buildPageMetadata({
+  title: "Sobre o clube",
+  description: aboutContent.intro.lead,
+  path: "/sobre",
+  hasPhotosOfPeople: true,
+});
 
 // /sobre. Server Component: vira HTML no build, sem JavaScript de página.
 // Textos em lib/about-content.ts (validados com zod). Sem emblema oficial dos Desbravadores:
@@ -44,7 +49,8 @@ function ClubSection() {
   const { club } = aboutContent;
 
   return (
-    <section aria-labelledby="titulo-clube" className="px-4 pt-10 pb-18">
+    // overflow-x-clip: a polaroide gira ao cair e passaria da borda da tela (rolagem lateral).
+    <section aria-labelledby="titulo-clube" className="overflow-x-clip px-4 pt-10 pb-18">
       <div className="reveal-on-scroll mx-auto grid max-w-6xl overflow-hidden rounded-[1.25rem] border-2 border-border md:grid-cols-[1.2fr_0.8fr]">
         <div className="px-6 py-7">
           <p className="label-stencil text-sm text-ember">{club.label}</p>
@@ -71,6 +77,13 @@ function ClubSection() {
           <FiveStarSeal />
           <p className="max-w-[34ch] text-foreground-muted">{club.sealCaption}</p>
         </div>
+      </div>
+
+      {/* Foto de grupo do clube, numa polaroide (o alt descreve a cena). */}
+      <div className="mx-auto mt-14 max-w-3xl px-2">
+        <Polaroid tilt={polaroidTilts[0]}>
+          <PagePhoto reference={club.photo} sizes="(min-width: 50rem) 46rem, calc(100vw - 3.25rem)" />
+        </Polaroid>
       </div>
     </section>
   );
