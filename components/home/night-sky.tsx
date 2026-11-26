@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-// Céu noturno do hero: estrelas, três camadas de montanha e quatro barracas.
+// Céu noturno do hero: estrelas, três camadas de montanha e quatro barracas (a partir de md).
 // Decorativo (aria-hidden). Ocupa a seção inteira: "xMidYMax slice" cobre toda a área,
 // corta o que sobra nas laterais e mantém as montanhas sempre embaixo.
 
@@ -85,10 +85,14 @@ export function NightSky() {
           d="M0 800V660L150 630L300 670L460 610L620 660L760 640L920 680L1080 620L1240 670L1440 640V800Z"
         />
 
-        {/* Barracas: dois pares, um de cada lado. */}
-        <g className="fill-background">
-          <path d="M150 690L195 630L240 690Z" />
-          <path d="M215 695L250 648L285 695Z" />
+        {/* Barracas: dois pares, os dois na metade direita, embaixo do brasão. Nunca do lado
+            esquerdo: a partir de md, ali fica a coluna do texto e dos botões (um par na esquerda
+            aparecia atrás do "Quero participar" em 1024 e 1280px). Abaixo de md o texto ocupa a
+            largura toda, com os botões embaixo, na altura das barracas: lá elas somem
+            (max-md:hidden). Com o parallax, as barracas descem, para longe do texto. */}
+        <g className="fill-background max-md:hidden">
+          <path d="M920 690L965 630L1010 690Z" />
+          <path d="M985 695L1020 648L1055 695Z" />
           <path d="M1180 690L1230 622L1280 690Z" />
           <path d="M1255 696L1292 646L1329 696Z" />
         </g>

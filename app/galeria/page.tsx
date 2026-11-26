@@ -8,7 +8,8 @@ import { galleryPhotos } from "@/lib/photo-manifest";
 import { buildPageMetadata } from "@/lib/seo";
 
 // Sempre fora do índice (CLAUDE.md), também em produção: noindex, nofollow e noimageindex.
-// As outras duas camadas: Disallow em app/robots.ts e X-Robots-Tag em vercel.json.
+// As outras duas camadas: Disallow de "/galeria/" (só as fotos) em app/robots.ts e
+// X-Robots-Tag em vercel.json. O robots não bloqueia esta página, para o buscador ler o noindex.
 export const metadata: Metadata = buildPageMetadata({
   title: "Galeria",
   description: galleryContent.intro.lead,

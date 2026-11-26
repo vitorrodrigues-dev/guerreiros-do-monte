@@ -58,7 +58,7 @@
     "slug": "diretoria-campori-2024",
     "alt": "Adultos do clube em uniforme de gala, em fila num pátio",
     "mirror": false,
-    "crop": { "bottom": 0.25 }
+    "crop": { "top": 0.28, "right": 0.21, "bottom": 0.2625, "left": 0.18 }
   },
   {
     "source": "portal-governadorvaldares1-2024.jpeg",

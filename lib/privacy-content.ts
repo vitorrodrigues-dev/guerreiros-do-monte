@@ -10,8 +10,8 @@ import { privacyContentSchema } from "@/lib/content-schemas";
 // - compartilhar: components/share-button.tsx não grava nada;
 // - fotos sem metadados: scripts/otimizar-fotos.mjs não copia EXIF/GPS (conferido na etapa 5);
 // - nome em alt e em nome de arquivo: regra do CLAUDE.md, conferida em scripts/gallery-photos.json;
-// - galeria fora dos buscadores: noindex (app/galeria/page.tsx), Disallow (app/robots.ts)
-//   e X-Robots-Tag (vercel.json).
+// - galeria fora dos buscadores: noindex na página (app/galeria/page.tsx), Disallow das
+//   fotos em "/galeria/" (app/robots.ts) e X-Robots-Tag na página e nas fotos (vercel.json).
 //
 // Fica de fora até alguém confirmar (só em comentário, nunca na tela):
 // [A CONFIRMAR] quem é o responsável pelos dados (controlador, pela LGPD) e um e-mail de contato.

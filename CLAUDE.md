@@ -48,7 +48,7 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 - Fotos originais nunca vão para o repositório. Só as versões processadas pelo script, que entram no repositório (privado).
 - Nenhum nome de criança no `alt`, em legenda, em nome de arquivo ou em metadado. O `alt` descreve a cena.
 - Nada de foto de pessoas na imagem OG: só o brasão.
-- A galeria fica sempre fora do índice: `noindex`, `Disallow` no robots e `X-Robots-Tag`.
+- A galeria fica sempre fora do índice: `noindex` na página, `Disallow: /galeria/` no robots (com barra: bloqueia as fotos e deixa o buscador ler o `noindex` da página) e `X-Robots-Tag` na página e nas fotos.
 
 ## SEO
 - Template de título: `%s | Guerreiros do Monte – Desbravadores de Machado Mineiro`. Sempre citar Machado Mineiro, porque existem outros clubes com o mesmo nome.
