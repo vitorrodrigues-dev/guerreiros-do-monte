@@ -1,33 +1,20 @@
-// Conteúdo repetitivo da Home (etapa 3.5). Validação com zod fica para a etapa 4.
-//
-// "as const": o TypeScript trata cada texto como valor fixo (ex.: "Físico", não string),
-// e os tipos abaixo saem dos próprios dados.
-// "satisfies": confere o formato de cada item sem perder esses valores fixos.
+import {
+  clubActivitiesSchema,
+  featuredHonorsSchema,
+  pathfinderClassesSchema,
+  tripodPillarsSchema,
+} from "@/lib/content-schemas";
+
+// Conteúdo repetitivo da Home (etapa 3.5), validado com zod (etapa 4).
+// O formato está em lib/content-schemas.ts. Cada lista passa por schema.parse():
+// se um dado estiver fora do formato, o parse lança um erro e o `next build` falha.
 //
 // Os textos são os do mockup aprovado (design-ref/home-acampamento.html) e falam dos
 // Desbravadores em geral. Fatos do clube ficam só no que o CLAUDE.md afirma.
-
-// Nomes dos ícones desenhados em components/home/home-icons.tsx.
-export type HomeIconName =
-  | "mountain-flag"
-  | "compass-rose"
-  | "flame"
-  | "knot"
-  | "first-aid"
-  | "tent"
-  | "compass"
-  | "moon-star"
-  | "monitor";
-
-type TripodPillar = {
-  number: string;
-  name: string;
-  icon: HomeIconName;
-  description: string;
-};
+// /sobre também usa tripodPillars e, pela ClassesSection, pathfinderClasses e featuredHonors.
 
 // O tripé do desbravador: as três frentes que o clube trabalha.
-export const tripodPillars = [
+export const tripodPillars = tripodPillarsSchema.parse([
   {
     number: "01",
     name: "Físico",
@@ -46,41 +33,34 @@ export const tripodPillars = [
     icon: "flame",
     description: "Bíblia, oração, louvor na fogueira e serviço à comunidade.",
   },
-] as const satisfies readonly TripodPillar[];
+]);
 
-// "Físico" | "Mental" | "Espiritual": as tags das atividades só aceitam esses valores.
-export type PillarName = (typeof tripodPillars)[number]["name"];
-
-// Classes por idade, de Amigo a Guia.
-// [A CONFIRMAR] idade de cada classe. O mockup usa uma classe por idade, de 10 a 15 anos.
-export const pathfinderClasses = [
+// Classes regulares, de Amigo a Guia, com a idade de cada uma.
+// Fonte das idades: página "Classes" dos Desbravadores no portal adventistas.org
+// (https://www.adventistas.org/pt/desbravadores/classes/, publicada em 23/04/2013):
+// "Amigo (10 anos – azul), Companheiro (11 anos – vermelho), Pesquisador (12 anos – verde),
+// Pioneiro (13 anos – cinza), Excursionista (14 anos – roxo) e Guia (15 anos – amarelo)".
+export const pathfinderClasses = pathfinderClassesSchema.parse([
   { name: "Amigo", age: 10 },
   { name: "Companheiro", age: 11 },
   { name: "Pesquisador", age: 12 },
   { name: "Pioneiro", age: 13 },
   { name: "Excursionista", age: 14 },
   { name: "Guia", age: 15 },
-] as const satisfies readonly { name: string; age: number }[];
+]);
 
 // Algumas especialidades de exemplo (cada uma vira um distintivo na faixa).
-export const featuredHonors = [
+export const featuredHonors = featuredHonorsSchema.parse([
   { name: "Nós e Amarras", icon: "knot" },
   { name: "Primeiros Socorros", icon: "first-aid" },
   { name: "Arte de Acampar", icon: "tent" },
   { name: "Orientação", icon: "compass" },
   { name: "Astronomia", icon: "moon-star" },
   { name: "Computação", icon: "monitor" },
-] as const satisfies readonly { name: string; icon: HomeIconName }[];
-
-type ClubActivity = {
-  title: string;
-  pillars: readonly PillarName[];
-  photoCaption: string;
-  description: string;
-};
+]);
 
 // "O que rola no clube". photoCaption é o texto do espaço reservado até a foto real chegar.
-export const clubActivities = [
+export const clubActivities = clubActivitiesSchema.parse([
   {
     title: "Acampamentos",
     pillars: ["Físico", "Espiritual"],
@@ -119,4 +99,4 @@ export const clubActivities = [
     photoCaption: "Aqui vai: a roda em volta da fogueira",
     description: "A noite fecha com a turma em volta do fogo: louvor, história e uma palavra.",
   },
-] as const satisfies readonly ClubActivity[];
+]);

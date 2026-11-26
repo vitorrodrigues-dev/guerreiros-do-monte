@@ -51,7 +51,6 @@ export function HomeHero() {
           <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
             {/* Some quando não há número de WhatsApp válido (return antecipado no componente). */}
             <WhatsappLink size="large" />
-            {/* /participe chega na etapa 4. */}
             <Link
               href="/participe"
               className="inline-flex min-h-14 items-center justify-center rounded-xl border-2 border-border bg-background/60 px-5.5 font-semibold"

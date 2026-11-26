@@ -8,5 +8,6 @@ export const mainNavigationLinks = [
   { href: "/participe", label: "Participe" },
 ];
 
-// Link "Encontre um clube" (portal oficial dos clubes). Usado pelo footer e pela Home.
+// Link "Encontre um clube" (portal oficial dos clubes). Usado pelo footer, pela chamada
+// final (Home, /sobre e /historia) e por /participe.
 export const findAClubUrl = "https://clubes.adventistas.org";

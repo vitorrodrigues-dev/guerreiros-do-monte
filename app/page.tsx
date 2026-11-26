@@ -12,9 +12,9 @@ import { TripodSection } from "@/components/home/tripod-section";
 //
 // Fica de fora até a diretoria confirmar (só em comentário, nunca na tela):
 // [A CONFIRMAR] endereço do ponto de encontro (ver club-facts-section.tsx)
-// [A CONFIRMAR] idade de cada classe (ver lib/home-content.ts)
-// [A CONFIRMAR] o que significa "5 estrelas" (vai para /sobre, com o selo)
+// [A CONFIRMAR] o que significa "5 estrelas" (ver lib/about-content.ts)
 // [A CONFIRMAR] se as reuniões param em férias e feriados
+// A idade de cada classe saiu desta lista: tem fonte oficial (ver lib/home-content.ts).
 export default function HomePage() {
   return (
     <>

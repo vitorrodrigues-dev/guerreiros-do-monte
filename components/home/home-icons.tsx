@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { HomeIconName } from "@/lib/home-content";
+import type { HomeIconName } from "@/lib/content-schemas";
 
 // Ícones de traço da Home (desenhos do mockup, grade de 24×24).
 // Decorativos: o texto ao lado já diz o que cada um representa, por isso aria-hidden.

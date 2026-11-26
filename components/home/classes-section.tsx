@@ -2,6 +2,7 @@ import { HomeIcon } from "@/components/home/home-icons";
 import { featuredHonors, pathfinderClasses } from "@/lib/home-content";
 
 // Progressão: a trilha de classes (Amigo a Guia) e algumas especialidades.
+// Também aparece em /sobre. As idades têm fonte oficial (ver lib/home-content.ts).
 export function ClassesSection() {
   return (
     <section aria-labelledby="titulo-classes" className="px-4 py-18">
@@ -16,8 +17,10 @@ export function ClassesSection() {
         </p>
 
         {/* Trilha: no mobile desce na vertical, com a linha tracejada à esquerda;
-            a partir de md vira uma linha horizontal, com a linha tracejada em cima. */}
-        <ol className="reveal-on-scroll mt-11 grid md:grid-cols-6">
+            a partir de md vira uma linha horizontal, com a linha tracejada em cima.
+            role="list" (aqui e nas especialidades): sem marcador (list-style: none, do
+            preflight do Tailwind), o Safari com VoiceOver deixa de anunciar a lista. */}
+        <ol role="list" className="reveal-on-scroll mt-11 grid md:grid-cols-6">
           {pathfinderClasses.map((pathfinderClass) => {
             // Guia é a última classe: destaque em amarelo, como no mockup.
             const isLastClass = pathfinderClass.name === "Guia";
@@ -56,7 +59,7 @@ export function ClassesSection() {
             Centenas de temas pra aprender. Cada um vira um distintivo costurado na faixa.
           </p>
 
-          <ul className="reveal-on-scroll mt-8 grid grid-cols-3 gap-x-3 gap-y-5.5 md:grid-cols-6">
+          <ul role="list" className="reveal-on-scroll mt-8 grid grid-cols-3 gap-x-3 gap-y-5.5 md:grid-cols-6">
             {featuredHonors.map((honor) => (
               <li key={honor.name} className="grid justify-items-center gap-2.5 text-center">
                 {/* Distintivo: círculo verde com borda tracejada amarela. Decorativo. */}

@@ -9,6 +9,7 @@ const inlineLinkClassName =
   "inline-flex min-h-11 items-center text-foreground underline underline-offset-4";
 
 // Chamada final, na faixa verde (surface) depois da silhueta de montanha.
+// Também fecha /sobre e /historia.
 // Sem número de WhatsApp, o botão some (return antecipado no WhatsappLink) e ficam só
 // os links para /participe e "Encontre um clube".
 export function ClosingSection() {
@@ -23,9 +24,10 @@ export function ClosingSection() {
               <span className="block">Tem de 10 a 15 anos?</span>{" "}
               <span className="block text-cta">Seu lugar é aqui.</span>
             </h2>
+            {/* Texto genérico de propósito: custo e uniforme ainda não têm resposta
+                ([A CONFIRMAR] em lib/participate-content.ts), então não são prometidos aqui. */}
             <p className="mt-4 text-foreground-muted">
-              Pais e responsáveis: idade, custo, uniforme e segurança em{" "}
-              {/* /participe chega na etapa 4. */}
+              Pais e responsáveis: perguntas e respostas em{" "}
               <Link href="/participe" className={inlineLinkClassName}>
                 Participe
               </Link>
