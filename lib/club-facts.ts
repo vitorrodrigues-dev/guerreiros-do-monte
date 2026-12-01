@@ -1,4 +1,4 @@
-import { meetingScheduleSchema } from "@/lib/content-schemas";
+import { clubPortalSchema, meetingScheduleSchema } from "@/lib/content-schemas";
 
 // Dia e horário das reuniões (CLAUDE.md: domingos, das 8h30 às 11h).
 // É o ÚNICO lugar para trocar o horário: a ficha da Home (club-facts-section.tsx), o texto
@@ -14,3 +14,26 @@ export const meetingSchedule = meetingScheduleSchema.parse({
   start: { dateTime: "08:30", label: "8h30" },
   end: { dateTime: "11:00", label: "11h" },
 });
+
+// O clube no portal oficial dos clubes (etapa 9). Consulta de 01/12/2026.
+// Resolve a pendência do CLAUDE.md sobre a página do clube no portal: o link entra em /sobre
+// (etapa 11) e já está no sameAs do JSON-LD (lib/seo.ts).
+// No portal, a reunião principal é "domingo, 08:30": bate com meetingSchedule acima.
+//
+// [A CONFIRMAR] endereço da igreja. O portal mostra o endereço, mas ele só entra no site
+// depois que a diretoria confirmar (revisão de conteúdo). Por isso ele não está aqui.
+export const clubPortal = clubPortalSchema.parse({
+  source: {
+    title: "Guerreiros do Monte no portal oficial dos Clubes de Desbravadores",
+    url: "https://clubes.adventistas.org/br/aml/23335/guerreiros-do-monte/",
+    consultedOn: "2026-12-01",
+  },
+  foundedOn: "2016-02-27",
+  association: "Associação Mineira Leste",
+  pathfinderRegion: 11,
+  fiveStarYears: [2025],
+  headcount: { members: 29, leadership: 22, total: 51 },
+});
+
+// Ano mais recente em que o clube foi 5 estrelas (o selo mostra este ano).
+export const latestFiveStarYear = clubPortal.fiveStarYears[clubPortal.fiveStarYears.length - 1];

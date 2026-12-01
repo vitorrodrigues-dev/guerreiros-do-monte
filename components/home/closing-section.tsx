@@ -24,8 +24,8 @@ export function ClosingSection() {
               <span className="block">Tem de 10 a 15 anos?</span>{" "}
               <span className="block text-cta">Seu lugar é aqui.</span>
             </h2>
-            {/* Texto genérico de propósito: custo e uniforme ainda não têm resposta
-                ([A CONFIRMAR] em lib/participate-content.ts), então não são prometidos aqui. */}
+            {/* Texto genérico de propósito: as respostas de custo e uniforme ainda têm partes
+                [A CONFIRMAR] (lib/participate-content.ts), então nada é prometido aqui. */}
             <p className="mt-4 text-foreground-muted">
               Pais e responsáveis: perguntas e respostas em{" "}
               <Link href="/participe" className={inlineLinkClassName}>

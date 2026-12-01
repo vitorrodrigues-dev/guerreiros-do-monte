@@ -37,7 +37,7 @@ const stencilFont = Saira_Stencil({
 //   no canonical e no og:url.
 // - title.template: a página escreve só "Sobre o clube"; o sufixo com "Machado Mineiro"
 //   vem daqui (CLAUDE.md).
-// - robots: no modo demo, o site inteiro fica fora do índice.
+// - robots: sem ALLOW_INDEXING=true, o site inteiro fica fora do índice.
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: { default: siteName, template: titleTemplate },

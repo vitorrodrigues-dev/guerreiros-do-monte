@@ -1,22 +1,35 @@
-type SiteMode = "demo" | "production";
+// Este arquivo só roda no build (Server Components, robots, sitemap). Nenhum Client Component
+// importa siteConfig: o que o navegador precisa (a URL do site, no botão de compartilhar)
+// chega pronto por props.
 
-// Acesso LITERAL: no build, o Next troca o texto process.env.NEXT_PUBLIC_SITE_MODE
-// pelo valor da variável. Formas dinâmicas como process.env[nome] ou
-// const { NEXT_PUBLIC_SITE_MODE } = process.env NÃO são substituídas.
-const rawSiteMode = process.env.NEXT_PUBLIC_SITE_MODE;
+// ---------- Indexação nos buscadores (etapa 9) ----------
+//
+// Até a etapa 9, a faixa "Versão de demonstração" e o noindex dependiam da mesma flag
+// (NEXT_PUBLIC_SITE_MODE). A faixa saiu do site; a indexação ganhou uma flag só dela.
+//
+// ALLOW_INDEXING não tem o prefixo NEXT_PUBLIC_ de propósito: só o build precisa dela (metadata,
+// robots e sitemap). Variável com NEXT_PUBLIC_ é copiada para o JavaScript do navegador;
+// sem o prefixo, ela fica só no servidor de build.
+const rawAllowIndexing = process.env.ALLOW_INDEXING?.trim();
 
-// Default seguro: só o valor exato "production" liga o modo produção.
-// Variável ausente, vazia ou digitada errado ("prod", "Production") vira demo,
-// para o site nunca ser indexado por engano.
-const mode: SiteMode = rawSiteMode === "production" ? "production" : "demo";
+// Default seguro: só o valor exato "true" libera o site para os buscadores.
+// Ausente, vazio ou digitado errado ("True", "sim", "1") deixa o site fora do índice,
+// para ele nunca ser indexado por engano. Continua desligado até a etapa de deploy.
+const allowIndexing = rawAllowIndexing === "true";
 
-if (rawSiteMode !== undefined && rawSiteMode !== "demo" && rawSiteMode !== "production") {
-  console.warn(
-    `NEXT_PUBLIC_SITE_MODE="${rawSiteMode}" não é "demo" nem "production". Usando "demo".`,
-  );
+if (rawAllowIndexing !== undefined && rawAllowIndexing !== "true" && rawAllowIndexing !== "false") {
+  console.warn(`ALLOW_INDEXING="${rawAllowIndexing}" não é "true" nem "false". O site fica fora do índice.`);
 }
 
-// Número do botão de WhatsApp. Acesso LITERAL, pelo mesmo motivo do NEXT_PUBLIC_SITE_MODE.
+// A flag antiga não faz mais nada. Avisa quem ainda tem a variável no .env.local ou na Vercel,
+// para ninguém achar que NEXT_PUBLIC_SITE_MODE=production liga a indexação.
+if (process.env.NEXT_PUBLIC_SITE_MODE !== undefined) {
+  console.warn("NEXT_PUBLIC_SITE_MODE não é mais usada (etapa 9). A indexação depende de ALLOW_INDEXING.");
+}
+
+// Número do botão de WhatsApp. Acesso LITERAL: no build, o Next troca o texto
+// process.env.NEXT_PUBLIC_WHATSAPP pelo valor da variável. Formas dinâmicas como
+// process.env[nome] ou const { NEXT_PUBLIC_WHATSAPP } = process.env NÃO são substituídas.
 // trim(): descarta espaço ou quebra de linha que tenha sobrado no fim do valor.
 const rawWhatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP?.trim();
 
@@ -38,7 +51,7 @@ if (!rawWhatsappNumber) {
 
 // Endereço público do site (ex.: https://guerreiros-do-monte.vercel.app), sem barra no fim.
 // Vira a base de todas as URLs absolutas: canonical, Open Graph, sitemap, robots e JSON-LD.
-// Acesso LITERAL, pelo mesmo motivo do NEXT_PUBLIC_SITE_MODE.
+// Acesso LITERAL, pelo mesmo motivo do NEXT_PUBLIC_WHATSAPP.
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 // Aceita https, ou http só em localhost/127.0.0.1 (testes locais). Devolve só a origem
@@ -64,10 +77,12 @@ const parsedSiteUrl = rawSiteUrl ? parseSiteUrl(rawSiteUrl) : null;
 const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
 const vercelSiteUrl = vercelProductionHost ? parseSiteUrl(`https://${vercelProductionHost}`) : null;
 
-// Em produção, uma URL errada faria o canonical, o Open Graph, o sitemap e o JSON-LD apontarem
-// para localhost: melhor o build parar do que publicar assim.
-if (mode === "production" && parsedSiteUrl === null && vercelSiteUrl === null) {
-  throw new Error("NEXT_PUBLIC_SITE_URL ausente ou fora do formato (https://dominio). Em produção ela é obrigatória.");
+// Com o site aberto aos buscadores, uma URL errada faria o canonical, o Open Graph, o sitemap e
+// o JSON-LD apontarem para localhost: melhor o build parar do que publicar assim.
+if (allowIndexing && parsedSiteUrl === null && vercelSiteUrl === null) {
+  throw new Error(
+    "NEXT_PUBLIC_SITE_URL ausente ou fora do formato (https://dominio). Com ALLOW_INDEXING=true ela é obrigatória.",
+  );
 }
 
 const siteUrl = parsedSiteUrl ?? vercelSiteUrl ?? "http://localhost:3000";
@@ -78,4 +93,4 @@ if (parsedSiteUrl === null) {
   );
 }
 
-export const siteConfig = { mode, whatsappNumber, siteUrl };
+export const siteConfig = { allowIndexing, whatsappNumber, siteUrl };

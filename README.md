@@ -33,8 +33,15 @@ O `.env.example` mostra o formato, só com valores de exemplo.
 | Variável | Para quê | Se faltar |
 |---|---|---|
 | `NEXT_PUBLIC_WHATSAPP` | Número dos botões de WhatsApp: só dígitos, `55` + DDD + número | Os botões somem e o build avisa |
-| `NEXT_PUBLIC_SITE_MODE` | `demo` (site fora do Google) ou `production` | Fica `demo` |
-| `NEXT_PUBLIC_SITE_URL` | Endereço público, com `https` e sem barra no fim | URLs absolutas saem com `http://localhost:3000` e o build avisa |
+| `ALLOW_INDEXING` | `true` libera o site para os buscadores. Qualquer outro valor deixa tudo fora do índice | Site fora do índice (o padrão até a diretoria aprovar) |
+| `NEXT_PUBLIC_SITE_URL` | Endereço público, com `https` e sem barra no fim | URLs absolutas saem com `http://localhost:3000` e o build avisa. Com `ALLOW_INDEXING=true`, o build para |
+
+`ALLOW_INDEXING` não tem o prefixo `NEXT_PUBLIC_` porque só o build precisa dela. Variável
+com `NEXT_PUBLIC_` é copiada para o JavaScript que vai para o navegador.
+
+`NEXT_PUBLIC_SITE_MODE` não existe mais (etapa 9): a faixa "Versão de demonstração" saiu do
+site e a indexação ganhou a flag própria. Se ela ainda estiver no `.env.local` ou na Vercel,
+o build avisa; pode apagar.
 
 ## Como trocar o horário das reuniões
 
@@ -121,6 +128,6 @@ foto **antes** do commit.
 
   Se um dia o site sair da Vercel (Cloudflare Pages ou GitHub Pages), esses cabeçalhos
   precisam ser recriados no outro serviço.
-- **Sair do modo demonstração:** na Vercel, defina `NEXT_PUBLIC_SITE_MODE=production` e
-  `NEXT_PUBLIC_SITE_URL` com o endereço final, e faça um novo deploy. A galeria continua
-  fora do Google mesmo em produção.
+- **Liberar o site para o Google (só com o aval da diretoria):** na Vercel, defina
+  `ALLOW_INDEXING=true` e `NEXT_PUBLIC_SITE_URL` com o endereço final, e faça um novo deploy.
+  A galeria continua fora do Google mesmo assim.

@@ -1,4 +1,4 @@
-import { meetingSchedule } from "@/lib/club-facts";
+import { latestFiveStarYear, meetingSchedule } from "@/lib/club-facts";
 import { aboutContentSchema } from "@/lib/content-schemas";
 
 // Textos de /sobre. Formato em lib/content-schemas.ts; o parse quebra o build se algo
@@ -9,10 +9,8 @@ import { aboutContentSchema } from "@/lib/content-schemas";
 // As classes vêm de lib/home-content.ts (a página reutiliza a seção da Home).
 //
 // Fica de fora até a diretoria confirmar (só em comentário, nunca na tela):
-// [A CONFIRMAR] link da página do próprio clube no portal clubes.adventistas.org
-//   (o CLAUDE.md diz que ele entra em "Sobre", mas o endereço não foi informado).
-//   Não há link para a raiz do portal aqui: ao lado de "cadastro atualizado", ele
-//   pareceria levar à página do clube.
+// O link da página do próprio clube no portal já existe (clubPortal, em lib/club-facts.ts,
+// etapa 9) e entra nesta página na etapa 11, junto com o selo de 5 estrelas de 2025.
 // [A CONFIRMAR] o que significa ser um clube "5 estrelas" (critérios da AML).
 // [A CONFIRMAR] nome por extenso do "SGC". O CLAUDE.md diz que o cadastro está atualizado
 //   no SGC e no clubes.adventistas.org; a sigla só entra na tela quando puder ser explicada.
@@ -35,7 +33,8 @@ export const aboutContent = aboutContentSchema.parse({
       `As reuniões são ${meetingSchedule.dayInSentence}, das ${meetingSchedule.start.label} às ${meetingSchedule.end.label}.`,
     ],
     historyLinkText: "Veja a história do clube",
-    sealCaption: "Clube 5 estrelas na Associação Mineira Leste, com cadastro atualizado.",
+    // O ano vem do portal oficial (lib/club-facts.ts): "Este Clube foi 05 Estrelas em: 2025".
+    sealCaption: `Clube 5 estrelas em ${latestFiveStarYear} na Associação Mineira Leste, com cadastro atualizado.`,
     // Foto de grupo em uniforme de gala (manifest). Já é 4:3: aparece inteira.
     photo: { slug: "grupo-gala-salao", framing: "original" },
   },

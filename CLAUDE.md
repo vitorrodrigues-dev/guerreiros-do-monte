@@ -2,7 +2,7 @@
 
 ## Contexto
 - Clube de Desbravadores Guerreiros do Monte, em Machado Mineiro (distrito de Águas Vermelhas/MG), Associação Mineira Leste (USeB). Público de 10 a 15 anos. Reuniões aos domingos, das 8h30 às 11h.
-- O clube é 5 estrelas e tem cadastro atualizado no SGC e no clubes.adventistas.org.
+- O clube foi 5 estrelas em 2025 (é o que o portal oficial afirma) e tem cadastro atualizado no SGC e no clubes.adventistas.org.
 - Autor: Vitor, estudante de ADS na FIAP, aprendendo Next.js, React e TypeScript. JavaScript e front-end são território novo para ele.
 - Objetivos: requisito acadêmico e portfólio no GitHub. O site é uma versão de demonstração apresentada à diretoria. Se for aprovado, vira o site oficial do clube.
 - Repositório no GitHub pessoal do Vitor (vitorrodrigues-dev).
@@ -15,13 +15,15 @@
 - Contato no MVP: botão de WhatsApp (`wa.me`) com o número do Vitor, só para demonstração. O número fica em variável de ambiente (`NEXT_PUBLIC_WHATSAPP`), em `.env.local` (fora do Git) e nas env vars da Vercel. Nunca hardcoded e nunca commitado. Se aprovado, troca para o número do diretor sem mexer no código.
 - `.env.example` só com placeholders; nunca copiar de `.env.local`.
 - "Encontre um clube" aponta para clubes.adventistas.org. A página do próprio clube no portal entra como link em "Sobre".
-- O brasão próprio do clube é o elemento principal. Emblema oficial dos Desbravadores só no rodapé; sai se a AML não autorizar.
+- O brasão próprio do clube é o elemento principal. Emblema oficial dos Desbravadores só no rodapé (`public/emblema-desbravadores-256.webp`, desde a etapa 9); sai se a AML não autorizar.
 - Fase 2: formulário (Server Action + Resend + Turnstile, sem banco), Keystatic e domínio próprio.
 
 ## Modo demonstração (até a diretoria aprovar)
-- Flag `NEXT_PUBLIC_SITE_MODE=demo`. Enquanto estiver em demo, o site inteiro fica `noindex` e o robots bloqueia tudo.
-- Faixa discreta no topo: "Versão de demonstração".
-- Ao aprovar, troca para `production` e o site passa a ser indexado.
+- O site continua sendo uma demonstração até a diretoria aprovar, mas isso não aparece mais na tela: a faixa "Versão de demonstração" saiu na etapa 9 (revisão de conteúdo).
+- A indexação tem uma flag própria, `ALLOW_INDEXING`, lida só no build (sem o prefixo `NEXT_PUBLIC_`, não vai para o navegador). Só o valor exato `true` libera. Ausente ou qualquer outro valor: o site inteiro fica `noindex, nofollow`, o robots bloqueia tudo e o sitemap sai vazio.
+- Continua desligada até a etapa de deploy e o aval da diretoria. Com `true`, `NEXT_PUBLIC_SITE_URL` passa a ser obrigatória (o build para sem ela).
+- A `/galeria` fica fora do índice mesmo com `ALLOW_INDEXING=true`.
+- `NEXT_PUBLIC_SITE_MODE` não é mais usada. Se ainda estiver definida, o build avisa.
 
 ## Rotas
 - `/`: hero com brasão, o que é o clube, local e horário, CTA de WhatsApp e link "Encontre um clube".
@@ -32,13 +34,18 @@
 - `/privacidade`: política curta e canal para pedir a remoção de uma foto.
 
 ## Linha do tempo (conteúdo)
+- 1926: primeiro acampamento de verão, em Michigan. (etapa 9)
+- 1948: o pastor Henry Bergh projeta a bandeira oficial. Grafia "Bergh", sempre. (etapa 9)
 - 1950: o Clube de Desbravadores é oficializado mundialmente pela Associação Geral.
+- 1954: surge a ideia dos camporis. (etapa 9)
 - 1955: primeiro clube sul-americano, em 4 de abril, na igreja de Miraflores, em Lima (Peru).
 - 1959: os primeiros clubes do Brasil surgem em Santa Catarina e em São Paulo. Não usar "o primeiro".
+- 1961: Ribeirão Preto recebe o lenço, as insígnias, o voto e a lei. (etapa 9)
+- 28/12/1983 a 04/01/1984: I Campori da Divisão Sul-Americana, em Foz do Iguaçu. (etapa 9)
 - 27/02/2016: fundação dos Guerreiros do Monte na IASD de Machado Mineiro, com apoio inicial do Clube Anjos da Fronteira (Divisa Alegre).
 - Jan/2017: o clube retoma as atividades com apoio dos Calebes de Lenço.
 - 29/06/2019: primeira uniformização, com batismo de desbravadores e presença do Clube Anjos da Fronteira e do pastor departamental de Desbravadores da AML, Agton Alves.
-- Hoje: clube 5 estrelas na Associação Mineira Leste.
+- Hoje: clube 5 estrelas em 2025 na Associação Mineira Leste.
 
 Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na igreja podem entrar.
 
@@ -54,13 +61,14 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 - Template de título: `%s | Guerreiros do Monte – Desbravadores de Machado Mineiro`. Sempre citar Machado Mineiro, porque existem outros clubes com o mesmo nome.
 - `metadata` com `metadataBase`, Open Graph, `twitter: summary_large_image` e `canonical`.
 - Imagem OG gerada com `app/opengraph-image.tsx` (`next/og`): card verde e preto com o brasão.
-- `app/sitemap.ts` e `app/robots.ts`, os dois respeitando o modo demo.
-- JSON-LD `Organization`/`NGO` com `foundingDate` 2016-02-27, `parentOrganization` (AML), `sameAs` (Instagram) e `addressLocality` "Machado Mineiro". Nunca `LocalBusiness`.
+- `app/sitemap.ts` e `app/robots.ts`, os dois respeitando a flag `ALLOW_INDEXING`.
+- JSON-LD `Organization`/`NGO` com `foundingDate` 2016-02-27, `parentOrganization` (AML), `sameAs` (página do clube no portal oficial; Instagram quando o endereço for confirmado) e `addressLocality` "Machado Mineiro". Nunca `LocalBusiness`.
 - Compartilhamento com `navigator.share`, com fallback para `wa.me/?text=` e "copiar link". Nenhum widget de terceiros.
 
 ## Design
 - Cores (tokens em `app/globals.css`): fundo `#0B0F0C`, texto `#F5F5F0`, texto secundário `#C9D1CA`, superfície `#14532D`, acento `#4ADE80`, CTA `#FACC15` com texto preto, borda `#4B6B53`.
 - Visual de acampamento (etapa 3.5): `ember #F7931E` (laranja do brasão), `paper #F2EBDD` (fundo claro) com texto `paper-foreground #2B3A2F`, `background-raised #101812`, `line #1F2B23`, `mountain-far #0F2417` e `mountain-mid #12341F`.
+- Cores das 11 áreas de especialidade (etapa 9): `area-ad`, `area-hm`, `area-aa`, `area-am`, `area-eb`, `area-ap`, `area-ar`, `area-cs`, `area-en`, `area-hd`, `area-me` (sufixo = sigla da área). Texto sobre background e background-raised (todas ≥ 7,08:1) ou fundo com texto background por cima. Nunca texto pequeno sobre surface, nunca sobre paper. O nome da área sempre junto, em texto.
 - Regra do ember: decorativo e rótulos curtos. Texto pequeno só sobre background, background-raised e as montanhas do hero (≥ 5,9:1). Sobre surface, só texto grande (3,97:1). Sobre paper, nunca (1,94:1). Accent também nunca sobre paper (1,47:1).
 - Não usar `#008000` como texto sobre preto: o contraste reprova no AA.
 - Fontes via `next/font`: Source Sans 3 no corpo (16 a 18px, `line-height` 1,6); Barlow Condensed 700/800 nos títulos; Saira Stencil 400 (export `Saira_Stencil`) só em rótulos curtos, em caixa alta.
@@ -89,6 +97,7 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 8. Deploy na Vercel e README com "como trocar horário, número e fotos".
 
 ## Pendências
+- Revisão de conteúdo (etapas 9 a 14): `design-ref/revisao-conteudo.md`. Os dados de referência ficam em arquivos validados com zod (`lib/club-facts.ts`, `lib/movement-facts.ts`, `lib/pathfinder-symbols.ts`, `lib/honor-areas.ts`, `lib/impact-cases.ts`), cada um com a fonte e a data da consulta.
 - Brasão em alta resolução: o ideal é o arquivo original de quem desenhou. Se só houver foto, vetorizar antes de usar.
 - Na apresentação à diretoria: estender a autorização de imagem para o site, decidir o número de WhatsApp oficial e saber se a AML autoriza o emblema.
 - Confirmar o que é "clube remanescente" no registro da uniformização de 2019.

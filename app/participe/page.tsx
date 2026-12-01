@@ -165,6 +165,14 @@ function FaqList() {
                 {paragraph}
               </p>
             ))}
+            {/* Fonte oficial da resposta, quando existe (ex.: Manual Administrativo). */}
+            {item.link && (
+              <p>
+                <a href={item.link.url} className={textLinkClassName}>
+                  {item.link.text}
+                </a>
+              </p>
+            )}
           </div>
         </details>
       ))}

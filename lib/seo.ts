@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { clubPortal } from "@/lib/club-facts";
 import { siteConfig } from "@/lib/site-config";
 
 // SEO (etapa 6): metadata de cada página, robots por modo e o JSON-LD do clube.
 // Regras no CLAUDE.md, seções "SEO" e "Modo demonstração".
+// A indexação depende só de ALLOW_INDEXING (lib/site-config.ts), desligada por padrão.
 
 // Nome do site, sempre com "Machado Mineiro": existem outros clubes com o mesmo nome.
 export const siteName = "Guerreiros do Monte – Desbravadores de Machado Mineiro";
@@ -17,14 +19,14 @@ export const siteDescription =
 type RobotsOptions = {
   // Página com foto de pessoas (Home, /sobre, /galeria): noimageindex também em produção.
   hasPhotosOfPeople?: boolean;
-  // Página sempre fora do índice, até em produção (/galeria).
+  // Página sempre fora do índice, mesmo com a indexação ligada (/galeria).
   alwaysNoindex?: boolean;
 };
 
-// No modo demo, o site inteiro fica fora do índice (noindex, nofollow).
-// Em produção, só a /galeria continua fora.
+// Sem ALLOW_INDEXING=true, o site inteiro fica fora do índice (noindex, nofollow).
+// Com ela ligada, só a /galeria continua fora.
 export function buildRobots({ hasPhotosOfPeople = false, alwaysNoindex = false }: RobotsOptions = {}) {
-  const indexable = siteConfig.mode === "production" && !alwaysNoindex;
+  const indexable = siteConfig.allowIndexing && !alwaysNoindex;
   return {
     index: indexable,
     follow: indexable,
@@ -86,9 +88,11 @@ export function buildPageMetadata({ title, description, path, ...robotsOptions }
 
 // JSON-LD do clube (schema.org). Vai só na Home.
 // - "NGO" (organização sem fins lucrativos), nunca "LocalBusiness" (CLAUDE.md).
-// - Só fatos do CLAUDE.md: fundação, associação (parentOrganization) e localidade.
-// - Sem sameAs até o Vitor passar o endereço do Instagram.
-//   [A CONFIRMAR] endereço do Instagram do clube (entra em sameAs).
+// - Só fatos verificados: fundação e associação (portal oficial, lib/club-facts.ts) e localidade.
+// - sameAs: outras páginas que são do MESMO clube. Ajuda o buscador a ligar o site ao perfil
+//   do clube no portal oficial (etapa 9).
+//   [A CONFIRMAR] endereço do Instagram do clube: entra em sameAs ao lado do portal. O endereço
+//   não está nos dados verificados da revisão de conteúdo, então não foi adivinhado.
 export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -98,7 +102,7 @@ export function buildOrganizationJsonLd() {
     description: siteDescription,
     url: `${siteConfig.siteUrl}/`,
     logo: `${siteConfig.siteUrl}/brasao-960.webp`,
-    foundingDate: "2016-02-27",
+    foundingDate: clubPortal.foundedOn,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Machado Mineiro",
@@ -107,7 +111,8 @@ export function buildOrganizationJsonLd() {
     },
     parentOrganization: {
       "@type": "Organization",
-      name: "Associação Mineira Leste",
+      name: clubPortal.association,
     },
+    sameAs: [clubPortal.source.url],
   };
 }

@@ -27,6 +27,26 @@
   --color-mountain-far: #0F2417; /* montanha do fundo, no hero */
   --color-mountain-mid: #12341F; /* montanha do meio, no hero */
 
+  /* Etapa 9: cor de cada área de especialidade (Manual de Especialidades da DSA, 2025).
+     Sufixo = sigla da área em minúsculas (lib/honor-areas.ts). As cores do manual foram lidas
+     de uma digitalização e clareadas até passar no contraste, mantendo o tom de cada uma.
+     USO: texto sobre background e background-raised (todas ≥ 7,08:1, AAA), ou fundo com
+     texto background por cima (a mesma conta, ≥ 7,56:1). Sobre surface, não: AA, AP, CS, AM,
+     EN e HM reprovam para texto pequeno (3,57 a 4,41:1). Sobre paper, nunca (≤ 2,15:1).
+     A cor nunca carrega a informação sozinha: o nome da área vai junto, em texto.
+     Contraste: background / background-raised. */
+  --color-area-ad: #D9A6E6; /* ADRA, lilás: 9,70 / 9,08 */
+  --color-area-hm: #4FC7B5; /* Artes e Habilidades Manuais, verde-azulado: 9,35 / 8,76 */
+  --color-area-aa: #C9996B; /* Atividades Agrícolas, marrom: 7,59 / 7,11 */
+  --color-area-am: #6FA8F2; /* Atividades Missionárias e Comunitárias, azul: 7,87 / 7,37 */
+  --color-area-eb: #9DD4F5; /* Ensinos Bíblicos, azul claro: 12,11 / 11,34 */
+  --color-area-ap: #F2845C; /* Atividades Profissionais, laranja-avermelhado: 7,57 / 7,09 */
+  --color-area-ar: #7DCB6A; /* Atividades Recreativas, verde: 9,76 / 9,15 */
+  --color-area-cs: #A894F5; /* Ciência e Saúde, roxo: 7,56 / 7,08 */
+  --color-area-en: #A3ABA5; /* Estudos da Natureza, cinza: 8,20 / 7,69 */
+  --color-area-hd: #EBD36A; /* Habilidades Domésticas, amarelo: 12,92 / 12,10 */
+  --color-area-me: #D9DDDA; /* Mestrados, cinza claro: 14,07 / 13,18 */
+
   /* Tamanhos dos títulos grandes. O valor do meio soma rem + vw: a parte em rem cresce com o
      zoom do navegador (WCAG 1.4.4) e a parte em vw acompanha a largura da tela.
      vw aqui é só tamanho de fonte, nunca largura de elemento. */

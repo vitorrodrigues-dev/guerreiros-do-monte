@@ -1,16 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DemoBanner } from "@/components/demo-banner";
 import { MainMenu } from "@/components/main-menu";
-import { siteConfig } from "@/lib/site-config";
 
 // Server Component: o header inteiro vira HTML no build.
 // Só o MainMenu (botão + lista de links) é Client Component.
+// Sem a faixa "Versão de demonstração": ela saiu na etapa 9. A indexação, que dependia da
+// mesma flag, agora tem a flag própria dela (ALLOW_INDEXING, em lib/site-config.ts).
 export function SiteHeader() {
   return (
     <header className="border-b border-border">
-      {siteConfig.mode === "demo" && <DemoBanner />}
-
       <nav
         aria-label="Principal"
         className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2"

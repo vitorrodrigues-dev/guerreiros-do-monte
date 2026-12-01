@@ -7,14 +7,12 @@ import { participateContentSchema } from "@/lib/content-schemas";
 // citada). Pergunta sem resposta fica aqui, em comentário, e não aparece na tela. Para essas
 // dúvidas, a página oferece o botão de WhatsApp.
 //
-// [A CONFIRMAR] Quanto custa? (inscrição, mensalidade, acampamentos)
-// [A CONFIRMAR] Precisa de uniforme? Quanto custa e quando é usado?
-// [A CONFIRMAR] Quem acompanha os desbravadores nas reuniões e nas saídas? Precisa de
-//   autorização dos pais para acampamentos?
+// Etapa 9: custo, uniforme e segurança entraram com os dados verificados em 01/12/2026
+// (design-ref/revisao-conteudo.md). O que ainda falta fica marcado em cada resposta.
+//
 // [A CONFIRMAR] O site publica foto do meu filho? O site já tem fotos de grupo, mas a
 //   autorização de imagem para o site ainda depende da diretoria. Por enquanto o tema fica
 //   só em /privacidade (só fotos de grupo, nenhum nome, pedido de remoção pelo WhatsApp).
-// [A CONFIRMAR] Precisa ser adventista para participar?
 // [A CONFIRMAR] Como é a inscrição? (ficha, documentos, autorização dos responsáveis)
 // [A CONFIRMAR] Endereço do ponto de encontro. Por isso o link do mapa aponta para a
 //   localidade (Machado Mineiro), não para um endereço.
@@ -63,12 +61,54 @@ export const participateContent = participateContentSchema.parse({
         ],
       },
       {
-        // Religião: fundação na IASD e AML (CLAUDE.md) + a frente espiritual do tripé (Home).
+        // Religião: fundação na IASD e AML (CLAUDE.md) + a frente espiritual do tripé (Home)
+        // + a fonte oficial: meninos e meninas de qualquer fé podem participar (etapa 9).
+        // [A CONFIRMAR] link da página oficial que diz "de qualquer fé" (vira o link desta
+        //   resposta quando chegar).
         question: "O clube é ligado a alguma igreja?",
         answer: [
           "Sim. O clube foi fundado na Igreja Adventista do Sétimo Dia de Machado Mineiro e faz parte da Associação Mineira Leste.",
+          "Meninos e meninas de qualquer fé podem participar.",
           "A fé é uma das três frentes do desbravador, ao lado do corpo e da mente, com Bíblia, oração e louvor.",
         ],
+      },
+      {
+        // Não existe taxa nacional: cada clube define a sua. Acampamentos e camporis à parte.
+        // [A CONFIRMAR] valor da mensalidade do Guerreiros do Monte. Quando a diretoria
+        //   informar, ele substitui a segunda frase.
+        question: "Quanto custa?",
+        answer: [
+          "Não existe uma taxa nacional: cada clube define a sua.",
+          "O valor no Guerreiros do Monte é informado pela diretoria.",
+          "Acampamentos e camporis são cobrados à parte.",
+        ],
+      },
+      {
+        // Faixa de preço de mercado: R$ 300 a R$ 400, consulta de 01/12/2026 (número de fonte
+        // externa: sempre com a data).
+        // [A CONFIRMAR] peças do uniforme de gala. Saem do Regulamento de Uniformes (RUD),
+        //   que estava fora do ar em 01/12/2026. Não listar de cabeça.
+        // [A CONFIRMAR] link da lista de fornecedores no portal oficial (vira o link desta
+        //   resposta quando chegar).
+        question: "Precisa de uniforme?",
+        answer: [
+          "Para visitar, não precisa.",
+          // "Uniforme oficial, ou uniforme de gala": página oficial de Símbolos.
+          "O uniforme oficial dos Desbravadores é o de gala. Em consulta de 1º de dezembro de 2026, ele custava entre R$ 300 e R$ 400 no mercado.",
+          "O portal oficial dos Desbravadores tem uma lista de fornecedores.",
+        ],
+      },
+      {
+        // Tudo previsto no Manual Administrativo de Desbravadores (link abaixo).
+        question: "E a segurança nas saídas e nos acampamentos?",
+        answer: [
+          "O Manual Administrativo dos Desbravadores prevê ficha de saúde, autorização de saída assinada pelos responsáveis, seguro anual e normas para caminhadas e acampamentos.",
+          "Venha conhecer a diretoria numa reunião de domingo.",
+        ],
+        link: {
+          text: "Manual Administrativo dos Desbravadores",
+          url: "https://www.adventistas.org/pt/desbravadores/manual-administrativo-de-desbravadores/",
+        },
       },
     ],
     // Portal de bambu num Campori, sem pessoas (fora da /galeria: pageOnly no manifest).

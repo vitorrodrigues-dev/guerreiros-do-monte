@@ -39,6 +39,29 @@ const clockTime = z.iso.time({ precision: -1 });
 // Link externo: só https.
 const httpsUrl = z.url({ protocol: /^https$/ });
 
+// De onde veio um dado (etapa 9). Regra da revisão de conteúdo: todo número de fonte externa
+// aparece com a data da consulta, e toda afirmação tem origem. A página de fontes (etapa 14)
+// lista estes objetos.
+// - url null: o link existe, mas ainda não foi passado para o projeto. O arquivo de dados
+//   marca [A CONFIRMAR] ao lado, e a tela não pode mostrar o dado sem a fonte.
+// - publishedOn: só para notícia ou documento com data de publicação conhecida.
+const sourceSchema = z.strictObject({
+  title: displayText,
+  url: httpsUrl.nullable(),
+  publishedOn: z.iso.date().optional(),
+  consultedOn: z.iso.date(),
+});
+export type Source = z.infer<typeof sourceSchema>;
+
+// A mesma fonte, quando o link é obrigatório (páginas oficiais que já foram consultadas).
+const sourceWithUrlSchema = sourceSchema.extend({ url: httpsUrl });
+
+// Referência bíblica no formato "Livro capítulo:versículo": "Lucas 2:52", "Gênesis 15:1",
+// "Apocalipse 14:6-14". O livro pode começar com número ("1 Coríntios 13:4").
+const bibleReference = z
+  .string()
+  .regex(/^([1-3] )?[A-ZÀ-Ú][a-zà-ú]+ \d+:\d+(-\d+)?$/, 'use "Livro capítulo:versículo", como "Lucas 2:52"');
+
 // ---------- Horário das reuniões (lib/club-facts.ts) ----------
 
 // Um lugar só para o dia e o horário: a ficha da Home, /sobre e /participe leem daqui.
@@ -282,9 +305,11 @@ export const historyContentSchema = z.strictObject({
 // ---------- /participe (lib/participate-content.ts) ----------
 
 // Pergunta e resposta do FAQ. Só entra aqui pergunta COM resposta.
+// link (opcional): a fonte oficial da resposta, mostrada depois dos parágrafos.
 const faqItemSchema = z.strictObject({
   question: displayText.endsWith("?"),
   answer: z.array(displayText).min(1),
+  link: z.strictObject({ text: displayText, url: httpsUrl }).optional(),
 });
 
 // ---------- /galeria (lib/gallery-content.ts) ----------
@@ -354,3 +379,264 @@ export const participateContentSchema = z.strictObject({
     text: displayText,
   }),
 });
+
+// =========================================================================================
+// DADOS DE REFERÊNCIA (etapa 9)
+//
+// Fatos verificados em 01/12/2026 (design-ref/revisao-conteudo.md, "Dados verificados").
+// Cada arquivo de dados guarda a fonte junto com o fato. As páginas das etapas 10 a 13 só
+// leem estes dados: nenhum texto de referência fica escrito dentro de componente.
+// =========================================================================================
+
+// ---------- O clube no portal oficial (lib/club-facts.ts) ----------
+
+export const clubPortalSchema = z.strictObject({
+  source: sourceWithUrlSchema,
+  foundedOn: z.iso.date(),
+  association: displayText,
+  // "11a Região DBV" no portal: guardado só o número.
+  pathfinderRegion: z.int().min(1),
+  // Anos em que o clube foi 5 estrelas, em ordem crescente. O portal diz:
+  // "Este Clube foi 05 Estrelas em: 2025".
+  fiveStarYears: z
+    .array(z.int().min(2016))
+    .min(1)
+    .refine(isStrictlyAscending, { message: "anos em ordem crescente, sem repetir" }),
+  // Contagem do portal na data da consulta: membros, diretoria e total.
+  headcount: z
+    .strictObject({
+      members: z.int().min(0),
+      leadership: z.int().min(0),
+      total: z.int().min(1),
+    })
+    .refine((count) => count.members + count.leadership === count.total, {
+      message: "members + leadership precisa dar o total",
+      path: ["total"],
+    }),
+});
+
+// ---------- Escala do movimento e Campori (lib/movement-facts.ts) ----------
+
+const movementCountSchema = z.strictObject({
+  // "Mundo", "América do Sul", "Brasil", "Associação Mineira Leste".
+  scope: displayText,
+  pathfinders: z.int().positive(),
+  clubs: z.int().positive(),
+});
+
+// Cada recorte está dentro do anterior (Mundo > América do Sul > Brasil > AML), então os
+// números nunca podem crescer de um item para o seguinte. Pega número trocado de linha.
+function eachCountFitsInPrevious(counts: z.infer<typeof movementCountSchema>[]) {
+  return counts.every(
+    (count, index) =>
+      index === 0 ||
+      (count.pathfinders <= counts[index - 1].pathfinders && count.clubs <= counts[index - 1].clubs),
+  );
+}
+
+export const movementScaleSchema = z.strictObject({
+  source: sourceWithUrlSchema,
+  counts: z.array(movementCountSchema).min(1).refine(eachCountFitsInPrevious, {
+    message: "do maior recorte para o menor: nenhum número pode crescer de um item para o seguinte",
+  }),
+  // "Especialidades registradas na DSA" no painel.
+  honorsRegisteredInSouthAmerica: z.int().positive(),
+});
+
+// Público de um Campori. "reported": número de um evento que já aconteceu.
+// "forecast": previsão de um evento que ainda não aconteceu. A regra da revisão de conteúdo
+// ("nunca escrever que 120 mil já participaram") vira validação: a previsão precisa dizer
+// "previsão" no texto e só vale para Campori depois da data da consulta (ver camporiFactsSchema).
+const camporiAttendanceSchema = z.discriminatedUnion("kind", [
+  z.strictObject({
+    kind: z.literal("reported"),
+    count: z.int().positive(),
+    label: displayText,
+    source: sourceSchema,
+  }),
+  z.strictObject({
+    kind: z.literal("forecast"),
+    count: z.int().positive(),
+    label: displayText.regex(/previsão/i, 'previsão precisa dizer "previsão" no texto'),
+    source: sourceSchema,
+  }),
+]);
+
+const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "ano e mês, como 2019-01");
+
+const camporiEditionSchema = z.strictObject({
+  // Número da edição sul-americana (I, V, VI): guardado como inteiro.
+  edition: z.int().min(1),
+  name: displayText.optional(),
+  place: displayText,
+  // Começo do evento, para a máquina: data completa ou ano e mês. ISO compara como texto.
+  startsOn: z.union([z.iso.date(), yearMonth]),
+  dateLabel: displayText,
+  attendance: camporiAttendanceSchema.optional(),
+});
+
+export const camporiFactsSchema = z
+  .strictObject({
+    // "O Campori sul-americano acontece a cada cinco anos."
+    intervalYears: z.int().positive(),
+    editions: z.array(camporiEditionSchema).min(1),
+    consultedOn: z.iso.date(),
+  })
+  .refine(
+    (facts) =>
+      facts.editions.every((edition) => {
+        if (edition.attendance === undefined) {
+          return true;
+        }
+        // "2027-01" > "2026-12-01": comparação de texto, que funciona com datas ISO.
+        const isFuture = edition.startsOn > facts.consultedOn;
+        // Público só como previsão no futuro, e só como número informado no passado.
+        return edition.attendance.kind === "forecast" ? isFuture : !isFuture;
+      }),
+    {
+      message: "Campori futuro só pode ter público de previsão; Campori passado, só público informado",
+      path: ["editions"],
+    },
+  );
+
+// ---------- Ideais, emblema, bandeira, hino e lenço (lib/pathfinder-symbols.ts) ----------
+
+// Os seis ideais, na ordem da página oficial de Símbolos. O Propósito NÃO é um deles:
+// pertence ao Ministério Jovem (errata oficial de 17/11/2014).
+const idealNames = ["Voto", "Lei", "Alvo", "Lema", "Objetivo", "Voto de Fidelidade à Bíblia"] as const;
+
+// O texto oficial é copiado da fonte, sem reescrever. A Lei é uma lista com abertura;
+// os outros são uma frase só.
+const idealSchema = z.discriminatedUnion("format", [
+  z.strictObject({ name: z.enum(idealNames), format: z.literal("text"), text: displayText }),
+  z.strictObject({
+    name: z.enum(idealNames),
+    format: z.literal("list"),
+    intro: displayText,
+    lines: z.array(displayText).min(1),
+  }),
+]);
+export type PathfinderIdeal = z.infer<typeof idealSchema>;
+
+export const pathfinderIdealsSchema = z.strictObject({
+  source: sourceWithUrlSchema,
+  ideals: z
+    .array(idealSchema)
+    .refine((ideals) => ideals.map((ideal) => ideal.name).join("|") === idealNames.join("|"), {
+      message: `os ideais são exatamente estes seis, nesta ordem: ${idealNames.join(", ")}`,
+    }),
+  // Observação de que o Propósito não é ideal, com o link da errata.
+  purposeNote: z.strictObject({ text: displayText, source: sourceWithUrlSchema }),
+});
+
+// Cada parte do emblema e o que ela significa, pela página oficial de Símbolos.
+const emblemPartSchema = z.strictObject({
+  part: displayText,
+  kind: z.enum(["forma", "cor"]),
+  meaning: displayText,
+  references: z.array(bibleReference),
+});
+export type EmblemPart = z.infer<typeof emblemPartSchema>;
+
+export const emblemSchema = z.strictObject({
+  source: sourceWithUrlSchema,
+  parts: z
+    .array(emblemPartSchema)
+    .refine((parts) => new Set(parts.map((item) => item.part)).size === parts.length, {
+      message: "parte do emblema repetida",
+    })
+    .refine((parts) => parts.filter((item) => item.kind === "cor").length === 4, {
+      message: "o emblema tem quatro cores: vermelho, amarelo, branco e azul",
+    }),
+});
+
+// Bandeira e hino. O hino entra só com a história e o link oficial: NUNCA a letra, nem um
+// trecho (a partitura declara detentor de direitos). Por isso não existe campo para a letra.
+export const flagAndAnthemSchema = z.strictObject({
+  source: sourceWithUrlSchema,
+  flag: z.strictObject({
+    designedIn: z.string().regex(/^\d{4}$/, "só o ano, como 1948"),
+    designer: displayText,
+  }),
+  anthem: z.strictObject({
+    // "1949-05": maio de 1949, para <time dateTime>.
+    writtenIn: yearMonth,
+    writtenInLabel: displayText,
+    author: displayText,
+    officializedIn: z.string().regex(/^\d{4}$/, "só o ano, como 1952"),
+  }),
+});
+
+// O lenço, separando o que é prática do movimento do que é tradição. Sem medida, tecido nem
+// código de emblema: o Regulamento de Uniformes (RUD) estava fora do ar em 01/12/2026.
+export const scarfSchema = z.strictObject({
+  practices: z.array(displayText).min(1),
+  leaderScarf: displayText,
+  // O rótulo aparece na tela, para ninguém ler tradição como norma publicada.
+  tradition: z.strictObject({ label: shortLabel, items: z.array(displayText).min(1) }),
+});
+
+// ---------- Áreas e especialidades (lib/honor-areas.ts) ----------
+
+// Siglas das 11 áreas do Manual de Especialidades da DSA (edição 2025). Cada uma tem um token
+// de cor em app/globals.css: --color-area-ad, --color-area-hm etc. (sigla em minúsculas).
+export const honorAreaCodes = ["AD", "HM", "AA", "AM", "EB", "AP", "AR", "CS", "EN", "HD", "ME"] as const;
+const honorAreaCodeSchema = z.enum(honorAreaCodes);
+export type HonorAreaCode = z.infer<typeof honorAreaCodeSchema>;
+
+const honorAreaSchema = z.strictObject({
+  code: honorAreaCodeSchema,
+  name: displayText,
+  // Como a cor aparece no manual ("lilás", "marrom"). A cor da tela é o token, ajustado para
+  // passar no contraste; esta é só a referência.
+  manualColor: displayText,
+});
+
+// Uma especialidade: só nomes confirmados no manual. Nome errado é visível para qualquer
+// desbravador, então nada de nome "de cabeça".
+const honorSchema = z.strictObject({ area: honorAreaCodeSchema, name: displayText });
+export type Honor = z.infer<typeof honorSchema>;
+
+export const honorCatalogSchema = z
+  .strictObject({
+    source: sourceSchema,
+    edition: z.int().min(2000),
+    honorCount: z.int().positive(),
+    masterCount: z.int().positive(),
+    areas: z.array(honorAreaSchema),
+    honors: z.array(honorSchema).min(1),
+  })
+  // Todas as 11 áreas, cada uma uma vez só.
+  .refine(
+    (catalog) =>
+      catalog.areas.length === honorAreaCodes.length &&
+      new Set(catalog.areas.map((area) => area.code)).size === honorAreaCodes.length,
+    {
+      message: `as áreas são exatamente as ${honorAreaCodes.length} siglas do manual, sem repetir`,
+      path: ["areas"],
+    },
+  )
+  .refine((catalog) => new Set(catalog.honors.map((honor) => honor.name)).size === catalog.honors.length, {
+    message: "especialidade repetida",
+    path: ["honors"],
+  });
+
+// ---------- Casos de impacto (lib/impact-cases.ts) ----------
+
+// O que os desbravadores fizeram, com a notícia de cada caso.
+export const impactCasesSchema = z
+  .array(
+    z.strictObject({
+      title: displayText,
+      place: displayText,
+      // Ano ou data, quando a fonte diz. Nem todo caso tem data na fonte.
+      dateTime: timelineDateTime.optional(),
+      dateLabel: displayText.optional(),
+      text: displayText,
+      source: sourceSchema,
+    }),
+  )
+  .min(1)
+  .refine((cases) => cases.every((item) => (item.dateTime === undefined) === (item.dateLabel === undefined)), {
+    message: "dateTime e dateLabel andam juntos: os dois ou nenhum",
+  });
