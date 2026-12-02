@@ -4,6 +4,7 @@ import { ClassesSection } from "@/components/home/classes-section";
 import { ClosingSection } from "@/components/home/closing-section";
 import { ClubFactsSection } from "@/components/home/club-facts-section";
 import { HomeHero } from "@/components/home/home-hero";
+import { HonorsSection } from "@/components/home/honors-section";
 import { TripodSection } from "@/components/home/tripod-section";
 import { buildOrganizationJsonLd, buildPageMetadata, siteDescription } from "@/lib/seo";
 
@@ -21,6 +22,8 @@ export const metadata: Metadata = buildPageMetadata({
 const organizationJsonLd = JSON.stringify(buildOrganizationJsonLd()).replace(/</g, "\\u003c");
 
 // Home. Server Component: tudo vira HTML no build, sem JavaScript de página.
+// Etapa 10: a faixa de especialidades (HonorsSection) entrou depois das classes; a ordem dela
+// é sorteada a cada build (ver components/home/honors-section.tsx).
 // O <main> vem do layout; aqui entram só as seções, na ordem do mockup aprovado
 // (design-ref/home-acampamento.html). Cada seção tem o seu h2 e aria-labelledby;
 // o único h1 está no hero.
@@ -38,6 +41,7 @@ export default function HomePage() {
       <HomeHero />
       <TripodSection />
       <ClassesSection />
+      <HonorsSection />
       <ActivitiesSection />
       <ClubFactsSection />
       <ClosingSection />

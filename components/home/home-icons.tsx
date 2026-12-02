@@ -22,48 +22,27 @@ const iconDrawings: Record<HomeIconName, ReactNode> = {
       <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2" />
     </>
   ),
-  // Chama sobre uma base (tripé: espiritual)
+  // Chama sobre uma base (tripé: espiritual; bloco "Fogueira")
   flame: (
     <>
       <path d="M12 2.5c.8 3.6 5 5.6 5 10.2A5 5 0 0 1 7 12.7c0-2.2 1.2-3.6 2.4-4.6.2 1.8 1 2.8 2 3.2C11 8.6 11.2 5.2 12 2.5Z" />
       <path d="M5 21.5h14" />
     </>
   ),
-  // Nó (especialidade: Nós e Amarras)
+  // Nó (bloco "Nós e amarras")
   knot: <path d="M3 12c0-4 4-6 7-3l4 6c3 3 7 1 7-3s-4-6-7-3l-4 6c-3 3-7 1-7-3Z" />,
-  // Cruz de primeiros socorros
-  "first-aid": (
-    <>
-      <rect x="3" y="3" width="18" height="18" rx="4" />
-      <path d="M12 7.5v9M7.5 12h9" />
-    </>
-  ),
-  // Barraca (especialidade: Arte de Acampar)
+  // Barraca (bloco "Acampamento")
   tent: (
     <>
       <path d="M2 20L12 4l10 16Z" />
       <path d="M9 20l3-5 3 5" />
     </>
   ),
-  // Bússola simples (especialidade: Orientação)
-  compass: (
+  // Bandeira num mastro (bloco "Ordem Unida": a formação segue a bandeira)
+  flag: (
     <>
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="M15.5 8.5L13.4 13.4 8.5 15.5l2.1-4.9Z" />
-    </>
-  ),
-  // Lua e estrela (especialidade: Astronomia)
-  "moon-star": (
-    <>
-      <path d="M14 3a8.5 8.5 0 1 0 7 12.5A7 7 0 0 1 14 3Z" />
-      <path d="M18 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z" />
-    </>
-  ),
-  // Monitor (especialidade: Computação)
-  monitor: (
-    <>
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M8 20h8M12 16v4" />
+      <path d="M5 21.5V2.5" />
+      <path d="M5 4h12.5l-2.5 4 2.5 4H5" />
     </>
   ),
 };

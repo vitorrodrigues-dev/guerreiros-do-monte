@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { NightSky } from "@/components/home/night-sky";
 import { WhatsappLink } from "@/components/whatsapp-link";
+import { heroCopy } from "@/lib/home-content";
 
 // Brasas que sobem da fogueira do brasão. Posição horizontal (left), atraso, duração e
 // desvio lateral (drift) diferentes em cada uma, para não subirem em fila.
@@ -23,6 +24,8 @@ const embers = [
 const enterOrder = (order: number) => ({ "--order": order }) as CSSProperties;
 
 // Hero da Home: céu com montanhas, brasão com brilho de fogueira, título e os dois CTAs.
+// Etapa 10: só o subtítulo e o parágrafo mudaram, e agora vêm de lib/home-content.ts (lá estão
+// as três opções entregues). Animação, tarja e título continuam como estavam.
 // overflow-hidden: o brilho passa das bordas do brasão de propósito e não pode criar rolagem.
 export function HomeHero() {
   return (
@@ -85,12 +88,11 @@ export function HomeHero() {
             style={enterOrder(4)}
             className="enter-on-load mt-4.5 font-display text-3xl leading-none font-bold text-cta uppercase md:text-4xl lg:text-5xl"
           >
-            Barraca, fogueira, trilha e lama.
+            {heroCopy.subtitle}
           </p>
 
-          <p style={enterOrder(5)} className="enter-on-load mt-3.5 max-w-[36ch] text-foreground-muted md:text-xl">
-            Desbravador cresce em três frentes: no corpo, na mente e na fé. Em Machado
-            Mineiro&nbsp;(MG), todo domingo.
+          <p style={enterOrder(5)} className="enter-on-load mt-3.5 max-w-[40ch] text-foreground-muted md:text-xl">
+            {heroCopy.paragraph}
           </p>
 
           <div style={enterOrder(6)} className="enter-on-load mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">

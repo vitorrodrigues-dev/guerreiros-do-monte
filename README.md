@@ -49,9 +49,9 @@ o build avisa; pode apagar.
    da Home, o texto de /sobre e a ficha de /participe leem dali.
    - `dateTime` é para a máquina, sempre `HH:MM` (ex.: `"08:30"`).
    - `label` é o que aparece na tela (ex.: `"8h30"`).
-2. Só se o **dia** mudar: duas frases da Home citam "todo domingo" por extenso. Uma é o título
-   da ficha, em `components/home/club-facts-section.tsx`. A outra é o texto do topo, em
-   `components/home/home-hero.tsx`.
+2. Só se o **dia** mudar: o título da ficha da Home cita "todo domingo" por extenso, em
+   `components/home/club-facts-section.tsx`. O texto do topo da Home já lê o dia de
+   `lib/club-facts.ts`.
 3. Rode `npm run build`. Se o horário de fim ficar antes do começo, o build avisa.
 
 ## Como trocar o número do WhatsApp

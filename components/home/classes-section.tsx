@@ -1,25 +1,29 @@
 import type { CSSProperties } from "react";
-import { HomeIcon } from "@/components/home/home-icons";
-import { featuredHonors, pathfinderClasses } from "@/lib/home-content";
+import { pathfinderClasses } from "@/lib/home-content";
 
-// Progressão: a trilha de classes (Amigo a Guia) e algumas especialidades.
-// Também aparece em /sobre. As idades têm fonte oficial (ver lib/home-content.ts).
+// Progressão: a trilha de classes (Amigo a Guia). Também aparece em /sobre.
+// As idades têm fonte oficial (ver lib/home-content.ts).
+// Etapa 10: as especialidades saíram daqui e viraram a faixa da HonorsSection, só na Home.
+// Os seis nomes que ficavam aqui não estavam na lista de nomes confirmados do manual.
 export function ClassesSection() {
   return (
     <section aria-labelledby="titulo-classes" className="px-4 py-18">
       <div className="mx-auto max-w-6xl">
-        <p className="label-stencil text-sm text-ember">Progressão</p>
-        <h2 id="titulo-classes" className="mt-2 font-display text-section font-extrabold uppercase">
+        <p className="reveal-on-scroll reveal-from-start label-stencil text-sm text-ember">Progressão</p>
+        <h2
+          id="titulo-classes"
+          className="reveal-on-scroll reveal-wipe mt-2 font-display text-section font-extrabold uppercase"
+        >
           Suba de classe
         </h2>
-        <p className="mt-3 max-w-[48ch] text-foreground-muted">
+        <p className="reveal-on-scroll mt-3 max-w-[48ch] text-foreground-muted">
           Cada idade tem sua classe e seu caderno de requisitos. Do primeiro acampamento até guiar
           os mais novos.
         </p>
 
         {/* Trilha: no mobile desce na vertical, com a linha tracejada à esquerda;
             a partir de md vira uma linha horizontal, com a linha tracejada em cima.
-            role="list" (aqui e nas especialidades): sem marcador (list-style: none, do
+            role="list": sem marcador (list-style: none, do
             preflight do Tailwind), o Safari com VoiceOver deixa de anunciar a lista. */}
         {/* Cada classe entra em sequência ao rolar (--stagger = posição na trilha). */}
         <ol role="list" className="mt-11 grid md:grid-cols-6">
@@ -53,31 +57,6 @@ export function ClassesSection() {
             );
           })}
         </ol>
-
-        <div className="mt-16 border-t border-line pt-10">
-          <h3 className="font-display text-3xl leading-none font-extrabold uppercase md:text-5xl">
-            E as especialidades
-          </h3>
-          <p className="mt-2 max-w-[50ch] text-foreground-muted">
-            Centenas de temas pra aprender. Cada um vira um distintivo costurado na faixa.
-          </p>
-
-          <ul role="list" className="mt-8 grid grid-cols-3 gap-x-3 gap-y-5.5 md:grid-cols-6">
-            {featuredHonors.map((honor, index) => (
-              <li
-                key={honor.name}
-                style={{ "--stagger": index } as CSSProperties}
-                className="reveal-on-scroll grid justify-items-center gap-2.5 text-center"
-              >
-                {/* Distintivo: círculo verde com borda tracejada amarela. Decorativo. */}
-                <span className="flex size-22 items-center justify-center rounded-full bg-surface outline-2 -outline-offset-7 outline-cta outline-dashed">
-                  <HomeIcon name={honor.icon} className="size-9.5 text-foreground" />
-                </span>
-                <span className="text-sm leading-tight font-semibold">{honor.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

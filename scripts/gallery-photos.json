@@ -66,5 +66,26 @@
     "alt": "Portal de bambu com a faixa Desbravadores, entre barracas num gramado",
     "mirror": false,
     "pageOnly": true
+  },
+  {
+    "source": "barracas-acampamento-mata-2026.jpg",
+    "slug": "barracas-acampamento-mata-2026",
+    "alt": "Barracas montadas entre árvores, num acampamento",
+    "mirror": false,
+    "pageOnly": true
+  },
+  {
+    "source": "fogueira-noturna-2026.jpg",
+    "slug": "fogueira-noturna-2026",
+    "alt": "Fogueira acesa à noite, com lenha empilhada ao redor",
+    "mirror": false,
+    "pageOnly": true
+  },
+  {
+    "source": "prova-de-campo-lama-grupo-2026.jpg",
+    "slug": "prova-de-campo-lama-grupo-2026",
+    "alt": "Grupo grande coberto de lama, reunido numa trilha na mata",
+    "mirror": false,
+    "pageOnly": true
   }
 ]

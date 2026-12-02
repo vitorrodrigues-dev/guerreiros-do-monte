@@ -162,32 +162,52 @@ export type PagePhotoReference = z.infer<typeof pagePhotoSchema>;
 // ---------- Home (lib/home-content.ts) ----------
 
 // Nomes dos ícones desenhados em components/home/home-icons.tsx.
-const homeIconNameSchema = z.enum([
-  "mountain-flag",
-  "compass-rose",
-  "flame",
-  "knot",
-  "first-aid",
-  "tent",
-  "compass",
-  "moon-star",
-  "monitor",
-]);
+const homeIconNameSchema = z.enum(["mountain-flag", "compass-rose", "flame", "knot", "tent", "flag"]);
 export type HomeIconName = z.infer<typeof homeIconNameSchema>;
+
+// Subtítulo e parágrafo do hero (etapa 10). O subtítulo é grande, em caixa alta: curto.
+export const heroCopySchema = z.strictObject({
+  subtitle: displayText.max(60),
+  paragraph: displayText.max(220),
+});
 
 // As três frentes do tripé. As tags das atividades só aceitam esses valores.
 const pillarNameSchema = z.enum(["Físico", "Mental", "Espiritual"]);
 
-export const tripodPillarsSchema = z
-  .array(
-    z.strictObject({
-      number: z.string().regex(/^\d{2}$/, "use dois dígitos, como 01"),
-      name: pillarNameSchema,
-      icon: homeIconNameSchema,
-      description: displayText,
+// O tripé: o versículo-base (Lucas 2:52) e as três frentes, cada uma ligada a uma palavra
+// do versículo (sabedoria = mental, estatura = físico, graça = espiritual).
+export const tripodSchema = z
+  .strictObject({
+    verse: z.strictObject({
+      reference: bibleReference,
+      text: displayText,
+      // A versão aparece ao lado do versículo (regra da revisão de conteúdo). Só a Almeida
+      // Revista e Corrigida de 1911, que está em domínio público.
+      version: displayText.regex(/1911/, "a versão é a Almeida de 1911"),
+      source: sourceWithUrlSchema,
     }),
-  )
-  .length(3);
+    // Frase que apresenta o versículo e a leitura das três palavras, logo abaixo dele.
+    verseLead: displayText,
+    reading: displayText,
+    pillars: z
+      .array(
+        z.strictObject({
+          number: z.string().regex(/^\d{2}$/, "use dois dígitos, como 01"),
+          name: pillarNameSchema,
+          icon: homeIconNameSchema,
+          // A palavra do versículo que corresponde a esta frente.
+          verseWord: displayText,
+          description: displayText,
+        }),
+      )
+      .length(3),
+  })
+  // Cada palavra destacada precisa estar mesmo no versículo, como está escrita: a página
+  // marca a palavra dentro do texto, e uma palavra que não existe ali sumiria sem aviso.
+  .refine((tripod) => tripod.pillars.every((pillar) => tripod.verse.text.includes(pillar.verseWord)), {
+    message: "cada verseWord precisa aparecer no texto do versículo",
+    path: ["pillars"],
+  });
 
 // Classes regulares, de Amigo a Guia: seis, cada uma com uma idade de 10 a 15
 // (a faixa do clube, no CLAUDE.md).
@@ -200,15 +220,21 @@ export const pathfinderClassesSchema = z
   )
   .length(6);
 
-export const featuredHonorsSchema = z
+// "O que rola no clube", parte que ensina (etapa 10): cada bloco explica o que a coisa é e
+// para que serve, em até três parágrafos curtos. Não é legenda de card.
+export const activityLessonsSchema = z
   .array(
     z.strictObject({
-      name: displayText,
+      title: displayText,
       icon: homeIconNameSchema,
+      pillars: z.array(pillarNameSchema).min(1),
+      photo: pagePhotoSchema,
+      paragraphs: z.array(displayText).min(1).max(3),
     }),
   )
   .min(1);
 
+// "O que rola no clube", cards: atividade, foto e uma frase.
 export const clubActivitiesSchema = z
   .array(
     z.strictObject({

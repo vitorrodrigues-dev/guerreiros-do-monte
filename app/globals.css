@@ -27,26 +27,6 @@
   --color-mountain-far: #0F2417; /* montanha do fundo, no hero */
   --color-mountain-mid: #12341F; /* montanha do meio, no hero */
 
-  /* Etapa 9: cor de cada área de especialidade (Manual de Especialidades da DSA, 2025).
-     Sufixo = sigla da área em minúsculas (lib/honor-areas.ts). As cores do manual foram lidas
-     de uma digitalização e clareadas até passar no contraste, mantendo o tom de cada uma.
-     USO: texto sobre background e background-raised (todas ≥ 7,08:1, AAA), ou fundo com
-     texto background por cima (a mesma conta, ≥ 7,56:1). Sobre surface, não: AA, AP, CS, AM,
-     EN e HM reprovam para texto pequeno (3,57 a 4,41:1). Sobre paper, nunca (≤ 2,15:1).
-     A cor nunca carrega a informação sozinha: o nome da área vai junto, em texto.
-     Contraste: background / background-raised. */
-  --color-area-ad: #D9A6E6; /* ADRA, lilás: 9,70 / 9,08 */
-  --color-area-hm: #4FC7B5; /* Artes e Habilidades Manuais, verde-azulado: 9,35 / 8,76 */
-  --color-area-aa: #C9996B; /* Atividades Agrícolas, marrom: 7,59 / 7,11 */
-  --color-area-am: #6FA8F2; /* Atividades Missionárias e Comunitárias, azul: 7,87 / 7,37 */
-  --color-area-eb: #9DD4F5; /* Ensinos Bíblicos, azul claro: 12,11 / 11,34 */
-  --color-area-ap: #F2845C; /* Atividades Profissionais, laranja-avermelhado: 7,57 / 7,09 */
-  --color-area-ar: #7DCB6A; /* Atividades Recreativas, verde: 9,76 / 9,15 */
-  --color-area-cs: #A894F5; /* Ciência e Saúde, roxo: 7,56 / 7,08 */
-  --color-area-en: #A3ABA5; /* Estudos da Natureza, cinza: 8,20 / 7,69 */
-  --color-area-hd: #EBD36A; /* Habilidades Domésticas, amarelo: 12,92 / 12,10 */
-  --color-area-me: #D9DDDA; /* Mestrados, cinza claro: 14,07 / 13,18 */
-
   /* Tamanhos dos títulos grandes. O valor do meio soma rem + vw: a parte em rem cresce com o
      zoom do navegador (WCAG 1.4.4) e a parte em vw acompanha a largura da tela.
      vw aqui é só tamanho de fonte, nunca largura de elemento. */
@@ -92,6 +72,34 @@
       transform: scale(1.02);
     }
   }
+}
+
+/* Etapa 9: cor de cada área de especialidade, num bloco "static".
+   Por que static: o Tailwind só coloca no CSS as variáveis de tema que ele encontra escritas
+   no código. A faixa de especialidades monta o nome em tempo de execução
+   (var(--color-area-${sigla}), em components/home/honors-section.tsx), e o Tailwind não
+   enxerga isso: sem static, as cores das áreas ficavam de fora do CSS (só apareciam as que
+   alguém citou num comentário). "static" manda emitir todas, sempre. */
+@theme static {
+  /* Manual de Especialidades da DSA, 2025.
+     Sufixo = sigla da área em minúsculas (lib/honor-areas.ts). As cores do manual foram lidas
+     de uma digitalização e clareadas até passar no contraste, mantendo o tom de cada uma.
+     USO: texto sobre background e background-raised (todas ≥ 7,08:1, AAA), ou fundo com
+     texto background por cima (a mesma conta, ≥ 7,56:1). Sobre surface, não: AA, AP, CS, AM,
+     EN e HM reprovam para texto pequeno (3,57 a 4,41:1). Sobre paper, nunca (≤ 2,15:1).
+     A cor nunca carrega a informação sozinha: o nome da área vai junto, em texto.
+     Contraste: background / background-raised. */
+  --color-area-ad: #D9A6E6; /* ADRA, lilás: 9,70 / 9,08 */
+  --color-area-hm: #4FC7B5; /* Artes e Habilidades Manuais, verde-azulado: 9,35 / 8,76 */
+  --color-area-aa: #C9996B; /* Atividades Agrícolas, marrom: 7,59 / 7,11 */
+  --color-area-am: #6FA8F2; /* Atividades Missionárias e Comunitárias, azul: 7,87 / 7,37 */
+  --color-area-eb: #9DD4F5; /* Ensinos Bíblicos, azul claro: 12,11 / 11,34 */
+  --color-area-ap: #F2845C; /* Atividades Profissionais, laranja-avermelhado: 7,57 / 7,09 */
+  --color-area-ar: #7DCB6A; /* Atividades Recreativas, verde: 9,76 / 9,15 */
+  --color-area-cs: #A894F5; /* Ciência e Saúde, roxo: 7,56 / 7,08 */
+  --color-area-en: #A3ABA5; /* Estudos da Natureza, cinza: 8,20 / 7,69 */
+  --color-area-hd: #EBD36A; /* Habilidades Domésticas, amarelo: 12,92 / 12,10 */
+  --color-area-me: #D9DDDA; /* Mestrados, cinza claro: 14,07 / 13,18 */
 }
 
 /* Fontes: as variáveis --font-* vêm do next/font (classe aplicada no <html> pelo layout).
@@ -166,6 +174,39 @@
   display: none;
 }
 
+/* Marca-texto das três palavras de Lucas 2:52 (components/home/tripod-section.tsx): um traço
+   de surface, a 22%, por baixo da palavra. Texto background sobre o traço: 11,81:1.
+   Parado, o traço já aparece inteiro; com movimento, ele se desenha ao rolar (abaixo). */
+.verse-mark {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--color-surface) 22%, transparent),
+    color-mix(in srgb, var(--color-surface) 22%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.42em;
+  padding-inline: 0.06em;
+}
+
+/* Faixa de especialidades (components/home/honors-section.tsx), PARADA: é assim que ela fica
+   com prefers-reduced-motion: reduce. Uma grade centralizada com todos os nomes, e a segunda
+   cópia da lista escondida. O bloco de movimento, abaixo, transforma isto numa faixa que anda. */
+.honors-track {
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+}
+.honors-run {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 72rem;
+}
+.honors-run-copy {
+  display: none;
+}
+
 /* ====================================================================================
    MOVIMENTO (só CSS, sem biblioteca nem JavaScript)
 
@@ -203,6 +244,44 @@
     animation: ember-rise var(--duration, 3s) ease-out var(--delay, 0s) infinite both;
   }
 
+  /* ---------- Faixa de especialidades (ambiente) ---------- */
+
+  /* A faixa anda: as duas cópias da lista lado a lado, numa linha só, e o conjunto desliza
+     para a esquerda até a metade (exatamente uma cópia). Nesse ponto, a segunda cópia está onde
+     a primeira começou, e a animação recomeça sem salto. Só transform: não mexe no layout.
+     Duração: 2,6 s por nome (--honor-count vem do componente), a mesma velocidade sempre. */
+  .honors-marquee {
+    overflow: hidden;
+    padding-block: 0.25rem;
+    /* As pontas somem num degradê, em vez de cortar o nome seco na borda da tela. */
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+  .honors-track {
+    width: max-content;
+    justify-content: flex-start;
+    padding-inline: 0;
+    animation: honors-scroll calc(var(--honor-count, 20) * 2.6s) linear infinite;
+  }
+  .honors-run {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-width: none;
+    /* O mesmo espaço do gap, no fim de cada cópia: a emenda entre as duas fica invisível. */
+    padding-right: 0.75rem;
+  }
+  .honors-run-copy {
+    display: flex;
+  }
+
+  /* Para no hover da faixa, no foco de qualquer elemento da seção (o botão de pausar e o
+     "Ver os nomes") e com o checkbox "Pausar a faixa" marcado. :has() lê o estado do checkbox
+     sem JavaScript. */
+  .honors-marquee:hover .honors-track,
+  .honors-section:focus-within .honors-track,
+  .honors-section:has(.honors-pause-input:checked) .honors-track {
+    animation-play-state: paused;
+  }
+
   /* ---------- Lightbox (interação: 200 ms) ---------- */
 
   /* Ao abrir: aparece e cresce um pouco. @starting-style diz de onde a transição parte
@@ -238,6 +317,32 @@
       animation: reveal-on-scroll linear both;
       animation-timeline: view();
       animation-range: entry calc(var(--stagger, 0) * 10%) entry calc(50% + var(--stagger, 0) * 10%);
+    }
+
+    /* Variantes da entrada ao rolar (etapa 10). Sempre JUNTO com .reveal-on-scroll: trocam só
+       o desenho do movimento; a linha do tempo (view) e o trecho vêm de lá.
+       - reveal-from-start / reveal-from-end: cortina que abre a partir da esquerda / da direita,
+         com um deslize curto (texto dos blocos da Home, do lado oposto ao da foto, e os rótulos
+         das seções).
+       - reveal-wipe: título grande abrindo como cortina, da esquerda para a direita, num trecho
+         mais longo da rolagem (até o título cobrir 35% da tela). */
+    .reveal-on-scroll.reveal-from-start {
+      animation-name: reveal-from-start;
+    }
+    .reveal-on-scroll.reveal-from-end {
+      animation-name: reveal-from-end;
+    }
+    .reveal-on-scroll.reveal-wipe {
+      animation-name: reveal-wipe;
+      animation-range: entry 0% cover 35%;
+    }
+
+    /* Marca-texto do versículo se desenhando da esquerda para a direita, enquanto o versículo
+       sobe pela tela. Parado (sem suporte ou com reduce), ele já está inteiro. */
+    .verse-mark {
+      animation: verse-mark-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 80% cover 50%;
     }
 
     /* Polaroide caindo no lugar: vem de cima, girada, passa um pouco e assenta.
@@ -318,6 +423,49 @@
   from {
     opacity: 0;
     transform: translateY(56px);
+  }
+}
+
+/* Entradas de lado e cortina (etapa 10). O efeito principal é o clip-path, que revela o texto
+   aos poucos SEM tirar a caixa do lugar. O deslize (translateX) é de no máximo 12px: menos que a
+   margem lateral mínima da página (16px). Com 64px, o começo dos títulos ficava fora da tela no
+   celular durante a entrada (o design-ref/check.mjs acusou "texto fora da tela").
+   clip-path: inset(topo direita base esquerda). 100% na direita esconde tudo a partir da
+   esquerda; 100% na esquerda, a partir da direita. No fim, sem recorte. O texto continua no DOM
+   e no leitor de tela o tempo todo. */
+@keyframes reveal-from-start {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes reveal-from-end {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+    transform: translateX(12px);
+  }
+}
+
+/* Título grande: só a cortina, sem esmaecer (a letra já aparece cheia). */
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes verse-mark-draw {
+  from {
+    background-size: 0% 0.42em;
+  }
+}
+
+/* Faixa de especialidades: anda exatamente uma cópia da lista (metade do container). */
+@keyframes honors-scroll {
+  to {
+    transform: translateX(-50%);
   }
 }
 

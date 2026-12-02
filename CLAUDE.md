@@ -68,7 +68,7 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 ## Design
 - Cores (tokens em `app/globals.css`): fundo `#0B0F0C`, texto `#F5F5F0`, texto secundário `#C9D1CA`, superfície `#14532D`, acento `#4ADE80`, CTA `#FACC15` com texto preto, borda `#4B6B53`.
 - Visual de acampamento (etapa 3.5): `ember #F7931E` (laranja do brasão), `paper #F2EBDD` (fundo claro) com texto `paper-foreground #2B3A2F`, `background-raised #101812`, `line #1F2B23`, `mountain-far #0F2417` e `mountain-mid #12341F`.
-- Cores das 11 áreas de especialidade (etapa 9): `area-ad`, `area-hm`, `area-aa`, `area-am`, `area-eb`, `area-ap`, `area-ar`, `area-cs`, `area-en`, `area-hd`, `area-me` (sufixo = sigla da área). Texto sobre background e background-raised (todas ≥ 7,08:1) ou fundo com texto background por cima. Nunca texto pequeno sobre surface, nunca sobre paper. O nome da área sempre junto, em texto.
+- Cores das 11 áreas de especialidade (etapa 9): `area-ad`, `area-hm`, `area-aa`, `area-am`, `area-eb`, `area-ap`, `area-ar`, `area-cs`, `area-en`, `area-hd`, `area-me` (sufixo = sigla da área). Texto sobre background e background-raised (todas ≥ 7,08:1) ou fundo com texto background por cima. Nunca texto pequeno sobre surface, nunca sobre paper. O nome da área sempre junto, em texto. Ficam num bloco `@theme static`: o Tailwind só emite variável de tema que encontra escrita no código, e a faixa de especialidades monta o nome em tempo de execução (`var(--color-area-${sigla})`).
 - Regra do ember: decorativo e rótulos curtos. Texto pequeno só sobre background, background-raised e as montanhas do hero (≥ 5,9:1). Sobre surface, só texto grande (3,97:1). Sobre paper, nunca (1,94:1). Accent também nunca sobre paper (1,47:1).
 - Não usar `#008000` como texto sobre preto: o contraste reprova no AA.
 - Fontes via `next/font`: Source Sans 3 no corpo (16 a 18px, `line-height` 1,6); Barlow Condensed 700/800 nos títulos; Saira Stencil 400 (export `Saira_Stencil`) só em rótulos curtos, em caixa alta.
@@ -76,6 +76,8 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 - Elementos gráficos entre seções: silhueta da montanha do brasão, borda de papel rasgado e textura de papel (filtro SVG com id único em cada uso). Nada de kit de UI pronto.
 - Cantos: `rounded-xl` (12px) em botões e links, `rounded-2xl` (16px) em cards, 20px na ficha do clube, `rounded-full` em círculos e tags.
 - Movimento só em CSS e só com `prefers-reduced-motion: no-preference`: transições de interação de 150 a 250 ms em `opacity`/`transform`; animações de entrada e de ambiente podem passar de 250 ms (entradas até 900 ms): estrelas piscando, brilho da fogueira e entrada ao rolar com `animation-timeline: view()` dentro de `@supports`. Sem biblioteca nem JavaScript de animação.
+- Entrada ao rolar (etapa 10): sempre a classe `reveal-on-scroll`, mais uma variante quando o desenho muda (`reveal-from-start`, `reveal-from-end`, `reveal-wipe`). Assim toda entrada é conferida pelo `design-ref/check.mjs`.
+- Faixa de especialidades da Home (etapa 10): anda só com `transform` num container com a lista duplicada; ordem sorteada no build (Server Component). Para no hover, no foco e com o checkbox "Pausar a faixa" (WCAG 2.2.2: movimento automático com mais de 5 s precisa de pausa). Com `reduce`, vira grade parada. A lista completa fica num `<details>`, fora da animação.
 - Mobile-first. Sem rolagem horizontal de 320 a 1280px. Meta: Lighthouse ≥ 95 e zero erro no axe.
 
 ## Como trabalhar comigo (regras para o assistente)

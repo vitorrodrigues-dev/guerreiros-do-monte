@@ -137,5 +137,42 @@
     ],
     "blurDataUrl": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBdgA3Ua2ohQPvbAAPyreaAYauiXMj7v4H0fX1tKyJCbD1NN6m/DTty5ktatzr7OlBMw6LbsdscQAAA=",
     "pageOnly": true
+  },
+  {
+    "slug": "barracas-acampamento-mata-2026",
+    "alt": "Barracas montadas entre árvores, num acampamento",
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      960
+    ],
+    "blurDataUrl": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBadAgIP2iIO1p8RyhcAAP4t8tzT7nfqSXVa0VmLpndvUGIQ5cRcGt5QhBvBX/8/Pc7G9DL5P5i4f8PEhi8f4otWVTxMw0WhQNdeiX2VmPjA8f3ZSndm5WXZK26ztTqRPqfITWpBMyO7scAAAA==",
+    "pageOnly": true
+  },
+  {
+    "slug": "fogueira-noturna-2026",
+    "alt": "Fogueira acesa à noite, com lenha empilhada ao redor",
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      960
+    ],
+    "blurDataUrl": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoQABUAPu1iqk4ppaQiMAgBMB2JZAC7L1yB0bFm+RkoNx0AAP70G/e6VRhJgWjDDr3G5fbBPQx4SXi9JKJRhBl6KTa2JWNKf5ps1DaLPjXlx03W34Zuf+YA",
+    "pageOnly": true
+  },
+  {
+    "slug": "prova-de-campo-lama-grupo-2026",
+    "alt": "Grupo grande coberto de lama, reunido numa trilha na mata",
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "blurDataUrl": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAwAA4BaJbACdADQJRgAAMtNSoVWTFd6/LZURHog1PoCdZYinSwUtRZKJpQKssq7J+61C2QPBYPF/fr9U5MIEBfu380e48qSMNyaIAA=",
+    "pageOnly": true
   }
 ]
