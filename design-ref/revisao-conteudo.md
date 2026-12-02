@@ -132,7 +132,7 @@ Marcar como **tradição do movimento, não norma publicada**: o triângulo lemb
 2. Marialva (PR), julho de 2021: um clube arrecadou 5 mil quilos de alimentos num fim de semana, o equivalente a 125 cestas básicas.
 3. VII Campori da Missão Nordeste, Parnamirim (RN): mais de 5 mil adolescentes doaram três toneladas de alimentos.
 4. Canoas (RS), depois das enchentes de 2024: a Câmara Municipal oficializou os dias municipais dos Desbravadores e Aventureiros e homenageou os clubes pela atuação durante as cheias.
-5. Vida por Vidas: campanha de doação de sangue criada em 2005, com mais de 300 mil doadores em oito países da América do Sul (dado do próprio projeto).
+5. Vida por Vidas: campanha de doação de sangue criada em 2005. O número de doadores foi corrigido em 02/12/2026: a página do projeto passou a registrar mais de 1 milhão e 200 mil, e não os 300 mil que esta lista trazia. Usar sempre o número que está no site do projeto, com a data da consulta (dado do próprio projeto).
 
 Cada caso no site leva o link da notícia. Links na seção "Links das fontes", abaixo.
 
