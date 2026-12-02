@@ -293,9 +293,28 @@ export const aboutContentSchema = z.strictObject({
   scarf: textSectionSchema.extend({
     practicesTitle: displayText,
     leaderTitle: displayText,
+    // Foto do lenço, só o objeto, sem ninguém: o clube ainda vai tirar. Enquanto não existir,
+    // fica de fora (nada de desenho nem de espaço reservado no lugar).
+    photo: pagePhotoSchema.optional(),
   }),
   flags: textSectionSchema.extend({
     photo: pagePhotoSchema,
+    // Esquema "do movimento à unidade" (caixas e setas): três níveis, de cima para baixo. A seta
+    // que chega a um nível tem rótulo; o primeiro nível não tem seta chegando.
+    scheme: z
+      .array(
+        z.strictObject({
+          arrowLabel: displayText.optional(),
+          label: shortLabel,
+          title: displayText,
+          detail: displayText.optional(),
+          traits: z.array(displayText).min(1).optional(),
+        }),
+      )
+      .length(3)
+      .refine((levels) => levels.every((level, index) => (index === 0) === (level.arrowLabel === undefined)), {
+        message: "só o primeiro nível fica sem rótulo de seta",
+      }),
   }),
   impact: textSectionSchema.extend({ linkText: displayText }),
   anthem: textSectionSchema.extend({ link: textLinkSchema }),

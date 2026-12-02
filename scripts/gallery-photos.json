@@ -91,9 +91,10 @@
   {
     "source": "brasao-clube-e-emblema-oficial.jpg",
     "slug": "brasao-clube-e-emblema-oficial",
-    "alt": "Brasão do Guerreiros do Monte estampado em tecido, ao lado do emblema oficial dos Desbravadores bordado",
+    "alt": "Brasão do Guerreiros do Monte estampado em tecido, com o emblema dos Desbravadores no escudo, ao lado do emblema oficial bordado",
     "mirror": false,
-    "pageOnly": true
+    "pageOnly": true,
+    "crop": { "top": 0.12, "right": 0, "bottom": 0.06, "left": 0.26 }
   },
   {
     "source": "plenaria-noturna-campori-2024.jpg",

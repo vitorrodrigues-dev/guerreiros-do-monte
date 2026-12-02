@@ -1,48 +1,70 @@
 import type { ReactNode } from "react";
 
-// Peças dos diagramas de /sobre (etapa 11): emblema, lenço e bandeiras.
+// Peças dos diagramas de /sobre (etapas 11 e correção de 02/12/2026).
 //
-// Como os diagramas funcionam:
-// - O desenho é SVG inline, feito à mão, com <title> e <desc> (o leitor de tela lê os dois:
-//   role="img" + aria-labelledby).
-// - Dentro do desenho, só números em círculos amarelos (DiagramMarker). O texto de verdade fica
-//   numa lista em HTML, ao lado, com o mesmo número (LegendNumber). Texto pequeno dentro de um
-//   SVG que encolhe no celular ficaria ilegível; a lista em HTML acompanha o zoom e o tamanho
-//   de fonte.
-// - Cores das peças desenhadas: aproximações, só ilustrativas. O significado está sempre em
-//   texto na legenda.
+// REGRA (design-ref/revisao-conteudo.md, "Correção dos diagramas"):
+// - Objeto real usa a arte oficial ou uma foto. Só relação abstrata vira desenho à mão.
+//   Nunca redesenhar emblema, lenço, bandeira ou distintivo em SVG.
+// - Números de chamada ficam FORA da imagem, em volta, com linha de chamada curta; nunca por
+//   cima do desenho.
+//
+// Como funciona a imagem com chamadas (o emblema):
+// - Um <svg> com a arte oficial dentro (<image>) e margem em volta para os números.
+// - Dentro do <svg>, só os números e as linhas. O texto de verdade fica numa lista em HTML, ao
+//   lado, com o mesmo número (LegendNumber): texto pequeno dentro de um SVG que encolhe no
+//   celular ficaria ilegível; a lista em HTML acompanha o zoom e o tamanho de fonte.
+// - <title> e <desc> descrevem a imagem para o leitor de tela (role="img" + aria-labelledby).
 
-// Círculo numerado dentro do SVG. cta com o número em preto: 13,71:1. Contorno escuro para o
-// círculo se destacar sobre o vermelho e o amarelo do desenho.
-export function DiagramMarker({ x, y, number }: { x: number; y: number; number: number }) {
+type CalloutProps = {
+  number: number;
+  // Centro do círculo do número, na margem em volta da imagem.
+  marker: [number, number];
+  // Ponto da imagem para onde a chamada aponta.
+  point: [number, number];
+  // Raio do círculo, nas unidades do viewBox (o tamanho na tela depende da escala do SVG).
+  radius: number;
+};
+
+// Uma chamada: o número num círculo amarelo (cta com o número em preto: 13,71:1), a linha até a
+// parte apontada e um ponto na ponta. A linha é desenhada duas vezes, escura e larga por baixo
+// e clara e fina por cima, para aparecer tanto sobre o fundo escuro quanto sobre o vermelho, o
+// amarelo e o branco da arte.
+export function DiagramCallout({ number, marker, point, radius }: CalloutProps) {
+  const lineWidth = radius / 7;
+
   return (
     <g>
-      <circle cx={x} cy={y} r={13} className="fill-cta stroke-background" strokeWidth={3} />
+      <line
+        x1={marker[0]}
+        y1={marker[1]}
+        x2={point[0]}
+        y2={point[1]}
+        className="stroke-background"
+        strokeWidth={lineWidth * 2.4}
+        strokeLinecap="round"
+      />
+      <line
+        x1={marker[0]}
+        y1={marker[1]}
+        x2={point[0]}
+        y2={point[1]}
+        className="stroke-foreground"
+        strokeWidth={lineWidth}
+        strokeLinecap="round"
+      />
+      <circle cx={point[0]} cy={point[1]} r={radius / 3.6} className="fill-cta stroke-background" strokeWidth={lineWidth} />
+      <circle cx={marker[0]} cy={marker[1]} r={radius} className="fill-cta stroke-background" strokeWidth={lineWidth * 1.4} />
       <text
-        x={x}
-        y={y}
+        x={marker[0]}
+        y={marker[1]}
         textAnchor="middle"
         dominantBaseline="central"
-        className="fill-cta-foreground font-sans text-[15px] font-bold"
+        fontSize={radius * 1.15}
+        className="fill-cta-foreground font-sans font-bold"
       >
         {number}
       </text>
     </g>
-  );
-}
-
-// Linha fina que liga um marcador à peça, quando o marcador fica fora dela.
-export function DiagramLeader({ from, to }: { from: [number, number]; to: [number, number] }) {
-  return (
-    <line
-      x1={from[0]}
-      y1={from[1]}
-      x2={to[0]}
-      y2={to[1]}
-      className="stroke-foreground-muted"
-      strokeWidth={2}
-      strokeDasharray="4 3"
-    />
   );
 }
 
@@ -55,8 +77,8 @@ type DiagramFrameProps = {
   children: ReactNode;
 };
 
-// O <svg> em volta de cada diagrama. focusable="false": navegadores antigos punham o SVG na
-// ordem do Tab. h-auto w-full: o desenho acompanha a largura da coluna.
+// O <svg> em volta da imagem com chamadas. focusable="false": navegadores antigos punham o SVG
+// na ordem do Tab. h-auto w-full: acompanha a largura da coluna.
 export function DiagramFrame({ idPrefix, title, description, viewBox, children }: DiagramFrameProps) {
   return (
     <svg
@@ -73,8 +95,8 @@ export function DiagramFrame({ idPrefix, title, description, viewBox, children }
   );
 }
 
-// Número da legenda: o mesmo círculo amarelo do desenho, em HTML. aria-hidden: a lista
-// numerada (<ol>) já diz a posição de cada item ao leitor de tela.
+// Número da lista: o mesmo círculo amarelo da chamada, em HTML. aria-hidden: a lista numerada
+// (<ol>) já diz a posição de cada item ao leitor de tela.
 export function LegendNumber({ number }: { number: number }) {
   return (
     <span

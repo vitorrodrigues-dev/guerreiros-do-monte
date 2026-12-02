@@ -1,4 +1,4 @@
-import { DiagramFrame, DiagramLeader, DiagramMarker, LegendNumber } from "@/components/about/diagram-parts";
+import { DiagramCallout, DiagramFrame, LegendNumber } from "@/components/about/diagram-parts";
 import { SectionHeading, textLinkClassName } from "@/components/about/section-heading";
 import { PagePhoto } from "@/components/page-photo";
 import { Polaroid, polaroidTilts } from "@/components/polaroid";
@@ -13,17 +13,18 @@ import { emblem } from "@/lib/pathfinder-symbols";
 // pelo Vitor em 02/12/2026. [A CONFIRMAR] autorização da AML: se não vier, esta seção perde o
 // diagrama e a foto (os significados ficam, em texto), junto com o emblema do rodapé.
 
-// Cores do desenho: aproximações do emblema, só ilustrativas.
-const drawing = {
-  red: "#D7261E",
-  yellow: "#FFD100",
-  white: "#FFFFFF",
-  blue: "#0B3D91",
+// Amostras de cor ao lado do nome de cada cor, na lista: aproximações das cores da arte, só
+// enfeite (o nome da cor está escrito ao lado).
+const swatchColors: Record<string, string> = {
+  Vermelho: "#D7261E",
+  Amarelo: "#FFD100",
+  Branco: "#FFFFFF",
+  Azul: "#0B3D91",
 };
 
 // A numeração segue a ordem da lista em lib/pathfinder-symbols.ts: formas (1 a 4) e depois
-// cores (5 a 8). Os círculos do desenho (EmblemDiagram) usam a mesma ordem: se a lista mudar
-// de ordem, os números do desenho precisam mudar junto.
+// cores (5 a 8). As chamadas da imagem (callouts) usam a mesma ordem: se a lista mudar
+// de ordem, os números da imagem precisam mudar junto.
 export function EmblemSection() {
   const { emblem: content } = aboutContent;
   const shapes = emblem.parts.filter((part) => part.kind === "forma");
@@ -49,12 +50,14 @@ export function EmblemSection() {
           </div>
         </div>
 
-        <div className="mt-14 grid items-start gap-10 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-14">
-          <div className="reveal-on-scroll mx-auto w-full max-w-88">
+        {/* Em md (768px), a imagem com 20rem e a lista numa coluna só; com 26rem e duas colunas,
+            a lista das cores passava da borda da tela. Duas colunas de lista só a partir de lg. */}
+        <div className="mt-14 grid items-start gap-10 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-14 lg:grid-cols-[minmax(0,26rem)_1fr]">
+          <div className="reveal-on-scroll mx-auto w-full max-w-104">
             <EmblemDiagram />
           </div>
 
-          <div className="grid gap-9 sm:grid-cols-2">
+          <div className="grid gap-9 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             <EmblemLegend title={content.shapesTitle} parts={shapes} firstNumber={1} />
             <EmblemLegend title={content.colorsTitle} parts={colors} firstNumber={shapes.length + 1} showSwatch />
           </div>
@@ -79,13 +82,6 @@ type EmblemLegendProps = {
 
 // Lista numerada: o número de cada item é o mesmo do círculo no desenho.
 function EmblemLegend({ title, parts, firstNumber, showSwatch = false }: EmblemLegendProps) {
-  const swatchColors: Record<string, string> = {
-    Vermelho: drawing.red,
-    Amarelo: drawing.yellow,
-    Branco: drawing.white,
-    Azul: drawing.blue,
-  };
-
   return (
     <div>
       <h3 className="font-display text-3xl leading-none font-extrabold uppercase">{title}</h3>
@@ -117,52 +113,41 @@ function EmblemLegend({ title, parts, firstNumber, showSwatch = false }: EmblemL
   );
 }
 
-// O emblema desenhado em formas simples (sem o texto do emblema real): triângulo vermelho com
-// borda amarela, escudo branco com borda vermelha e amarela, espada azul. Os números marcam
-// cada parte da legenda.
+// A arte oficial do emblema, com os oito números EM VOLTA dela (nunca por cima) e uma linha de
+// chamada curta até cada parte. Arte: public/emblema-desbravadores-720.webp, gerada com sharp a
+// partir do arquivo do acervo (emblema-oficial-desbravadores.webp), com 720px de largura, sem
+// metadados e com o fundo transparente.
+//
+// Coordenadas: a imagem fica em (110, 30), com 720 × 735, dentro de um viewBox de 940 × 800.
+// Os pontos foram escolhidos sobre uma grade da imagem de 720px e somados a esse deslocamento.
+// Os números ficam nas margens e nas áreas transparentes ao lado da ponta do triângulo.
+const emblemImage = { href: "/emblema-desbravadores-720.webp", x: 110, y: 30, width: 720, height: 735 };
+
+// Na ordem da lista (lib/pathfinder-symbols.ts): formas 1 a 4, cores 5 a 8.
+const callouts: { number: number; marker: [number, number]; point: [number, number] }[] = [
+  { number: 1, marker: [360, 750], point: [468, 742] }, // triângulo invertido: a ponta
+  { number: 2, marker: [790, 470], point: [650, 455] }, // três lados: a borda direita
+  { number: 3, marker: [50, 230], point: [290, 230] }, // escudo: a borda do escudo
+  { number: 4, marker: [890, 180], point: [672, 230] }, // espada: a ponta da lâmina
+  { number: 5, marker: [650, 660], point: [470, 615] }, // vermelho
+  { number: 6, marker: [50, 360], point: [258, 360] }, // amarelo: a faixa amarela
+  { number: 7, marker: [890, 330], point: [610, 330] }, // branco: o miolo do escudo
+  { number: 8, marker: [50, 460], point: [315, 375] }, // azul: a guarda da espada
+];
+
 function EmblemDiagram() {
   return (
     <DiagramFrame
       idPrefix="diagrama-emblema"
-      title="Diagrama do emblema dos Desbravadores"
-      description="Triângulo invertido vermelho com borda amarela. No meio, um escudo branco com borda vermelha e amarela, cruzado por uma espada azul. Os números de 1 a 8 marcam o triângulo, os três lados, o escudo, a espada e as cores vermelho, amarelo, branco e azul, explicados na lista ao lado."
-      viewBox="0 0 340 320"
+      title="Emblema oficial dos Desbravadores, com as partes numeradas"
+      description="A arte oficial do emblema: triângulo invertido vermelho, com borda e faixa amarelas e a palavra Desbravadores no alto; no meio, um escudo branco com borda vermelha e amarela, atravessado por uma espada azul; embaixo, a palavra Clube. Os números de 1 a 8 ficam em volta da imagem e apontam, por linhas curtas, para o triângulo, os três lados, o escudo, a espada e as cores vermelho, amarelo, branco e azul, explicados na lista ao lado."
+      viewBox="0 0 940 800"
     >
-      {/* Triângulo invertido e a borda amarela por dentro. */}
-      <polygon points="20,20 320,20 170,310" fill={drawing.red} />
-      <polygon points="42,34 298,34 170,281" fill="none" stroke={drawing.yellow} strokeWidth={7} strokeLinejoin="round" />
-
-      {/* Escudo: contorno amarelo largo por baixo, contorno vermelho e miolo branco por cima. */}
-      <path
-        d="M122 86 Q170 72 218 86 L214 140 Q206 182 170 204 Q134 182 126 140 Z"
-        fill="none"
-        stroke={drawing.yellow}
-        strokeWidth={14}
-        strokeLinejoin="round"
-      />
-      <path
-        d="M122 86 Q170 72 218 86 L214 140 Q206 182 170 204 Q134 182 126 140 Z"
-        fill={drawing.white}
-        stroke={drawing.red}
-        strokeWidth={6}
-        strokeLinejoin="round"
-      />
-
-      {/* Espada: lâmina na diagonal e a guarda atravessada perto do cabo. */}
-      <line x1={134} y1={186} x2={228} y2={94} stroke={drawing.blue} strokeWidth={8} strokeLinecap="round" />
-      <line x1={140} y1={158} x2={164} y2={184} stroke={drawing.blue} strokeWidth={8} strokeLinecap="round" />
-
-      {/* 1 triângulo, 2 três lados (fora, ligado à borda direita), 3 escudo, 4 espada,
-          5 vermelho, 6 amarelo, 7 branco, 8 azul. */}
-      <DiagramLeader from={[296, 176]} to={[248, 166]} />
-      <DiagramMarker x={66} y={58} number={1} />
-      <DiagramMarker x={310} y={176} number={2} />
-      <DiagramMarker x={124} y={110} number={3} />
-      <DiagramMarker x={202} y={120} number={4} />
-      <DiagramMarker x={170} y={238} number={5} />
-      <DiagramMarker x={100} y={150} number={6} />
-      <DiagramMarker x={186} y={168} number={7} />
-      <DiagramMarker x={128} y={192} number={8} />
+      <image {...emblemImage} />
+      {callouts.map((callout) => (
+        // Raio 36 no viewBox de 940: no celular (imagem com ~340px) o número fica com ~15px.
+        <DiagramCallout key={callout.number} {...callout} radius={36} />
+      ))}
     </DiagramFrame>
   );
 }

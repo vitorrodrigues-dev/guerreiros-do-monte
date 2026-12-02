@@ -116,6 +116,10 @@ export const aboutContent = aboutContentSchema.parse({
     ],
     practicesTitle: "O que todo lenço tem",
     leaderTitle: "O lenço de líder",
+    // [A CONFIRMAR] foto do lenço, que o clube vai tirar (só o objeto, sem ninguém). Quando ela
+    // chegar: entrar em scripts/gallery-photos.json com pageOnly e um slug sem nome de ninguém,
+    // rodar npm run fotos e preencher aqui: photo: { slug: "...", framing: "original" }.
+    // A seção já mostra a foto ao lado das listas; nada mais precisa mudar.
   },
 
   flags: {
@@ -126,7 +130,27 @@ export const aboutContent = aboutContentSchema.parse({
     // no Regulamento de Uniformes, fora do ar em 01/12/2026.
     paragraphs: [
       `A bandeira oficial dos Desbravadores foi projetada em ${flagAndAnthem.flag.designedIn} pelo ${flagAndAnthem.flag.designer}. Cada cor dela representa uma característica dos Desbravadores, com os mesmos significados das cores do emblema.`,
-      "Dentro do clube, os desbravadores se dividem em unidades, e cada unidade tem nome, bandeirim (a bandeira da unidade) e grito próprios.",
+    ],
+    // O esquema mostra a ORGANIZAÇÃO, não o desenho de nenhuma bandeira: o desenho e as medidas
+    // da bandeira oficial estão no Regulamento de Uniformes, fora do ar em 01/12/2026.
+    scheme: [
+      {
+        label: "Movimento",
+        title: "Clube de Desbravadores",
+        detail: `Bandeira oficial, projetada em ${flagAndAnthem.flag.designedIn} pelo ${flagAndAnthem.flag.designer}.`,
+      },
+      {
+        arrowLabel: "reúne os clubes",
+        label: "Clube",
+        title: "Guerreiros do Monte",
+        detail: "Um dos clubes da Associação Mineira Leste.",
+      },
+      {
+        arrowLabel: "se divide em",
+        label: "Unidades",
+        title: "Cada unidade tem",
+        traits: ["Nome", "Bandeirim, a bandeira da unidade", "Grito"],
+      },
     ],
     // Uma unidade do clube em uniforme de gala, com as faixas de especialidades (foto de grupo).
     photo: { slug: "unidade-moria", framing: "original" },
