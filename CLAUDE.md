@@ -50,6 +50,8 @@
 
 Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na igreja podem entrar.
 
+Todo marco dos Desbravadores tem fonte (etapa 12): o zod exige, e a página lista as fontes embaixo da linha do tempo, com a data da consulta. Dois fios: verde para os Desbravadores, laranja para o clube, sempre com o rótulo em texto.
+
 ## Regras inegociáveis (fotos de menores)
 - Só fotos de grupo. Nenhuma foto individual de criança ou adolescente.
 - A autorização de imagem do clube cobre o Instagram. A extensão para o site é confirmada com a diretoria na apresentação. Se não houver autorização, as fotos saem.
@@ -78,7 +80,7 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 - Elementos gráficos entre seções: silhueta da montanha do brasão, borda de papel rasgado e textura de papel (filtro SVG com id único em cada uso). Nada de kit de UI pronto.
 - Cantos: `rounded-xl` (12px) em botões e links, `rounded-2xl` (16px) em cards, 20px na ficha do clube, `rounded-full` em círculos e tags.
 - Movimento só em CSS e só com `prefers-reduced-motion: no-preference`: transições de interação de 150 a 250 ms em `opacity`/`transform`; animações de entrada e de ambiente podem passar de 250 ms (entradas até 900 ms): estrelas piscando, brilho da fogueira e entrada ao rolar com `animation-timeline: view()` dentro de `@supports`. Sem biblioteca nem JavaScript de animação.
-- Entrada ao rolar (etapa 10): sempre a classe `reveal-on-scroll`, mais uma variante quando o desenho muda (`reveal-from-start`, `reveal-from-end`, `reveal-wipe`). Assim toda entrada é conferida pelo `design-ref/check.mjs`.
+- Entrada ao rolar (etapa 10): sempre a classe `reveal-on-scroll`, mais uma variante quando o desenho muda (`reveal-from-start`, `reveal-from-end`, `reveal-wipe`, `reveal-rise`). Assim toda entrada é conferida pelo `design-ref/check.mjs`.
 - Faixa de especialidades da Home (etapa 10): anda só com `transform` num container com a lista duplicada; ordem sorteada no build (Server Component). Para no hover, no foco e com o checkbox "Pausar a faixa" (WCAG 2.2.2: movimento automático com mais de 5 s precisa de pausa). Com `reduce`, vira grade parada. A lista completa fica num `<details>`, fora da animação.
 - Mobile-first. Sem rolagem horizontal de 320 a 1280px. Meta: Lighthouse ≥ 95 e zero erro no axe.
 
@@ -105,3 +107,4 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 - Brasão em alta resolução: o ideal é o arquivo original de quem desenhou. Se só houver foto, vetorizar antes de usar.
 - Na apresentação à diretoria: estender a autorização de imagem para o site, decidir o número de WhatsApp oficial e saber se a AML autoriza o emblema (rodapé e `/sobre`). Junto, pedir à AML os distintivos de especialidade em arquivo digital: a faixa da Home já aceita um `badge` por especialidade (`lib/honor-areas.ts`).
 - Confirmar o que é "clube remanescente" no registro da uniformização de 2019.
+- Linha do tempo: apontar a fonte dos marcos do clube de 2016, 2017 e 2019, e confirmar "em Michigan" no marco de 1926 (a página oficial não diz o estado).

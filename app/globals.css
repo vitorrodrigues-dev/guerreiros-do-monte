@@ -325,12 +325,18 @@
          com um deslize curto (texto dos blocos da Home, do lado oposto ao da foto, e os rótulos
          das seções).
        - reveal-wipe: título grande abrindo como cortina, da esquerda para a direita, num trecho
-         mais longo da rolagem (até o título cobrir 35% da tela). */
+         mais longo da rolagem (até o título cobrir 35% da tela).
+       - reveal-rise: só sobe, sem esmaecer (etapa 12, linha do tempo). Um marco que para na
+         borda da primeira tela fica no meio da animação; com esmaecer, o texto ficava apagado
+         e o contraste reprovava. */
     .reveal-on-scroll.reveal-from-start {
       animation-name: reveal-from-start;
     }
     .reveal-on-scroll.reveal-from-end {
       animation-name: reveal-from-end;
+    }
+    .reveal-on-scroll.reveal-rise {
+      animation-name: reveal-rise;
     }
     .reveal-on-scroll.reveal-wipe {
       animation-name: reveal-wipe;
@@ -362,7 +368,8 @@
       bottom: 0;
       left: -2px;
       width: 2px;
-      background: var(--color-accent);
+      /* --timeline-thread: a cor do fio (Desbravadores ou clube), definida em cada marco. */
+      background: var(--timeline-thread, var(--color-accent));
       transform-origin: top;
       animation: draw-line linear both;
       animation-timeline: view();
@@ -422,6 +429,13 @@
 @keyframes reveal-on-scroll {
   from {
     opacity: 0;
+    transform: translateY(56px);
+  }
+}
+
+/* Só sobe: o texto já aparece com a cor cheia. */
+@keyframes reveal-rise {
+  from {
     transform: translateY(56px);
   }
 }

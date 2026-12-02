@@ -341,11 +341,18 @@ const timelineEventSchema = z
     // O que aparece na tela: "27 de fevereiro de 2016", "Hoje".
     dateLabel: displayText,
     text: displayText,
+    // De onde veio o marco (etapa 12). A página lista as fontes embaixo da linha do tempo.
+    source: sourceWithUrlSchema.optional(),
   })
   // Os dois campos de data têm de concordar: o ano de dateTime aparece no dateLabel.
   .refine((event) => event.dateTime === undefined || event.dateLabel.includes(event.dateTime.slice(0, 4)), {
     message: "dateLabel precisa mostrar o mesmo ano de dateTime",
     path: ["dateLabel"],
+  })
+  // Marco do movimento vem de fora do clube: sem fonte, não entra.
+  .refine((event) => event.scope === "clube" || event.source !== undefined, {
+    message: "marco dos Desbravadores precisa de fonte",
+    path: ["source"],
   });
 export type TimelineEvent = z.infer<typeof timelineEventSchema>;
 
@@ -381,6 +388,7 @@ export const historyContentSchema = z.strictObject({
     events: z.array(timelineEventSchema).min(1).refine(isChronological, {
       message: "os marcos precisam estar em ordem cronológica, com o 'Hoje' no fim",
     }),
+    sourcesTitle: displayText,
   }),
 });
 
