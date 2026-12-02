@@ -174,5 +174,31 @@
     ],
     "blurDataUrl": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAwAA4BaJbACdADQJRgAAMtNSoVWTFd6/LZURHog1PoCdZYinSwUtRZKJpQKssq7J+61C2QPBYPF/fr9U5MIEBfu380e48qSMNyaIAA=",
     "pageOnly": true
+  },
+  {
+    "slug": "brasao-clube-e-emblema-oficial",
+    "alt": "Brasão do Guerreiros do Monte estampado em tecido, ao lado do emblema oficial dos Desbravadores bordado",
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "blurDataUrl": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAkAA4BaJZwAAtndCip3gAD+72UwMfAEnxGZq5UdewigcYxm70ge1amXSGvwIkEVttC1natAAA==",
+    "pageOnly": true
+  },
+  {
+    "slug": "plenaria-noturna-campori-2024",
+    "alt": "Multidão de desbravadores de lenço amarelo numa plenária à noite, sob um galpão",
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "blurDataUrl": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAwAA4BaJQBdgMWb32O+GD/kAP7y0nD3vXQb4dds8P7f5GJh/3hO4tr3uFHCpw016iH0Xihs6HIRzaTqW0x0JlCNCedlcCswqRP8FxzF+TGmIDZdhfcAAAA=",
+    "pageOnly": true
   }
 ]

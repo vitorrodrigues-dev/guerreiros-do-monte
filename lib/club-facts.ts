@@ -2,10 +2,10 @@ import { clubPortalSchema, clubProfilesSchema, meetingScheduleSchema } from "@/l
 
 // Dia e horário das reuniões (CLAUDE.md: domingos, das 8h30 às 11h).
 // É o ÚNICO lugar para trocar o horário: a ficha da Home (club-facts-section.tsx), o texto
-// do hero (lib/home-content.ts), o texto de /sobre (lib/about-content.ts) e a ficha de
-// /participe leem daqui.
-// Um texto da Home é frase do mockup aprovado e cita "todo domingo" por extenso: o h2 da ficha
-// (club-facts-section.tsx). Se o DIA mudar, ele também muda (o README explica).
+// de /sobre (lib/about-content.ts) e a ficha de /participe leem daqui.
+// Dois textos da Home citam "todo domingo" por extenso: o h2 da ficha (club-facts-section.tsx,
+// frase do mockup aprovado) e o parágrafo do hero (lib/home-content.ts, texto escolhido pelo
+// Vitor). Se o DIA mudar, os dois também mudam (o README explica).
 //
 // [A CONFIRMAR] se as reuniões param em férias e feriados.
 export const meetingSchedule = meetingScheduleSchema.parse({

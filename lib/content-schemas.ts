@@ -210,12 +210,13 @@ export const tripodSchema = z
   });
 
 // Classes regulares, de Amigo a Guia: seis, cada uma com uma idade de 10 a 15
-// (a faixa do clube, no CLAUDE.md).
+// (a faixa do clube, no CLAUDE.md) e a cor oficial da classe (página "Classes").
 export const pathfinderClassesSchema = z
   .array(
     z.strictObject({
       name: displayText,
       age: z.int().min(10).max(15),
+      color: z.enum(["azul", "vermelho", "verde", "cinza", "roxo", "amarelo"]),
     }),
   )
   .length(6);
@@ -255,14 +256,50 @@ const textSectionSchema = z.strictObject({
   paragraphs: z.array(displayText).min(1),
 });
 
+// Link de texto: o que aparece na tela e o endereço.
+const textLinkSchema = z.strictObject({ text: displayText, url: httpsUrl });
+
+// /sobre, "o que é ser Desbravador" (etapa 11). Os FATOS vêm dos arquivos de dados (club-facts,
+// movement-facts, pathfinder-symbols, impact-cases, home-content); aqui ficam os textos da
+// página que costuram esses fatos.
 export const aboutContentSchema = z.strictObject({
   intro: pageIntroSchema,
+  // Índice "Nesta página", logo depois do topo.
+  contentsTitle: shortLabel,
   club: textSectionSchema.extend({
     historyLinkText: displayText,
+    portalLinkText: displayText,
     sealCaption: displayText,
     photo: pagePhotoSchema,
   }),
-  pathfinders: textSectionSchema,
+  movement: textSectionSchema.extend({
+    scaleTitle: displayText,
+    scaleNote: displayText,
+    scaleLinkText: displayText,
+    honorsRegisteredLabel: displayText,
+    photo: pagePhotoSchema,
+    campori: z.strictObject({ title: displayText, paragraphs: z.array(displayText).min(1) }),
+  }),
+  ideals: textSectionSchema.extend({
+    sourceLinkText: displayText,
+    purposeLinkText: displayText,
+  }),
+  emblem: textSectionSchema.extend({
+    photo: pagePhotoSchema,
+    shapesTitle: displayText,
+    colorsTitle: displayText,
+    sourceLinkText: displayText,
+  }),
+  scarf: textSectionSchema.extend({
+    practicesTitle: displayText,
+    leaderTitle: displayText,
+  }),
+  flags: textSectionSchema.extend({
+    photo: pagePhotoSchema,
+  }),
+  impact: textSectionSchema.extend({ linkText: displayText }),
+  anthem: textSectionSchema.extend({ link: textLinkSchema }),
+  classes: textSectionSchema.extend({ link: textLinkSchema }),
 });
 
 // ---------- /historia (lib/history-content.ts) ----------
@@ -627,7 +664,18 @@ const honorAreaSchema = z.strictObject({
 
 // Uma especialidade: só nomes confirmados no manual. Nome errado é visível para qualquer
 // desbravador, então nada de nome "de cabeça".
-const honorSchema = z.strictObject({ area: honorAreaCodeSchema, name: displayText });
+// badge (opcional): o DISTINTIVO da especialidade, um arquivo em public/distintivos/ (ex.:
+// "/distintivos/ceramica.webp"). Só entra quando a AML fornecer os arquivos digitais: os do
+// manual são ícones fotografados e têm direitos. Sem badge, a faixa mostra a bolinha na cor da
+// área. O formato aceita só esse caminho, sem "..", para o arquivo nunca vir de fora da pasta.
+const honorSchema = z.strictObject({
+  area: honorAreaCodeSchema,
+  name: displayText,
+  badge: z
+    .string()
+    .regex(/^\/distintivos\/[a-z0-9]+(-[a-z0-9]+)*\.(webp|avif|png|svg)$/, 'use "/distintivos/nome-do-arquivo.webp"')
+    .optional(),
+});
 export type Honor = z.infer<typeof honorSchema>;
 
 export const honorCatalogSchema = z

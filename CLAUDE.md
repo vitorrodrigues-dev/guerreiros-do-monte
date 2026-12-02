@@ -15,7 +15,8 @@
 - Contato no MVP: botão de WhatsApp (`wa.me`) com o número do Vitor, só para demonstração. O número fica em variável de ambiente (`NEXT_PUBLIC_WHATSAPP`), em `.env.local` (fora do Git) e nas env vars da Vercel. Nunca hardcoded e nunca commitado. Se aprovado, troca para o número do diretor sem mexer no código.
 - `.env.example` só com placeholders; nunca copiar de `.env.local`.
 - "Encontre um clube" aponta para clubes.adventistas.org. A página do próprio clube no portal entra como link em "Sobre".
-- O brasão próprio do clube é o elemento principal. Emblema oficial dos Desbravadores só no rodapé (`public/emblema-desbravadores-256.webp`, desde a etapa 9); sai se a AML não autorizar.
+- O brasão próprio do clube é o elemento principal. Emblema oficial dos Desbravadores no rodapé (`public/emblema-desbravadores-256.webp`, etapa 9) e, como explicação, no diagrama e na foto da seção do emblema em `/sobre` (etapa 11, decidido pelo Vitor em 02/12/2026). Tudo sai junto se a AML não autorizar.
+- O site não anuncia o que o clube ainda não fez: eventos entram depois de acontecerem. O Campori de 2027 aparece só como parte do movimento, com a previsão atribuída à fonte, sem dar a entender que o clube estará lá (regra do Vitor, 02/12/2026).
 - Fase 2: formulário (Server Action + Resend + Turnstile, sem banco), Keystatic e domínio próprio.
 
 ## Modo demonstração (até a diretoria aprovar)
@@ -27,7 +28,7 @@
 
 ## Rotas
 - `/`: hero com brasão, o que é o clube, local e horário, CTA de WhatsApp e link "Encontre um clube".
-- `/sobre`: o clube e o que são os Desbravadores, com as classes por idade (Amigo a Guia) e o selo de clube 5 estrelas.
+- `/sobre`: "o que é ser Desbravador" (etapa 11). O clube (selo 5 estrelas de 2025 e link da página no portal), o movimento em números e o Campori, as classes por idade e cor (Amigo a Guia), os seis ideais, o emblema, o lenço, bandeira e bandeirim (com diagramas em SVG), os casos de impacto e o hino (sem a letra). A Home provoca, o Sobre aprofunda: nenhum componente de conteúdo aparece nas duas.
 - `/historia`: uma linha do tempo única que intercala os marcos dos Desbravadores e os do clube (ver abaixo).
 - `/galeria`: até 24 fotos de grupo, curadas (pode ter menos de 12), com lightbox em `<dialog>` nativo. Sempre `noindex`.
 - `/participe`: como participar, FAQ para pais (idade, custo, uniforme, segurança, religião) e link para o mapa (sem iframe).
@@ -101,5 +102,5 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 ## Pendências
 - Revisão de conteúdo (etapas 9 a 14): `design-ref/revisao-conteudo.md`. Os dados de referência ficam em arquivos validados com zod (`lib/club-facts.ts`, `lib/movement-facts.ts`, `lib/pathfinder-symbols.ts`, `lib/honor-areas.ts`, `lib/impact-cases.ts`), cada um com a fonte e a data da consulta.
 - Brasão em alta resolução: o ideal é o arquivo original de quem desenhou. Se só houver foto, vetorizar antes de usar.
-- Na apresentação à diretoria: estender a autorização de imagem para o site, decidir o número de WhatsApp oficial e saber se a AML autoriza o emblema.
+- Na apresentação à diretoria: estender a autorização de imagem para o site, decidir o número de WhatsApp oficial e saber se a AML autoriza o emblema (rodapé e `/sobre`). Junto, pedir à AML os distintivos de especialidade em arquivo digital: a faixa da Home já aceita um `badge` por especialidade (`lib/honor-areas.ts`).
 - Confirmar o que é "clube remanescente" no registro da uniformização de 2019.

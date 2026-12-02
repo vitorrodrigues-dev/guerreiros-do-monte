@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { honorCatalogSchema } from "@/lib/content-schemas";
 
 // Áreas e especialidades (etapa 9). Formato em lib/content-schemas.ts.
@@ -19,9 +21,12 @@ import { honorCatalogSchema } from "@/lib/content-schemas";
 // [A CONFIRMAR] nomes de especialidades das áreas ADRA (AD), Atividades Missionárias e
 //   Comunitárias (AM), Ciência e Saúde (CS) e Estudos da Natureza (EN). Até lá, essas
 //   quatro áreas ficam sem especialidade na faixa.
-// [A CONFIRMAR] distintivos de especialidade em arquivo digital: só a AML pode fornecer.
-//   Os do manual são ícones pequenos em páginas fotografadas e têm direitos. Até lá, a faixa
-//   mostra nome e cor da área, sem distintivo.
+// [A CONFIRMAR] distintivos de especialidade em arquivo digital: só a AML pode fornecer
+//   (pedido junto com a autorização do emblema). Os do manual são ícones pequenos em páginas
+//   fotografadas e têm direitos. Até lá, a faixa mostra nome e cor da área, sem distintivo.
+//   QUANDO OS ARQUIVOS CHEGAREM: salvar em public/distintivos/ e preencher o campo badge do
+//   item, ex.: { area: "HM", name: "Cerâmica", badge: "/distintivos/ceramica.webp" }.
+//   A faixa já mostra a imagem no lugar da bolinha; nada mais muda.
 export const honorCatalog = honorCatalogSchema.parse({
   source: {
     title: "Manual de Especialidades, Ministério de Desbravadores, Divisão Sul-Americana, edição 2025",
@@ -69,3 +74,14 @@ export const honorCatalog = honorCatalogSchema.parse({
     { area: "ME", name: "Mestrado em ciência e tecnologia" },
   ],
 });
+
+// Distintivo citado mas sem o arquivo em public/: o build para, em vez de publicar uma imagem
+// quebrada na faixa. (Só roda no build: este arquivo é lido por um Server Component.)
+const missingBadges = honorCatalog.honors.filter(
+  (honor) => honor.badge !== undefined && !existsSync(join(process.cwd(), "public", honor.badge)),
+);
+if (missingBadges.length > 0) {
+  throw new Error(
+    `Distintivo sem arquivo em public/: ${missingBadges.map((honor) => `${honor.name} (${honor.badge})`).join(", ")}`,
+  );
+}

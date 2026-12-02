@@ -1,4 +1,3 @@
-import { meetingSchedule } from "@/lib/club-facts";
 import {
   activityLessonsSchema,
   clubActivitiesSchema,
@@ -12,36 +11,35 @@ import {
 //
 // Etapa 10 (revisão de conteúdo): subtítulo e parágrafo do hero, versículo do tripé e a parte
 // de "O que rola no clube" que ensina. As especialidades vêm de lib/honor-areas.ts.
-// /sobre também usa tripodPillars e, pela ClassesSection, pathfinderClasses.
+// /sobre usa pathfinderClasses (com as cores) na versão longa das classes.
 
 // ---------- Hero ----------
 //
-// Subtítulo e parágrafo abaixo do título. A versão anterior ("Barraca, fogueira, trilha e
-// lama.") foi reprovada por soar rasa. Três opções foram entregues na etapa 10; a escolhida
-// é a A. As outras ficam aqui para troca rápida:
+// Subtítulo e parágrafo abaixo do título.
 //
-// A (no ar) "Aqui se aprende fazendo." Responde o que a pessoa quer saber (o que se faz lá)
-//   com verbos concretos, e "a fogueira certa" desperta a curiosidade que o bloco Fogueira,
-//   mais abaixo, responde. Não promete nada e não usa número.
+// Histórico: "Barraca, fogueira, trilha e lama." foi reprovada por soar rasa. Na etapa 10 entrou
+// "Aqui se aprende fazendo.", também reprovada: serviria para qualquer clube do Brasil e não usa
+// o nome Guerreiros do Monte, o ativo mais distintivo que o clube tem.
 //
-// B "Descubra do que você dá conta."
-//   "Acampamento, nó, fogueira e Ordem Unida: cada desafio mostra um pouco mais. Corpo, mente
-//   e fé, em Machado Mineiro (MG), aos domingos."
-//   Fala direto com quem tem de 10 a 15 anos e usa a ideia do acampamento. Risco: soa mais
-//   como convite, mais perto de "vender" o clube.
+// DECIDIDO PELO VITOR EM 02/12/2026:
+// - Subtítulo: "Ninguém sobe o monte sozinho." Parte do nome do clube; nenhum outro clube
+//   poderia usar.
+// - Parágrafo, versão 1 (no ar): união, serviço à comunidade, aprender, amizade com gente da
+//   mesma idade e a fé fechando sozinha, com peso. Não repete "corpo, mente e fé", que o tripé
+//   diz logo abaixo.
+// - Versão 2 (não usada, registrada como alternativa):
+//   "Toda barraca se arma em dupla, toda prova se vence em equipe, toda ação na comunidade
+//   precisa de gente junta. É assim que se aprende, se faz amigo e se caminha com Deus. De 10 a
+//   15 anos, em Machado Mineiro (MG), todo domingo."
+//   Cada item é coletivo, então o parágrafo prova o subtítulo; mais longo para um hero.
 //
-// C "Um clube daqui, um movimento do mundo."
-//   "Aos domingos, em Machado Mineiro (MG), para quem tem de 10 a 15 anos. Parte de um
-//   movimento com mais de 1,6 milhão de desbravadores (painel oficial, 1º/12/2026)."
-//   Dá credibilidade aos pais. Risco: número no hero exige a data ao lado e pesa; e escala do
-//   movimento é assunto do /sobre ("a Home provoca, o Sobre aprofunda").
-//
-// " " é espaço que não quebra linha: "(MG)" nunca fica sozinho no começo de uma linha.
-// O dia vem de lib/club-facts.ts ("aos domingos"), e não "todo domingo": ainda não se sabe se
-// as reuniões param em férias e feriados.
+// "todo domingo" está no texto escolhido pelo Vitor. Se o DIA da reunião mudar, muda aqui
+// também (o README explica). "\u00a0" é espaço que não quebra linha: "(MG)" nunca fica sozinho
+// no começo de uma linha.
 export const heroCopy = heroCopySchema.parse({
-  subtitle: "Aqui se aprende fazendo.",
-  paragraph: `Montar barraca, acender a fogueira certa, dar um nó que aguenta peso. Corpo, mente e fé, treinados juntos, em Machado Mineiro (MG), ${meetingSchedule.dayInSentence}.`,
+  subtitle: "Ninguém sobe o monte sozinho.",
+  paragraph:
+    "Acampar, aprender um ofício novo, ajudar quem precisa na cidade, fazer amizade com gente da sua idade. E, no meio de tudo isso, caminhar com Deus. De 10 a 15 anos, em Machado Mineiro\u00a0(MG), todo domingo.",
 });
 
 // ---------- Tripé ----------
@@ -91,23 +89,20 @@ export const tripod = tripodSchema.parse({
   ],
 });
 
-// As três frentes, para quem só precisa delas (/sobre usa a versão compacta).
-export const tripodPillars = tripod.pillars;
-
 // ---------- Classes ----------
 //
-// Classes regulares, de Amigo a Guia, com a idade de cada uma.
+// Classes regulares, de Amigo a Guia, com a idade e a cor de cada uma.
 // Fonte das idades: página "Classes" dos Desbravadores no portal adventistas.org
 // (https://www.adventistas.org/pt/desbravadores/classes/, publicada em 23/04/2013):
 // "Amigo (10 anos – azul), Companheiro (11 anos – vermelho), Pesquisador (12 anos – verde),
 // Pioneiro (13 anos – cinza), Excursionista (14 anos – roxo) e Guia (15 anos – amarelo)".
 export const pathfinderClasses = pathfinderClassesSchema.parse([
-  { name: "Amigo", age: 10 },
-  { name: "Companheiro", age: 11 },
-  { name: "Pesquisador", age: 12 },
-  { name: "Pioneiro", age: 13 },
-  { name: "Excursionista", age: 14 },
-  { name: "Guia", age: 15 },
+  { name: "Amigo", age: 10, color: "azul" },
+  { name: "Companheiro", age: 11, color: "vermelho" },
+  { name: "Pesquisador", age: 12, color: "verde" },
+  { name: "Pioneiro", age: 13, color: "cinza" },
+  { name: "Excursionista", age: 14, color: "roxo" },
+  { name: "Guia", age: 15, color: "amarelo" },
 ]);
 
 // ---------- O que rola no clube ----------
@@ -153,10 +148,13 @@ export const activityLessons = activityLessonsSchema.parse([
     // O portal de bambu sem ninguém na frente (a foto mais nova do mesmo portal tem pessoas e
     // fica fora deste bloco). Recorte 4:3 perto do topo (de 7% a 63% da altura): a estrutura,
     // as amarras e a bandeira ficam; o gramado de baixo sai.
+    // O evento foi confirmado pelo Vitor em 02/12/2026: VIII Campori da Associação Mineira
+    // Leste, em Governador Valadares (MG), de 14 a 17 de novembro de 2024, no Parque de
+    // Exposições. (Antes, o ano vinha só do nome do arquivo da foto.)
     photo: { slug: "portal-governadorvaldares1-2024", framing: "4:3", focus: "50% 15%" },
     paragraphs: [
       "Nó é ferramenta, não enfeite. Serve para estender uma corda e prender o que não pode soltar.",
-      "A amarra é o passo seguinte: unir varas com corda até elas aguentarem peso juntas. É assim que se levanta uma estrutura de bambu como o portal da foto, com a bandeira do clube, num Campori de 2024.",
+      "A amarra é o passo seguinte: unir varas com corda até elas aguentarem peso juntas. É assim que se levanta uma estrutura de bambu como o portal da foto, com a bandeira do clube, no VIII Campori da Associação Mineira Leste, em Governador Valadares (MG), em novembro de 2024.",
     ],
   },
   {
@@ -165,6 +163,8 @@ export const activityLessons = activityLessonsSchema.parse([
     pillars: ["Físico", "Mental"],
     // Foto vertical: o recorte 4:3 mostra de 35% a 91% da altura, onde está a formação
     // inteira (sai o teto da quadra).
+    // "De onde vem o comando": quem dá o comando (confirmado pelo Vitor em 02/12/2026), e não
+    // a origem histórica da prática.
     // "Sem símbolo nem estampa militar" nos uniformes de atividades: página oficial de Símbolos
     // (https://www.adventistas.org/pt/desbravadores/simbolos/, seção "Uniforme").
     photo: { slug: "clube-em-forma-original", framing: "4:3", focus: "50% 80%" },

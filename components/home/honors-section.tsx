@@ -1,5 +1,7 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Honor, HonorAreaCode } from "@/lib/content-schemas";
+import { formatShortDate, joinWithAnd } from "@/lib/format";
 import { honorCatalog } from "@/lib/honor-areas";
 
 // Especialidades (etapa 10): faixa de rolagem horizontal contínua, cada nome na cor da sua
@@ -121,7 +123,7 @@ export function HonorsSection() {
 
         {/* Número de fonte externa: com a fonte e a data da consulta. */}
         <p className="mt-6 text-sm text-foreground-muted">
-          Fonte: {source.title}. Consulta em {formatDate(source.consultedOn)}.
+          Fonte: {source.title}. Consulta em {formatShortDate(source.consultedOn)}.
         </p>
       </div>
     </section>
@@ -139,7 +141,13 @@ function HonorRun({ honors, isCopy = false }: { honors: Honor[]; isCopy?: boolea
           style={areaColorStyle(honor.area)}
           className="flex flex-none items-center gap-2.5 rounded-full border-2 border-(--area-color) px-4.5 py-2 font-semibold whitespace-nowrap text-(--area-color)"
         >
-          <span className="size-2.5 flex-none rounded-full bg-(--area-color)" />
+          {/* Com distintivo (badge, em lib/honor-areas.ts): a imagem. Sem: a bolinha na cor da
+              área. alt vazio: o nome está escrito ao lado. */}
+          {honor.badge ? (
+            <Image src={honor.badge} alt="" width={28} height={28} className="size-7 flex-none object-contain" />
+          ) : (
+            <span className="size-2.5 flex-none rounded-full bg-(--area-color)" />
+          )}
           {honor.name}
         </li>
       ))}
@@ -171,19 +179,4 @@ function PauseToggle() {
       Pausar a faixa
     </label>
   );
-}
-
-// "a, b e c": junta nomes numa frase.
-function joinWithAnd(names: string[]) {
-  if (names.length <= 1) {
-    return names.join("");
-  }
-  return `${names.slice(0, -1).join(", ")} e ${names.at(-1)}`;
-}
-
-// "2026-12-01" → "1º/12/2026" (o dia 1 leva o ordinal, como se escreve datas em português).
-function formatDate(isoDate: string) {
-  const [year, month, day] = isoDate.split("-");
-  const dayLabel = day === "01" ? "1º" : String(Number(day));
-  return `${dayLabel}/${month}/${year}`;
 }
