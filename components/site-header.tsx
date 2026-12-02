@@ -11,7 +11,7 @@ export function SiteHeader() {
     <header className="border-b border-border">
       <nav
         aria-label="Principal"
-        className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2"
+        className="mx-auto flex min-h-16 max-w-296 flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2"
       >
         {/* flex-1 no wrapper: a marca pode quebrar o nome em duas linhas para o botão
             caber na mesma linha, mas nunca encolhe abaixo da palavra mais longa.

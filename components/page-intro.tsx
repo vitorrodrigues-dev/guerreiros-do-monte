@@ -18,7 +18,10 @@ const enterOrder = (order: number) => ({ "--order": order }) as CSSProperties;
 export function PageIntro({ titleId, intro }: PageIntroProps) {
   return (
     <section aria-labelledby={titleId}>
-      <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 md:pt-20 md:pb-12">
+      {/* max-w-296 = os 72rem (max-w-6xl) das seções + as duas margens de 1rem (px-4), que aqui
+          ficam do lado de dentro. Com max-w-6xl, o título ficava 16px à direita das seções.
+          Cabeçalho, rodapé, hero da Home e faixa de especialidades seguem a mesma conta. */}
+      <div className="mx-auto max-w-296 px-4 pt-12 pb-8 md:pt-20 md:pb-12">
         <p style={enterOrder(0)} className="enter-on-load label-stencil text-sm text-ember">
           {intro.label}
         </p>

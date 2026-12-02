@@ -36,8 +36,8 @@ export const clubPortal = clubPortalSchema.parse({
 });
 
 // Quanto o clube cobra (etapa 13). Usado no FAQ de /participe.
-// [A CONFIRMAR] valor da mensalidade, com a diretoria. Para publicar, troque null pelo texto
-//   que deve aparecer, como "R$ 00 por mês". Com null, o FAQ diz que a diretoria informa.
+// null: o clube NÃO tem mensalidade fixa (Vitor, 02/12/2026). O FAQ diz isso. Se um dia houver
+// valor, troque null pelo texto que deve aparecer, como "R$ 00 por mês".
 export const clubFees = clubFeesSchema.parse({
   monthlyLabel: null,
 });

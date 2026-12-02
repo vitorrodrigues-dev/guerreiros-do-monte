@@ -1,7 +1,8 @@
 import { clubPortal, latestFiveStarYear, meetingSchedule } from "@/lib/club-facts";
 import { aboutContentSchema } from "@/lib/content-schemas";
 import { formatInteger, formatShortDate } from "@/lib/format";
-import { camporiFacts, movementScale } from "@/lib/movement-facts";
+import { camporiFacts, fiveStarClubs, movementScale } from "@/lib/movement-facts";
+import { officialPages } from "@/lib/official-pages";
 import { flagAndAnthem } from "@/lib/pathfinder-symbols";
 
 // Textos de /sobre, "o que é ser Desbravador" (etapa 11). Formato em lib/content-schemas.ts;
@@ -17,10 +18,9 @@ import { flagAndAnthem } from "@/lib/pathfinder-symbols";
 // - classes e cores: lib/home-content.ts.
 //
 // Fica de fora até a diretoria confirmar (só em comentário, nunca na tela):
-// "5 estrelas": o site não explica o critério (decisão do Vitor, 02/12/2026; ver fiveStarClubs
-//   em lib/movement-facts.ts).
-// [A CONFIRMAR] nome por extenso do "SGC". O CLAUDE.md diz que o cadastro está atualizado
-//   no SGC e no clubes.adventistas.org; a sigla só entra na tela quando puder ser explicada.
+// "5 estrelas": explicado em fiveStarClubs (lib/movement-facts.ts), com as regras do portal.
+// SGC: Sistema de Gerenciamento de Clubes (página de regras do portal). A tela diz "sistema
+//   oficial da igreja", sem a sigla.
 // [A CONFIRMAR] endereço do ponto de encontro das reuniões (o portal mostra o da igreja, mas
 //   ele só entra depois que a diretoria confirmar).
 // [A CONFIRMAR] se as reuniões param em férias e feriados (por isso "aos domingos", e não
@@ -51,7 +51,8 @@ export const aboutContent = aboutContentSchema.parse({
     historyLinkText: "Veja a história do clube",
     portalLinkText: "Ver o clube no portal oficial",
     // O ano vem do portal oficial (lib/club-facts.ts): "Este Clube foi 05 Estrelas em: 2025".
-    sealCaption: `Clube 5 estrelas em ${latestFiveStarYear} na Associação Mineira Leste, com cadastro atualizado.`,
+    sealCaption: `Clube 5 estrelas em ${latestFiveStarYear} na Associação Mineira Leste, com cadastro atualizado. ${fiveStarClubs.explanation}`,
+    sealLinkText: `Ver as regras no portal (consulta em ${formatShortDate(fiveStarClubs.rulesSource.consultedOn)})`,
     // Foto de grupo em uniforme de gala (manifest). Já é 4:3: aparece inteira.
     photo: { slug: "grupo-gala-salao", framing: "original" },
   },
@@ -176,7 +177,7 @@ export const aboutContent = aboutContentSchema.parse({
     ],
     link: {
       text: "Ler a letra na página oficial de Símbolos",
-      url: "https://www.adventistas.org/pt/desbravadores/simbolos/",
+      url: officialPages.symbols.url,
     },
   },
 
@@ -189,7 +190,7 @@ export const aboutContent = aboutContentSchema.parse({
     // Fonte das idades e das cores: página "Classes" dos Desbravadores (ver lib/home-content.ts).
     link: {
       text: "Ver as classes na página oficial",
-      url: "https://www.adventistas.org/pt/desbravadores/classes/",
+      url: officialPages.classes.url,
     },
   },
 });

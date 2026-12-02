@@ -32,6 +32,7 @@
 - `/historia`: uma linha do tempo única que intercala os marcos dos Desbravadores e os do clube (ver abaixo).
 - `/galeria`: até 24 fotos de grupo, curadas (pode ter menos de 12), com lightbox em `<dialog>` nativo. Sempre `noindex`.
 - `/participe`: como participar, FAQ para pais (idade, custo, uniforme, segurança, religião) e link para o mapa (sem iframe).
+- `/fontes`: as fontes do site, com link e data da consulta (etapa 14). Montada a partir dos arquivos de dados, em `lib/sources-content.ts`. O `design-ref/check.mjs` confere que todo link de fonte do site está nela.
 - `/privacidade`: política curta e canal para pedir a remoção de uma foto.
 
 ## Linha do tempo (conteúdo)
@@ -78,11 +79,16 @@ Todo marco dos Desbravadores tem fonte (etapa 12): o zod exige, e a página list
 - Títulos grandes com tokens fluidos (`text-hero`, `text-section`, `text-closing`): `clamp(mín, rem + vw, máx)`, para acompanhar o zoom.
 - Diagramas (correção de 02/12/2026): objeto real usa a arte oficial ou uma foto; só relação abstrata vira desenho à mão. Nunca redesenhar insígnia com arte oficial (emblema, bandeira, distintivo) em SVG. O lenço, que não tem arte oficial, usa o esquema ilustrativo pronto de `design-ref/lenco-diagrama.svg`, convertido em componente (`components/about/scarf-diagram.tsx`), revisão de 02/12/2026. Números de chamada ficam fora da imagem, em volta, com linha de chamada curta, nunca por cima do desenho; o texto de cada número vai numa lista em HTML ao lado. Esquema de relação (caixas e setas) em HTML, com texto de verdade. A arte do emblema em `/sobre` é `public/emblema-desbravadores-720.webp`, gerada do arquivo do acervo.
 - Elementos gráficos entre seções: silhueta da montanha do brasão, borda de papel rasgado e textura de papel (filtro SVG com id único em cada uso). Nada de kit de UI pronto.
+- Largura: o conteúdo tem 72rem. Nas seções, `px-4` por fora e `max-w-6xl` por dentro; onde as margens ficam na mesma caixa (cabeçalho, rodapé, topo das páginas, hero), `max-w-296` (72rem + 2rem). Assim, os títulos alinham (etapa 14).
 - Cantos: `rounded-xl` (12px) em botões e links, `rounded-2xl` (16px) em cards, 20px na ficha do clube, `rounded-full` em círculos e tags.
 - Movimento só em CSS e só com `prefers-reduced-motion: no-preference`: transições de interação de 150 a 250 ms em `opacity`/`transform`; animações de entrada e de ambiente podem passar de 250 ms (entradas até 900 ms): estrelas piscando, brilho da fogueira e entrada ao rolar com `animation-timeline: view()` dentro de `@supports`. Sem biblioteca nem JavaScript de animação.
 - Entrada ao rolar (etapa 10): sempre a classe `reveal-on-scroll`, mais uma variante quando o desenho muda (`reveal-from-start`, `reveal-from-end`, `reveal-wipe`, `reveal-rise`). Assim toda entrada é conferida pelo `design-ref/check.mjs`.
 - Faixa de especialidades da Home (etapa 10): anda só com `transform` num container com a lista duplicada; ordem sorteada no build (Server Component). Para no hover, no foco e com o checkbox "Pausar a faixa" (WCAG 2.2.2: movimento automático com mais de 5 s precisa de pausa). Com `reduce`, vira grade parada. A lista completa fica num `<details>`, fora da animação.
 - Mobile-first. Sem rolagem horizontal de 320 a 1280px. Meta: Lighthouse ≥ 95 e zero erro no axe.
+
+## design-ref/
+- Versionada desde a etapa 14: o documento da revisão, os relatórios, os testes e o esquema do lenço.
+- `design-ref/telas/` fica fora do Git: são capturas com fotos de pessoas que não passaram pelo script.
 
 ## Como trabalhar comigo (regras para o assistente)
 - Uma etapa por vez, com um commit no fim de cada uma. Exceção autorizada pelo Vitor: as etapas 5, 6 e 7 foram feitas numa sessão só.
@@ -103,9 +109,9 @@ Todo marco dos Desbravadores tem fonte (etapa 12): o zod exige, e a página list
 8. Deploy na Vercel e README com "como trocar horário, número e fotos".
 
 ## Pendências
-- Revisão de conteúdo (etapas 9 a 14): `design-ref/revisao-conteudo.md`. Os dados de referência ficam em arquivos validados com zod (`lib/club-facts.ts`, `lib/movement-facts.ts`, `lib/pathfinder-symbols.ts`, `lib/honor-areas.ts`, `lib/impact-cases.ts`), cada um com a fonte e a data da consulta.
+- Revisão de conteúdo (etapas 9 a 14): `design-ref/revisao-conteudo.md`. Os dados de referência ficam em arquivos validados com zod (`lib/club-facts.ts`, `lib/movement-facts.ts`, `lib/pathfinder-symbols.ts`, `lib/honor-areas.ts`, `lib/impact-cases.ts`, `lib/official-pages.ts`), cada um com a fonte e a data da consulta. Etapas 9 a 14 concluídas em 02/12/2026.
 - Brasão em alta resolução: o ideal é o arquivo original de quem desenhou. Se só houver foto, vetorizar antes de usar.
 - Na apresentação à diretoria: estender a autorização de imagem para o site, decidir o número de WhatsApp oficial e saber se a AML autoriza o emblema (rodapé e `/sobre`). Junto, pedir à AML os distintivos de especialidade em arquivo digital: a faixa da Home já aceita um `badge` por especialidade (`lib/honor-areas.ts`).
 - Confirmar o que é "clube remanescente" no registro da uniformização de 2019.
-- Valor da mensalidade: preencher `clubFees`, em `lib/club-facts.ts`, quando a diretoria informar.
-- Foto `grupo-rostos-pintados-2026`: fora da galeria (etapa 13) porque mostra uma criança de colo. Só entra com autorização confirmada.
+- Onde `design-ref/revisao-conteudo.md` e este arquivo divergem, vale este. Decisões do Vitor depois daquele documento (02/12/2026): o clube não tem mensalidade fixa; "5 estrelas" é explicado numa linha, com as regras do portal; a foto `grupo-rostos-pintados-2026` entrou na galeria com a autorização do responsável pela criança de colo.
+- Vida por Vidas: a página do projeto mudou e hoje diz "mais de 1 milhão e 200 mil doadores". O site usa esse número desde a etapa 14; o documento da revisão ainda cita 300 mil.

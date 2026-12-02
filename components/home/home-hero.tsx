@@ -32,7 +32,7 @@ export function HomeHero() {
     <section aria-labelledby="titulo-home" className="relative overflow-hidden">
       <NightSky />
 
-      <div className="relative mx-auto grid max-w-6xl gap-5 px-4 pt-7 pb-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-10 md:pt-16 md:pb-30">
+      <div className="relative mx-auto grid max-w-296 gap-5 px-4 pt-7 pb-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-10 md:pt-16 md:pb-30">
         {/* Brasão: primeiro no DOM (no mobile aparece em cima); a partir de md vai para a direita.
             Largura em %, nunca em vw: 3/4 da coluna, até 480px. */}
         <div className="crest-enter relative w-3/4 max-w-120 justify-self-center md:order-last md:w-full md:justify-self-end">

@@ -2,6 +2,7 @@ import { clubPortal, latestFiveStarYear } from "@/lib/club-facts";
 import { historyContentSchema } from "@/lib/content-schemas";
 import { formatInteger, formatShortDate } from "@/lib/format";
 import { camporiFacts, fiveStarClubs, southAmericanDivision } from "@/lib/movement-facts";
+import { officialPages } from "@/lib/official-pages";
 import { flagAndAnthem } from "@/lib/pathfinder-symbols";
 
 // Linha do tempo de /historia (etapa 12): os marcos da seção "Linha do tempo" do CLAUDE.md,
@@ -24,19 +25,15 @@ import { flagAndAnthem } from "@/lib/pathfinder-symbols";
 //
 // Decidido pelo Vitor em 02/12/2026:
 // - 2016, 2017 e 2019 vêm do registro do próprio clube (clubRecord, no fim do arquivo);
-// - "5 estrelas": o site diz que é anual e quantos clubes têm, sem explicar o critério.
+// - "5 estrelas": explicado numa linha, com as regras do portal (fiveStarClubs.explanation).
 
 // De onde vêm os marcos do movimento, menos a bandeira (que está na página de Símbolos).
 // Cada marco foi conferido nesta página em 02/12/2026.
-const originPage = {
-  title: "Origem histórica – Desbravadores, portal adventistas.org",
-  url: "https://www.adventistas.org/pt/desbravadores/origem-historica/",
-  consultedOn: "2026-12-02",
-};
+const originPage = officialPages.originHistory;
 
 // 1926: a página "Origem histórica" cita o lago Town Line, mas não diz o estado. Esta diz:
 // "Townline Lake near Lakeview, Michigan" (conferida em 02/12/2026).
-const firstCampArticle = {
+export const firstCampArticle = {
   title: "Revista Outlook, em inglês: Pueblo Mountain Park, Colorado, in Adventist History",
   url: "https://outlookmag.org/pueblo-mountain-park-colorado-in-adventist-history/",
   consultedOn: "2026-12-02",
@@ -139,8 +136,8 @@ export const historyContent = historyContentSchema.parse({
         scope: "clube",
         dateLabel: "Hoje",
         // Número de fonte externa: sempre com a data da consulta.
-        text: `Clube 5 estrelas em ${latestFiveStarYear} na Associação Mineira Leste. O reconhecimento é anual. O painel oficial registra ${formatInteger(fiveStarClubs.pathfinderClubs)} clubes de desbravadores nessa condição em ${fiveStarClubs.year} (consulta em ${formatShortDate(fiveStarClubs.source.consultedOn)}).`,
-        sources: [clubPortal.source, fiveStarClubs.source],
+        text: `Clube 5 estrelas em ${latestFiveStarYear} na Associação Mineira Leste. ${fiveStarClubs.explanation} O painel oficial registra ${formatInteger(fiveStarClubs.pathfinderClubs)} clubes de desbravadores nessa condição em ${fiveStarClubs.year} (consultas em ${formatShortDate(fiveStarClubs.source.consultedOn)}).`,
+        sources: [clubPortal.source, fiveStarClubs.rulesSource, fiveStarClubs.source],
       },
     ],
     sourcesTitle: "De onde vêm estes marcos",

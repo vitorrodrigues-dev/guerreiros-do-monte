@@ -56,6 +56,17 @@ export type Source = z.infer<typeof sourceSchema>;
 // A mesma fonte, quando o link é obrigatório (páginas oficiais que já foram consultadas).
 const sourceWithUrlSchema = sourceSchema.extend({ url: httpsUrl });
 
+// Páginas oficiais citadas em mais de um arquivo (lib/official-pages.ts).
+export const officialPagesSchema = z.strictObject({
+  symbols: sourceWithUrlSchema,
+  originHistory: sourceWithUrlSchema,
+  whoWeAre: sourceWithUrlSchema,
+  classes: sourceWithUrlSchema,
+  manual: sourceWithUrlSchema,
+  suppliers: sourceWithUrlSchema,
+  starRules: sourceWithUrlSchema,
+});
+
 // Referência bíblica no formato "Livro capítulo:versículo": "Lucas 2:52", "Gênesis 15:1",
 // "Apocalipse 14:6-14". O livro pode começar com número ("1 Coríntios 13:4").
 const bibleReference = z
@@ -270,6 +281,7 @@ export const aboutContentSchema = z.strictObject({
     historyLinkText: displayText,
     portalLinkText: displayText,
     sealCaption: displayText,
+    sealLinkText: displayText,
     photo: pagePhotoSchema,
   }),
   movement: textSectionSchema.extend({
@@ -423,6 +435,38 @@ export const galleryContentSchema = z.strictObject({
   }),
 });
 
+// ---------- /fontes (lib/sources-content.ts) ----------
+
+// Uma fonte e para que ela serve no site. sources: a mesma página, uma vez por data de consulta.
+const listedSourceSchema = z.strictObject({
+  usedFor: displayText,
+  sources: z
+    .array(sourceSchema)
+    .min(1)
+    .refine((sources) => sources.every((source) => source.url === sources[0].url), {
+      message: "um item junta consultas da MESMA página",
+    }),
+});
+export type ListedSource = z.infer<typeof listedSourceSchema>;
+
+export const sourcesContentSchema = z.strictObject({
+  intro: pageIntroSchema,
+  groups: z
+    .array(z.strictObject({ title: displayText, items: z.array(listedSourceSchema).min(1) }))
+    .min(1)
+    .refine(
+      (groups) => {
+        const urls = groups.flatMap((group) => group.items.map((item) => item.sources[0].url)).filter((url) => url !== null);
+        return new Set(urls).size === urls.length;
+      },
+      { message: "a mesma página aparece em dois itens" },
+    ),
+  withoutLink: z.strictObject({
+    title: displayText,
+    items: z.array(z.strictObject({ title: displayText, note: displayText })).min(1),
+  }),
+});
+
 // ---------- /privacidade (lib/privacy-content.ts) ----------
 
 export const privacyContentSchema = z.strictObject({
@@ -508,7 +552,7 @@ export const clubPortalSchema = z.strictObject({
     }),
 });
 
-// Quanto o clube cobra. null: a diretoria ainda não informou o valor.
+// Quanto o clube cobra por mês. null: não existe mensalidade fixa.
 export const clubFeesSchema = z.strictObject({
   // Como aparece na tela: "R$ 00 por mês".
   monthlyLabel: displayText.startsWith("R$ ").nullable(),
@@ -561,6 +605,9 @@ export const fiveStarClubsSchema = z.strictObject({
   year: z.int().min(2016),
   pathfinderClubs: z.int().positive(),
   source: sourceWithUrlSchema,
+  // O que é ser 5 estrelas, e a página com as regras.
+  explanation: displayText,
+  rulesSource: sourceWithUrlSchema,
 });
 
 // Público de um Campori. "reported": número de um evento que já aconteceu.

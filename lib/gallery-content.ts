@@ -5,11 +5,11 @@ import { galleryContentSchema } from "@/lib/content-schemas";
 //
 // O texto de abertura só cita o que está nas próprias fotos. Nenhum fato novo sobre o clube.
 //
-// Curadoria da etapa 13 (12 fotos). Fotos novas que ficaram de fora:
+// Curadoria das etapas 13 e 14 (13 fotos). Fotos novas que ficaram de fora:
 // - portal-bambu-campori-2024: a mesma cena da primeira foto da galeria;
-// - prova-de-campo-lama-grupo-2026: já está na Home, e seria a terceira foto de lama;
-// - grupo-rostos-pintados-2026: há uma criança de colo, fora da idade do clube.
-//   [A CONFIRMAR] com o Vitor se há autorização para ela.
+// - prova-de-campo-lama-grupo-2026: já está na Home, e seria a terceira foto de lama.
+// grupo-rostos-pintados-2026 entrou com a autorização do responsável pela criança de colo
+// (confirmada pelo Vitor em 02/12/2026).
 export const galleryContent = galleryContentSchema.parse({
   intro: {
     label: "Galeria",

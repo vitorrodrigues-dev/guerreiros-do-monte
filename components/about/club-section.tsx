@@ -5,6 +5,7 @@ import { PagePhoto } from "@/components/page-photo";
 import { Polaroid, polaroidTilts } from "@/components/polaroid";
 import { aboutContent } from "@/lib/about-content";
 import { clubPortal } from "@/lib/club-facts";
+import { fiveStarClubs } from "@/lib/movement-facts";
 
 // O clube: fundação, associação, reuniões, a contagem do portal, o selo 5 estrelas de 2025 e o
 // link da página do clube no portal oficial (etapa 11). Mesmo desenho da ficha da Home: borda,
@@ -45,7 +46,14 @@ export function ClubSection() {
         {/* Sobre surface: texto secundário 5,84:1. Nada de ember em texto aqui (3,97:1). */}
         <div className="flex flex-col items-center justify-center gap-6 bg-surface px-6 py-10 text-center">
           <FiveStarSeal />
-          <p className="max-w-[34ch] text-foreground-muted">{club.sealCaption}</p>
+          <div>
+            <p className="mx-auto max-w-[34ch] text-foreground-muted">{club.sealCaption}</p>
+            <p className="mt-1">
+              <a href={fiveStarClubs.rulesSource.url} className={textLinkClassName}>
+                {club.sealLinkText}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
 

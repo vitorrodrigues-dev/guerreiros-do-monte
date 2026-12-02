@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { SectionHeading, textLinkClassName } from "@/components/about/section-heading";
 import { aboutContent } from "@/lib/about-content";
-import { formatShortDate } from "@/lib/format";
+import { formatShortDate, joinWithAnd } from "@/lib/format";
 import { impactCases } from "@/lib/impact-cases";
 
 // "O barulho que os desbravadores fazem" (etapa 11): os casos de impacto, cada um com o link da
@@ -9,8 +9,8 @@ import { impactCases } from "@/lib/impact-cases";
 export function ImpactSection() {
   const { impact } = aboutContent;
   const casesWithSource = impactCases.filter((item) => item.source.url !== null);
-  // Todos os casos foram conferidos no mesmo dia (lib/impact-cases.ts).
-  const consultedOn = formatShortDate(impactCases[0].source.consultedOn);
+  // Cada data de consulta uma vez só.
+  const consultedOn = joinWithAnd([...new Set(casesWithSource.map((item) => formatShortDate(item.source.consultedOn)))]);
 
   return (
     <section

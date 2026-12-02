@@ -4,6 +4,7 @@ import {
   movementScaleSchema,
   southAmericanDivisionSchema,
 } from "@/lib/content-schemas";
+import { officialPages } from "@/lib/official-pages";
 
 // Escala do movimento e Campori (etapa 9). Formato em lib/content-schemas.ts.
 // Usados em /sobre (etapa 11): "O que é o Clube de Desbravadores" e o bloco do Campori.
@@ -44,12 +45,15 @@ export const southAmericanDivision = southAmericanDivisionSchema.parse({
 
 // Clubes de desbravadores 5 estrelas, na tabela "Estatísticas de Desbravadores" do painel
 // ("Clubes 5 Estrelas em 2025: 4.855"). A conta não inclui os clubes de Aventureiros.
-// O site não explica o critério das estrelas (decisão do Vitor, 02/12/2026). Ele existe em
-// https://clubes.adventistas.org/br/about-score/, se um dia a decisão mudar.
+// A explicação resume a página de regras do portal (officialPages.starRules). "Acima de 800
+// pontos" é a frase da página. "Anual": o portal dá a classificação por ano.
 export const fiveStarClubs = fiveStarClubsSchema.parse({
   year: 2025,
   pathfinderClubs: 4_855,
   source: panelOnDecember2,
+  explanation:
+    "É um reconhecimento anual que avalia a organização do clube (secretaria e tesouraria) no sistema oficial da igreja. São 5 estrelas acima de 800 pontos.",
+  rulesSource: officialPages.starRules,
 });
 
 // Campori sul-americano (o da Divisão Sul-Americana, DSA).

@@ -1,6 +1,7 @@
 import { clubFees, meetingSchedule } from "@/lib/club-facts";
 import { participateContentSchema } from "@/lib/content-schemas";
 import { southAmericanDivision } from "@/lib/movement-facts";
+import { officialPages } from "@/lib/official-pages";
 
 // Textos de /participe. Formato em lib/content-schemas.ts; o parse quebra o build se algo
 // estiver fora do formato.
@@ -75,20 +76,19 @@ export const participateContent = participateContentSchema.parse({
         ],
         link: {
           text: "Quem somos, no portal oficial dos Desbravadores",
-          url: "https://www.adventistas.org/pt/desbravadores/quem-somos/",
+          url: officialPages.whoWeAre.url,
         },
       },
       {
-        // Não existe taxa nacional: cada clube define a sua. Acampamentos e camporis à parte.
-        // [A CONFIRMAR] valor da mensalidade: preencher clubFees, em lib/club-facts.ts. A
-        //   segunda frase muda sozinha.
+        // Objetivo da resposta (Vitor, 02/12/2026): tirar o medo do custo, não informar um valor.
+        // Se um dia houver mensalidade, ela se preenche em clubFees (lib/club-facts.ts).
         question: "Quanto custa?",
         answer: [
-          "Não existe uma taxa nacional: cada clube define a sua.",
           clubFees.monthlyLabel === null
-            ? "O valor no Guerreiros do Monte é informado pela diretoria."
-            : `No Guerreiros do Monte: ${clubFees.monthlyLabel}.`,
-          "Acampamentos e camporis são cobrados à parte.",
+            ? "O clube não tem mensalidade fixa."
+            : `A mensalidade é de ${clubFees.monthlyLabel}.`,
+          "Quando há contribuição, ela é pontual e tem uma finalidade, como um acampamento ou um Campori. Nem sempre é necessária.",
+          "Para saber o que vale no momento, fale com a diretoria.",
         ],
       },
       {
@@ -108,7 +108,7 @@ export const participateContent = participateContentSchema.parse({
         ],
         link: {
           text: "Fornecedores oficiais de uniforme, no portal dos clubes",
-          url: "https://clubes.adventistas.org/br/suppliers/",
+          url: officialPages.suppliers.url,
         },
       },
       {
@@ -124,7 +124,7 @@ export const participateContent = participateContentSchema.parse({
         ],
         link: {
           text: "Manual Administrativo dos Desbravadores",
-          url: "https://www.adventistas.org/pt/desbravadores/manual-administrativo-de-desbravadores/",
+          url: officialPages.manual.url,
         },
       },
     ],

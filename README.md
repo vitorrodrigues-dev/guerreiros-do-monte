@@ -54,10 +54,42 @@ o build avisa; pode apagar.
    `lib/home-content.ts` (`heroCopy`).
 3. Rode `npm run build`. Se o horário de fim ficar antes do começo, o build avisa.
 
-## Como publicar o valor da mensalidade
+## Se um dia houver mensalidade
 
-Em `lib/club-facts.ts`, troque o `null` de `clubFees` pelo texto que deve aparecer, como
-`"R$ 00 por mês"`. O FAQ de /participe muda sozinho.
+Hoje o clube não tem mensalidade fixa, e o FAQ de /participe diz isso. Se mudar, abra
+`lib/club-facts.ts` e troque o `null` de `clubFees` pelo texto que deve aparecer, como
+`"R$ 00 por mês"`. O FAQ muda sozinho.
+
+## Fontes
+
+A página /fontes lista as fontes do site. Ela lê os mesmos arquivos de dados das outras páginas.
+
+- Páginas oficiais: `lib/official-pages.ts`. Se um endereço mudar, troque só ali.
+- Números: `lib/movement-facts.ts` e `lib/club-facts.ts`.
+- Notícias: `lib/impact-cases.ts`.
+
+Cada fonte tem `consultedOn`, o dia em que alguém abriu a página e conferiu. Mude essa data só
+depois de conferir de novo. Uma fonte nova também entra em `lib/sources-content.ts`.
+
+## Testes
+
+Precisam do Chrome instalado. Rode depois do `npm run build`:
+
+```bash
+node design-ref/check.mjs        # telas, foco do teclado, animações, lightbox e fontes
+node design-ref/exif-check.mjs   # nenhuma foto com dados escondidos (GPS, câmera)
+```
+
+Para o axe (acessibilidade), deixe o servidor aberto num terminal e rode o teste em outro:
+
+```bash
+node design-ref/serve.mjs
+npx --yes -p @axe-core/cli -c "node design-ref/axe-check.mjs http://127.0.0.1:4173"
+```
+
+A pasta `design-ref/` também guarda o documento que guiou as etapas 9 a 14
+(`revisao-conteudo.md`) e os relatórios. As capturas de tela (`design-ref/telas/`) ficam fora do
+Git, porque mostram fotos de pessoas que não passaram pelo `npm run fotos`.
 
 ## Como trocar o número do WhatsApp
 

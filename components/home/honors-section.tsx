@@ -51,7 +51,7 @@ export function HonorsSection() {
 
   return (
     <section aria-labelledby="titulo-especialidades" className="honors-section border-t border-line py-18">
-      <div className="mx-auto max-w-6xl px-4">
+      <div className="mx-auto max-w-296 px-4">
         <p className="reveal-on-scroll reveal-from-start label-stencil text-sm text-ember">Especialidades</p>
         <h2
           id="titulo-especialidades"
@@ -74,7 +74,7 @@ export function HonorsSection() {
         </div>
       </div>
 
-      <div className="mx-auto mt-8 max-w-6xl px-4">
+      <div className="mx-auto mt-8 max-w-296 px-4">
         <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
           <PauseToggle />
 

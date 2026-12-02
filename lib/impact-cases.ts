@@ -60,7 +60,14 @@ export const impactCases = impactCasesSchema.parse([
     dateTime: "2005",
     dateLabel: "desde 2005",
     // "Dado do próprio projeto": o número vem do Vida por Vidas, não de fonte independente.
-    text: "Campanha de doação de sangue criada em 2005. Segundo o próprio projeto, já reuniu mais de 300 mil doadores em oito países da América do Sul.",
-    source: { title: "Vida por Vidas: história do projeto", url: "https://vidaporvidas.com/pt/historia", consultedOn },
+    // Até 01/12/2026 o site dizia 300 mil. A página antiga (vidaporvidas.com/pt/historia) agora
+    // leva para esta, que diz: "Em 2025 o projeto Vida por Vidas completa 20 anos de existência e
+    // já soma mais de 1 milhão e 200 mil doadores em oito países da América do Sul".
+    text: "Campanha de doação de sangue criada em 2005. Segundo o próprio projeto, já soma mais de 1 milhão e 200 mil doadores em oito países da América do Sul.",
+    source: {
+      title: "Vida por Vidas, portal adventistas.org",
+      url: "https://www.adventistas.org/pt/jovens/vida-por-vidas/",
+      consultedOn: "2026-12-02",
+    },
   },
 ]);

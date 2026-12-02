@@ -67,6 +67,13 @@
     "crop": { "top": 0.1, "bottom": 0.15 }
   },
   {
+    "source": "grupo-rostos-pintados-2026.jpg",
+    "slug": "grupo-rostos-pintados-2026",
+    "alt": "Grupo de lenço amarelo e rostos pintados, reunido entre árvores",
+    "mirror": false,
+    "crop": { "top": 0.28, "bottom": 0.17 }
+  },
+  {
     "source": "diretoria-campori-2024.jpeg",
     "slug": "diretoria-campori-2024",
     "alt": "Adultos do clube em uniforme de gala, em fila num pátio",

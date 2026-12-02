@@ -124,15 +124,17 @@ function EmblemLegend({ title, parts, firstNumber, showSwatch = false }: EmblemL
 const emblemImage = { href: "/emblema-desbravadores-720.webp", x: 110, y: 30, width: 720, height: 735 };
 
 // Na ordem da lista (lib/pathfinder-symbols.ts): formas 1 a 4, cores 5 a 8.
+// Os pontos de chegada ficam longe uns dos outros (etapa 14): antes, 3, 6 e 8 chegavam juntos no
+// lado esquerdo do escudo.
 const callouts: { number: number; marker: [number, number]; point: [number, number] }[] = [
   { number: 1, marker: [360, 750], point: [468, 742] }, // triângulo invertido: a ponta
   { number: 2, marker: [790, 470], point: [650, 455] }, // três lados: a borda direita
-  { number: 3, marker: [50, 230], point: [290, 230] }, // escudo: a borda do escudo
-  { number: 4, marker: [890, 180], point: [672, 230] }, // espada: a ponta da lâmina
+  { number: 3, marker: [80, 290], point: [282, 260] }, // escudo: a borda esquerda
+  { number: 4, marker: [890, 190], point: [672, 230] }, // espada: a ponta da lâmina
   { number: 5, marker: [650, 660], point: [470, 615] }, // vermelho
-  { number: 6, marker: [50, 360], point: [258, 360] }, // amarelo: a faixa amarela
-  { number: 7, marker: [890, 330], point: [610, 330] }, // branco: o miolo do escudo
-  { number: 8, marker: [50, 460], point: [315, 375] }, // azul: a guarda da espada
+  { number: 6, marker: [44, 90], point: [148, 100] }, // amarelo: a moldura, no alto à esquerda
+  { number: 7, marker: [830, 350], point: [575, 320] }, // branco: o miolo do escudo
+  { number: 8, marker: [190, 500], point: [408, 412] }, // azul: a guarda da espada, embaixo
 ];
 
 function EmblemDiagram() {

@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 export const dynamic = "force-static";
 
 // Páginas que entram no índice quando a indexação está ligada. A /galeria fica de fora: é sempre noindex.
-const indexedPaths = ["/", "/sobre", "/historia", "/participe", "/privacidade"];
+const indexedPaths = ["/", "/sobre", "/historia", "/participe", "/fontes", "/privacidade"];
 
 // sitemap.xml, gerado no build (estático).
 // - Indexação desligada (o padrão): lista vazia. O site inteiro está fora do índice; não faz

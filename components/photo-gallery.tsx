@@ -26,6 +26,16 @@ type PhotoGalleryProps = {
 // media 5,5 s de LCP só por causa do peso das miniaturas. A foto grande fica no lightbox.
 const thumbnailSizes = "(min-width: 64rem) 21.75rem, (min-width: 40rem) calc(50vw - 3rem), calc(50vw - 2.5rem)";
 
+// Fotos que aparecem na primeira tela: as duas primeiras linhas no celular (2 colunas).
+const firstScreenPhotoCount = 4;
+
+// Das fotos da primeira tela, a mais alta é a que ocupa mais espaço (todas têm a mesma largura).
+// É ela que o Lighthouse mede como LCP, a maior imagem da primeira tela.
+function findTallestPhotoIndex(photos: ManifestPhoto[]) {
+  const proportions = photos.map((photo) => photo.height / photo.width);
+  return proportions.indexOf(Math.max(...proportions));
+}
+
 // Botões do lightbox: 48px de altura (alvo ≥ 44px), borda sobre o fundo escuro (3,24:1).
 const lightboxButtonClassName =
   "inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-xl border-2 border-border px-4 font-semibold hover:bg-surface";
@@ -40,6 +50,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
   // pôr o foco.
   const [isOpen, setIsOpen] = useState(false);
 
+  const largestFirstPhotoIndex = findTallestPhotoIndex(photos.slice(0, firstScreenPhotoCount));
   const currentPhoto = photos[currentIndex];
   const hasSeveralPhotos = photos.length > 1;
 
@@ -103,7 +114,12 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
           // --stagger: posição na linha de 3 do desktop (0, 1, 2): as polaroides da mesma linha
           // caem em sequência. No celular (2 colunas) a sequência fica 0,1 / 2,0 / 1,2: o
           // atraso muda de foto para foto, sem padrão de linha, e o efeito continua.
-          <li key={photo.slug} style={{ "--stagger": index % 3 } as CSSProperties}>
+          // col-start-2: se sobrar uma foto sozinha na última linha de 3, ela fica no meio.
+          <li
+            key={photo.slug}
+            style={{ "--stagger": index % 3 } as CSSProperties}
+            className="lg:[&:last-child:nth-child(3n+1)]:col-start-2"
+          >
             {/* O nome do link é o alt da foto. Sem JavaScript, abre a maior versão WebP. */}
             <a
               ref={(element) => {
@@ -118,13 +134,13 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                 straightenOn="parent-link"
                 size="compact"
               >
-                {/* A 1ª foto é a maior imagem da primeira tela (LCP): carrega já e com
-                    prioridade. As outras só quando chegam perto da tela (lazy). */}
+                {/* As fotos da primeira tela carregam já; a maior delas, com prioridade. As
+                    outras só quando chegam perto da tela (lazy). */}
                 <PhotoPicture
                   photo={photo}
                   sizes={thumbnailSizes}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : undefined}
+                  loading={index < firstScreenPhotoCount ? "eager" : "lazy"}
+                  fetchPriority={index === largestFirstPhotoIndex ? "high" : undefined}
                   imgClassName="block h-auto w-full"
                 />
               </Polaroid>

@@ -22,7 +22,7 @@ export function SiteFooter() {
     <footer className="border-t border-border">
       {/* Marca e navegação lado a lado só a partir de lg. Em 768px, lado a lado, o "Participe"
           caía sozinho numa segunda linha; empilhadas, os cinco links cabem numa linha só. */}
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 lg:flex-row lg:justify-between">
+      <div className="mx-auto flex max-w-296 flex-col gap-8 px-4 py-10 lg:flex-row lg:justify-between">
         <div className="flex items-start gap-4">
           {/* alt vazio: o nome do clube está em texto logo ao lado. */}
           <Image
@@ -61,7 +61,7 @@ export function SiteFooter() {
 
       {/* No celular, o emblema desce para depois do copyright. A partir de sm, ele fica no
           canto de baixo à direita, alinhado com a última linha. */}
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-10 text-sm text-foreground-muted sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto flex max-w-296 flex-col gap-6 px-4 pb-10 text-sm text-foreground-muted sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="flex flex-wrap gap-x-6">
             <a
@@ -70,6 +70,13 @@ export function SiteFooter() {
             >
               Encontre um clube
             </a>
+            <Link
+              href="/fontes"
+              // min-w-11: a palavra tem 39px de largura, e o alvo mínimo é 44px.
+              className="inline-flex min-h-11 min-w-11 items-center text-foreground underline underline-offset-4"
+            >
+              Fontes
+            </Link>
             <Link
               href="/privacidade"
               className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4"

@@ -1,15 +1,12 @@
 import { emblemSchema, flagAndAnthemSchema, pathfinderIdealsSchema, scarfSchema } from "@/lib/content-schemas";
+import { officialPages } from "@/lib/official-pages";
 
 // Os símbolos dos Desbravadores (etapa 9): ideais, emblema, bandeira, hino e lenço.
 // Formato em lib/content-schemas.ts. Usados em /sobre (etapa 11).
 
 // Página oficial de Símbolos, de onde vêm os ideais, os significados do emblema, a bandeira
 // e o hino.
-const symbolsPage = {
-  title: "Símbolos – Desbravadores, portal adventistas.org",
-  url: "https://www.adventistas.org/pt/desbravadores/simbolos/",
-  consultedOn: "2026-12-01",
-};
+const symbolsPage = officialPages.symbols;
 
 // Os seis ideais. TEXTO OFICIAL, COPIADO DA PÁGINA DE SÍMBOLOS SEM REESCREVER: nada de
 // paráfrase, nem para "melhorar" a frase. Os comentários de cada ideal que vêm logo abaixo
@@ -64,12 +61,7 @@ export const pathfinderIdeals = pathfinderIdealsSchema.parse({
   ],
   purposeNote: {
     text: "O Propósito não é um ideal dos Desbravadores: ele pertence ao Ministério Jovem. A correção está na errata oficial de 17 de novembro de 2014 ao Manual Administrativo.",
-    source: {
-      title: "Manual Administrativo de Desbravadores, com a errata de 17/11/2014",
-      url: "https://www.adventistas.org/pt/desbravadores/manual-administrativo-de-desbravadores/",
-      publishedOn: "2014-11-17",
-      consultedOn: "2026-12-01",
-    },
+    source: officialPages.manual,
   },
 });
 
