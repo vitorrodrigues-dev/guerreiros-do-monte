@@ -17,7 +17,8 @@ import { flagAndAnthem } from "@/lib/pathfinder-symbols";
 // - classes e cores: lib/home-content.ts.
 //
 // Fica de fora até a diretoria confirmar (só em comentário, nunca na tela):
-// [A CONFIRMAR] o que significa ser um clube "5 estrelas" (critérios da AML).
+// "5 estrelas": o site não explica o critério (decisão do Vitor, 02/12/2026; ver fiveStarClubs
+//   em lib/movement-facts.ts).
 // [A CONFIRMAR] nome por extenso do "SGC". O CLAUDE.md diz que o cadastro está atualizado
 //   no SGC e no clubes.adventistas.org; a sigla só entra na tela quando puder ser explicada.
 // [A CONFIRMAR] endereço do ponto de encontro das reuniões (o portal mostra o da igreja, mas
@@ -63,8 +64,8 @@ export const aboutContent = aboutContentSchema.parse({
       "Cada clube é local, como o Guerreiros do Monte. Somados, os clubes dão os números abaixo.",
     ],
     scaleTitle: "Em números",
-    // O painel não mostra a data de atualização: por isso a data é a da consulta.
-    scaleNote: `Dados do painel oficial dos Clubes de Desbravadores, consultados em ${consultedOn}. O painel não informa quando os números foram atualizados.`,
+    // O painel muda todo dia: por isso a data da consulta vai junto.
+    scaleNote: `Dados do painel oficial dos Clubes de Desbravadores, consultados em ${consultedOn}.`,
     scaleLinkText: "Ver o painel oficial",
     // "Especialidades registradas na DSA", no painel. DSA = Divisão Sul-Americana.
     honorsRegisteredLabel: "Especialidades registradas na América do Sul",

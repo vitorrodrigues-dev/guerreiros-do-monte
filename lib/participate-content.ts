@@ -1,4 +1,6 @@
+import { clubFees, meetingSchedule } from "@/lib/club-facts";
 import { participateContentSchema } from "@/lib/content-schemas";
+import { southAmericanDivision } from "@/lib/movement-facts";
 
 // Textos de /participe. Formato em lib/content-schemas.ts; o parse quebra o build se algo
 // estiver fora do formato.
@@ -7,8 +9,9 @@ import { participateContentSchema } from "@/lib/content-schemas";
 // citada). Pergunta sem resposta fica aqui, em comentário, e não aparece na tela. Para essas
 // dúvidas, a página oferece o botão de WhatsApp.
 //
-// Etapa 9: custo, uniforme e segurança entraram com os dados verificados em 01/12/2026
-// (design-ref/revisao-conteudo.md). O que ainda falta fica marcado em cada resposta.
+// Custo, uniforme e segurança entraram na etapa 9, com os dados verificados em 01/12/2026
+// (design-ref/revisao-conteudo.md), e foram revistos na etapa 13. O que ainda falta fica
+// marcado em cada resposta.
 //
 // [A CONFIRMAR] O site publica foto do meu filho? O site já tem fotos de grupo, mas a
 //   autorização de imagem para o site ainda depende da diretoria. Por enquanto o tema fica
@@ -62,12 +65,12 @@ export const participateContent = participateContentSchema.parse({
       },
       {
         // Religião: fundação na IASD e AML (CLAUDE.md) + a frente espiritual do tripé (Home)
-        // + a fonte oficial: "Meninos e meninas de qualquer fé religiosa podem participar"
-        // (página "Quem somos" dos Desbravadores, link abaixo).
-        question: "O clube é ligado a alguma igreja?",
+        // + a fonte oficial, citada ao pé da letra (página "Quem somos" dos Desbravadores,
+        // link abaixo, conferida em 02/12/2026).
+        question: "O clube é de alguma igreja? Precisa ser adventista?",
         answer: [
-          "Sim. O clube foi fundado na Igreja Adventista do Sétimo Dia de Machado Mineiro e faz parte da Associação Mineira Leste.",
-          "Meninos e meninas de qualquer fé religiosa podem participar.",
+          "O clube foi fundado na Igreja Adventista do Sétimo Dia de Machado Mineiro e faz parte da Associação Mineira Leste.",
+          "Não precisa ser adventista. A página oficial dos Desbravadores diz: “Meninos e meninas de qualquer fé religiosa podem participar”.",
           "A fé é uma das três frentes do desbravador, ao lado do corpo e da mente, com Bíblia, oração e louvor.",
         ],
         link: {
@@ -77,12 +80,14 @@ export const participateContent = participateContentSchema.parse({
       },
       {
         // Não existe taxa nacional: cada clube define a sua. Acampamentos e camporis à parte.
-        // [A CONFIRMAR] valor da mensalidade do Guerreiros do Monte. Quando a diretoria
-        //   informar, ele substitui a segunda frase.
+        // [A CONFIRMAR] valor da mensalidade: preencher clubFees, em lib/club-facts.ts. A
+        //   segunda frase muda sozinha.
         question: "Quanto custa?",
         answer: [
           "Não existe uma taxa nacional: cada clube define a sua.",
-          "O valor no Guerreiros do Monte é informado pela diretoria.",
+          clubFees.monthlyLabel === null
+            ? "O valor no Guerreiros do Monte é informado pela diretoria."
+            : `No Guerreiros do Monte: ${clubFees.monthlyLabel}.`,
           "Acampamentos e camporis são cobrados à parte.",
         ],
       },
@@ -97,7 +102,8 @@ export const participateContent = participateContentSchema.parse({
           "Para visitar, não precisa.",
           // "Uniforme oficial, ou uniforme de gala": página oficial de Símbolos.
           "O uniforme oficial dos Desbravadores é o de gala: camisa cáqui, calça ou saia verde, cinto com fivela, lenço com prendedor, tiras com o nome e o nome do clube, faixa de especialidades e boné opcional.",
-          "Essa lista vem de lojas e de material de clube. A referência oficial é o Regulamento de Uniformes da Divisão Sul-Americana.",
+          "Essa lista vem de lojas e de material de clube. A referência oficial é o Regulamento de Uniformes da Divisão Sul-Americana, " +
+            `${southAmericanDivision.explanation}.`,
           "Em consulta de 1º de dezembro de 2026, o uniforme de gala custava entre R$ 300 e R$ 400 no mercado.",
         ],
         link: {
@@ -113,7 +119,8 @@ export const participateContent = participateContentSchema.parse({
         question: "E a segurança nas saídas e nos acampamentos?",
         answer: [
           "O Manual Administrativo dos Desbravadores prevê ficha de saúde, autorização de saída assinada pelos responsáveis, seguro anual e normas para caminhadas e acampamentos.",
-          "Venha conhecer a diretoria numa reunião de domingo.",
+          // Dia e horário: lib/club-facts.ts.
+          `Pais e responsáveis: venham conhecer a diretoria numa reunião. Elas são ${meetingSchedule.dayInSentence}, das ${meetingSchedule.start.label} às ${meetingSchedule.end.label}.`,
         ],
         link: {
           text: "Manual Administrativo dos Desbravadores",

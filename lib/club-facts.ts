@@ -1,4 +1,4 @@
-import { clubPortalSchema, clubProfilesSchema, meetingScheduleSchema } from "@/lib/content-schemas";
+import { clubFeesSchema, clubPortalSchema, clubProfilesSchema, meetingScheduleSchema } from "@/lib/content-schemas";
 
 // Dia e horário das reuniões (CLAUDE.md: domingos, das 8h30 às 11h).
 // É o ÚNICO lugar para trocar o horário: a ficha da Home (club-facts-section.tsx), o texto
@@ -33,6 +33,13 @@ export const clubPortal = clubPortalSchema.parse({
   pathfinderRegion: 11,
   fiveStarYears: [2025],
   headcount: { members: 29, leadership: 22, total: 51 },
+});
+
+// Quanto o clube cobra (etapa 13). Usado no FAQ de /participe.
+// [A CONFIRMAR] valor da mensalidade, com a diretoria. Para publicar, troque null pelo texto
+//   que deve aparecer, como "R$ 00 por mês". Com null, o FAQ diz que a diretoria informa.
+export const clubFees = clubFeesSchema.parse({
+  monthlyLabel: null,
 });
 
 // Perfis do clube em outros sites. Instagram confirmado pelo Vitor em 02/12/2026.

@@ -342,7 +342,8 @@ const timelineEventSchema = z
     dateLabel: displayText,
     text: displayText,
     // De onde veio o marco (etapa 12). A página lista as fontes embaixo da linha do tempo.
-    source: sourceWithUrlSchema.optional(),
+    // Marco do clube sem fonte externa: vem do registro do próprio clube (timeline.clubRecord).
+    sources: z.array(sourceWithUrlSchema).default([]),
   })
   // Os dois campos de data têm de concordar: o ano de dateTime aparece no dateLabel.
   .refine((event) => event.dateTime === undefined || event.dateLabel.includes(event.dateTime.slice(0, 4)), {
@@ -350,9 +351,9 @@ const timelineEventSchema = z
     path: ["dateLabel"],
   })
   // Marco do movimento vem de fora do clube: sem fonte, não entra.
-  .refine((event) => event.scope === "clube" || event.source !== undefined, {
+  .refine((event) => event.scope === "clube" || event.sources.length > 0, {
     message: "marco dos Desbravadores precisa de fonte",
-    path: ["source"],
+    path: ["sources"],
   });
 export type TimelineEvent = z.infer<typeof timelineEventSchema>;
 
@@ -389,6 +390,8 @@ export const historyContentSchema = z.strictObject({
       message: "os marcos precisam estar em ordem cronológica, com o 'Hoje' no fim",
     }),
     sourcesTitle: displayText,
+    // Fonte dos marcos do clube que não têm fonte externa. Sem link: é registro interno.
+    clubRecord: z.strictObject({ title: displayText, note: displayText }),
   }),
 });
 
@@ -505,6 +508,12 @@ export const clubPortalSchema = z.strictObject({
     }),
 });
 
+// Quanto o clube cobra. null: a diretoria ainda não informou o valor.
+export const clubFeesSchema = z.strictObject({
+  // Como aparece na tela: "R$ 00 por mês".
+  monthlyLabel: displayText.startsWith("R$ ").nullable(),
+});
+
 // Perfis do próprio clube em outros sites (entram no sameAs do JSON-LD).
 export const clubProfilesSchema = z.strictObject({
   instagram: httpsUrl.refine((url) => new URL(url).hostname === "www.instagram.com", {
@@ -538,6 +547,20 @@ export const movementScaleSchema = z.strictObject({
   }),
   // "Especialidades registradas na DSA" no painel.
   honorsRegisteredInSouthAmerica: z.int().positive(),
+});
+
+// O que é a Divisão Sul-Americana. O texto fala em oito países, e a lista tem de ter oito.
+export const southAmericanDivisionSchema = z.strictObject({
+  explanation: displayText.includes("oito países"),
+  countries: z.array(displayText).length(8),
+  source: sourceWithUrlSchema,
+});
+
+// Quantos clubes de desbravadores foram 5 estrelas num ano, no painel oficial.
+export const fiveStarClubsSchema = z.strictObject({
+  year: z.int().min(2016),
+  pathfinderClubs: z.int().positive(),
+  source: sourceWithUrlSchema,
 });
 
 // Público de um Campori. "reported": número de um evento que já aconteceu.

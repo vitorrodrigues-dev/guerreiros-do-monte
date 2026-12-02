@@ -1,4 +1,9 @@
-import { camporiFactsSchema, movementScaleSchema } from "@/lib/content-schemas";
+import {
+  camporiFactsSchema,
+  fiveStarClubsSchema,
+  movementScaleSchema,
+  southAmericanDivisionSchema,
+} from "@/lib/content-schemas";
 
 // Escala do movimento e Campori (etapa 9). Formato em lib/content-schemas.ts.
 // Usados em /sobre (etapa 11): "O que é o Clube de Desbravadores" e o bloco do Campori.
@@ -7,8 +12,9 @@ import { camporiFactsSchema, movementScaleSchema } from "@/lib/content-schemas";
 // Os números institucionais antigos (160 países, 90.000 sedes, "1,5 milhão", "2 milhões")
 // estão defasados e em conflito entre si: NÃO entram no site.
 
-// Painel do portal oficial dos clubes. O painel não mostra data de atualização: citar como
-// "dados do painel oficial, consultados em 01/12/2026".
+// Painel do portal oficial dos clubes. Citar como "dados do painel oficial, consultados em
+// 01/12/2026". Em 02/12/2026 o painel mostrava "Dados atualizados em 02/12/2026" e números um
+// pouco diferentes: ele muda todo dia, e por isso a data da consulta vai sempre junto.
 // Ordem: do maior recorte para o menor. O schema confere que nenhum número cresce.
 export const movementScale = movementScaleSchema.parse({
   source: {
@@ -23,6 +29,27 @@ export const movementScale = movementScaleSchema.parse({
     { scope: "Associação Mineira Leste", pathfinders: 2_521, clubs: 83 },
   ],
   honorsRegisteredInSouthAmerica: 7_158_194,
+});
+
+// O mesmo painel, consultado em 02/12/2026, para os dois dados abaixo.
+const panelOnDecember2 = { ...movementScale.source, consultedOn: "2026-12-02" };
+
+// Divisão Sul-Americana. Texto do Vitor (02/12/2026). Os oito países são os da tabela
+// "Desbravadores por Países", na página "Estatísticas - Divisão Sul-Americana".
+export const southAmericanDivision = southAmericanDivisionSchema.parse({
+  explanation: "a região da Igreja Adventista que reúne oito países da América do Sul",
+  countries: ["Argentina", "Bolívia", "Brasil", "Chile", "Equador", "Paraguai", "Peru", "Uruguai"],
+  source: panelOnDecember2,
+});
+
+// Clubes de desbravadores 5 estrelas, na tabela "Estatísticas de Desbravadores" do painel
+// ("Clubes 5 Estrelas em 2025: 4.855"). A conta não inclui os clubes de Aventureiros.
+// O site não explica o critério das estrelas (decisão do Vitor, 02/12/2026). Ele existe em
+// https://clubes.adventistas.org/br/about-score/, se um dia a decisão mudar.
+export const fiveStarClubs = fiveStarClubsSchema.parse({
+  year: 2025,
+  pathfinderClubs: 4_855,
+  source: panelOnDecember2,
 });
 
 // Campori sul-americano (o da Divisão Sul-Americana, DSA).

@@ -54,6 +54,19 @@
     "mirror": false
   },
   {
+    "source": "grupo-onibus-campori-2024.jpg",
+    "slug": "grupo-onibus-campori-2024",
+    "alt": "Clube reunido ao lado de um ônibus, com dois troféus nas mãos",
+    "mirror": false
+  },
+  {
+    "source": "prova-de-campo-lama-rio-2026.jpg",
+    "slug": "prova-de-campo-lama-rio-2026",
+    "alt": "Cinco pessoas cobertas de lama, de pé na beira de um rio",
+    "mirror": false,
+    "crop": { "top": 0.1, "bottom": 0.15 }
+  },
+  {
     "source": "diretoria-campori-2024.jpeg",
     "slug": "diretoria-campori-2024",
     "alt": "Adultos do clube em uniforme de gala, em fila num pátio",

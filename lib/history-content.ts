@@ -1,6 +1,7 @@
 import { clubPortal, latestFiveStarYear } from "@/lib/club-facts";
 import { historyContentSchema } from "@/lib/content-schemas";
-import { camporiFacts } from "@/lib/movement-facts";
+import { formatInteger, formatShortDate } from "@/lib/format";
+import { camporiFacts, fiveStarClubs, southAmericanDivision } from "@/lib/movement-facts";
 import { flagAndAnthem } from "@/lib/pathfinder-symbols";
 
 // Linha do tempo de /historia (etapa 12): os marcos da seção "Linha do tempo" do CLAUDE.md,
@@ -20,18 +21,24 @@ import { flagAndAnthem } from "@/lib/pathfinder-symbols";
 //
 // [A CONFIRMAR] o que é "clube remanescente" no registro da uniformização de 2019
 //   (pendência do CLAUDE.md; nada sobre isso aparece na tela).
-// [A CONFIRMAR] fonte dos marcos de 2016, 2017 e 2019 do clube. O portal confirma só a data
-//   da fundação; o resto veio do CLAUDE.md, sem documento apontado.
-// [A CONFIRMAR] explicação curta de "Divisão Sul-Americana" e de "5 estrelas": nenhuma fonte
-//   consultada define os dois termos.
+//
+// Decidido pelo Vitor em 02/12/2026:
+// - 2016, 2017 e 2019 vêm do registro do próprio clube (clubRecord, no fim do arquivo);
+// - "5 estrelas": o site diz que é anual e quantos clubes têm, sem explicar o critério.
 
 // De onde vêm os marcos do movimento, menos a bandeira (que está na página de Símbolos).
 // Cada marco foi conferido nesta página em 02/12/2026.
-// [A CONFIRMAR] 1926: a página diz que quem criou o acampamento trabalhava em Michigan e que
-//   ele foi no lago Town Line. Ela não diz em que estado fica o lago.
 const originPage = {
   title: "Origem histórica – Desbravadores, portal adventistas.org",
   url: "https://www.adventistas.org/pt/desbravadores/origem-historica/",
+  consultedOn: "2026-12-02",
+};
+
+// 1926: a página "Origem histórica" cita o lago Town Line, mas não diz o estado. Esta diz:
+// "Townline Lake near Lakeview, Michigan" (conferida em 02/12/2026).
+const firstCampArticle = {
+  title: "Revista Outlook, em inglês: Pueblo Mountain Park, Colorado, in Adventist History",
+  url: "https://outlookmag.org/pueblo-mountain-park-colorado-in-adventist-history/",
   consultedOn: "2026-12-02",
 };
 
@@ -54,22 +61,22 @@ export const historyContent = historyContentSchema.parse({
         scope: "desbravadores",
         dateTime: "1926",
         dateLabel: "1926",
-        text: "Primeiro acampamento de verão, em Michigan.",
-        source: originPage,
+        text: "Primeiro acampamento de verão, no Lago Town Line, em Michigan.",
+        sources: [originPage, firstCampArticle],
       },
       {
         scope: "desbravadores",
         dateTime: flagAndAnthem.flag.designedIn,
         dateLabel: flagAndAnthem.flag.designedIn,
         text: `O ${flagAndAnthem.flag.designer} projeta a bandeira oficial dos Desbravadores.`,
-        source: flagAndAnthem.source,
+        sources: [flagAndAnthem.source],
       },
       {
         scope: "desbravadores",
         dateTime: "1950",
         dateLabel: "1950",
         text: "O Clube de Desbravadores é oficializado no mundo inteiro pela Associação Geral da Igreja Adventista do Sétimo Dia.",
-        source: originPage,
+        sources: [originPage],
       },
       {
         scope: "desbravadores",
@@ -77,35 +84,35 @@ export const historyContent = historyContentSchema.parse({
         dateLabel: "1954",
         // A explicação de campori é a mesma de /sobre (lib/about-content.ts), encurtada.
         text: "Surge a ideia dos camporis, os grandes acampamentos que reúnem vários clubes.",
-        source: originPage,
+        sources: [originPage],
       },
       {
         scope: "desbravadores",
         dateTime: "1955-04-04",
         dateLabel: "4 de abril de 1955",
         text: "Primeiro clube sul-americano, na igreja de Miraflores, em Lima (Peru).",
-        source: originPage,
+        sources: [originPage],
       },
       {
         scope: "desbravadores",
         dateTime: "1959",
         dateLabel: "1959",
         text: "Os primeiros clubes do Brasil surgem em Santa Catarina e em São Paulo.",
-        source: originPage,
+        sources: [originPage],
       },
       {
         scope: "desbravadores",
         dateTime: "1961",
         dateLabel: "1961",
         text: "Ribeirão Preto recebe o lenço, as insígnias, o voto e a lei dos Desbravadores.",
-        source: originPage,
+        sources: [originPage],
       },
       {
         scope: "desbravadores",
         dateTime: firstCampori.startsOn,
         dateLabel: firstCampori.dateLabel,
-        text: `I Campori da Divisão Sul-Americana, em ${firstCampori.place}.`,
-        source: originPage,
+        text: `I Campori da Divisão Sul-Americana, ${southAmericanDivision.explanation}. Foi em ${firstCampori.place}.`,
+        sources: [originPage, southAmericanDivision.source],
       },
       {
         scope: "clube",
@@ -131,10 +138,15 @@ export const historyContent = historyContentSchema.parse({
         // ano, "hoje 5 estrelas" afirmaria um resultado de 2026 que ninguém publicou.
         scope: "clube",
         dateLabel: "Hoje",
-        text: `Clube 5 estrelas em ${latestFiveStarYear} na Associação Mineira Leste.`,
-        source: clubPortal.source,
+        // Número de fonte externa: sempre com a data da consulta.
+        text: `Clube 5 estrelas em ${latestFiveStarYear} na Associação Mineira Leste. O reconhecimento é anual. O painel oficial registra ${formatInteger(fiveStarClubs.pathfinderClubs)} clubes de desbravadores nessa condição em ${fiveStarClubs.year} (consulta em ${formatShortDate(fiveStarClubs.source.consultedOn)}).`,
+        sources: [clubPortal.source, fiveStarClubs.source],
       },
     ],
     sourcesTitle: "De onde vêm estes marcos",
+    clubRecord: {
+      title: "Registro do próprio clube",
+      note: "A data da fundação, em 2016, também está no portal oficial.",
+    },
   },
 });

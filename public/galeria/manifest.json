@@ -114,6 +114,32 @@
     "pageOnly": false
   },
   {
+    "slug": "grupo-onibus-campori-2024",
+    "alt": "Clube reunido ao lado de um ônibus, com dois troféus nas mãos",
+    "width": 1227,
+    "height": 627,
+    "widths": [
+      480,
+      960,
+      1227
+    ],
+    "blurDataUrl": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAgAA4BaJQBOgCGr88DAAAD+m/LnKxTCUE+2NYgxam+Jo679YldAQILlLZYmlqj/1wH7VkfWTrK163KXzdm64kAAAA==",
+    "pageOnly": false
+  },
+  {
+    "slug": "prova-de-campo-lama-rio-2026",
+    "alt": "Cinco pessoas cobertas de lama, de pé na beira de um rio",
+    "width": 1200,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "blurDataUrl": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwAgCdASoQABAAA4BaJbACdAYt9CVFXOvQAAD68GqnQpylX0TYfDvE51vkT83WeaOaR3+zzcQEeM7Nh0rH7nIQZ52v7nPt0rEjvmvTMxVnQJ8xJfTjdFjOsEYBNRJNP2Y9vw8mbmT585Fvar7NE/LAjsGGoAAA",
+    "pageOnly": false
+  },
+  {
     "slug": "diretoria-campori-2024",
     "alt": "Adultos do clube em uniforme de gala, em fila num pátio",
     "width": 976,

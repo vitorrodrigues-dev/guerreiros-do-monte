@@ -54,6 +54,11 @@ o build avisa; pode apagar.
    `lib/home-content.ts` (`heroCopy`).
 3. Rode `npm run build`. Se o horário de fim ficar antes do começo, o build avisa.
 
+## Como publicar o valor da mensalidade
+
+Em `lib/club-facts.ts`, troque o `null` de `clubFees` pelo texto que deve aparecer, como
+`"R$ 00 por mês"`. O FAQ de /participe muda sozinho.
+
 ## Como trocar o número do WhatsApp
 
 O número **nunca** fica no código.

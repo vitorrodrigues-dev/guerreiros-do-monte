@@ -35,7 +35,7 @@
 - `/privacidade`: política curta e canal para pedir a remoção de uma foto.
 
 ## Linha do tempo (conteúdo)
-- 1926: primeiro acampamento de verão, em Michigan. (etapa 9)
+- 1926: primeiro acampamento de verão, no Lago Town Line, em Michigan. (etapas 9 e 13)
 - 1948: o pastor Henry Bergh projeta a bandeira oficial. Grafia "Bergh", sempre. (etapa 9)
 - 1950: o Clube de Desbravadores é oficializado mundialmente pela Associação Geral.
 - 1954: surge a ideia dos camporis. (etapa 9)
@@ -50,7 +50,7 @@
 
 Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na igreja podem entrar.
 
-Todo marco dos Desbravadores tem fonte (etapa 12): o zod exige, e a página lista as fontes embaixo da linha do tempo, com a data da consulta. Dois fios: verde para os Desbravadores, laranja para o clube, sempre com o rótulo em texto.
+Todo marco dos Desbravadores tem fonte (etapa 12): o zod exige, e a página lista as fontes embaixo da linha do tempo, com a data da consulta. Os marcos do clube de 2016, 2017 e 2019 vêm do registro do próprio clube, identificado assim na página (etapa 13). Dois fios: verde para os Desbravadores, laranja para o clube, sempre com o rótulo em texto.
 
 ## Regras inegociáveis (fotos de menores)
 - Só fotos de grupo. Nenhuma foto individual de criança ou adolescente.
@@ -107,4 +107,5 @@ Todo marco dos Desbravadores tem fonte (etapa 12): o zod exige, e a página list
 - Brasão em alta resolução: o ideal é o arquivo original de quem desenhou. Se só houver foto, vetorizar antes de usar.
 - Na apresentação à diretoria: estender a autorização de imagem para o site, decidir o número de WhatsApp oficial e saber se a AML autoriza o emblema (rodapé e `/sobre`). Junto, pedir à AML os distintivos de especialidade em arquivo digital: a faixa da Home já aceita um `badge` por especialidade (`lib/honor-areas.ts`).
 - Confirmar o que é "clube remanescente" no registro da uniformização de 2019.
-- Linha do tempo: apontar a fonte dos marcos do clube de 2016, 2017 e 2019, e confirmar "em Michigan" no marco de 1926 (a página oficial não diz o estado).
+- Valor da mensalidade: preencher `clubFees`, em `lib/club-facts.ts`, quando a diretoria informar.
+- Foto `grupo-rostos-pintados-2026`: fora da galeria (etapa 13) porque mostra uma criança de colo. Só entra com autorização confirmada.

@@ -114,6 +114,8 @@ function TimelineSection() {
 function TimelineSources() {
   const { timeline } = historyContent;
   const sources = groupEventsBySource(timeline.events);
+  // Marcos sem fonte externa: pelo schema, só podem ser do clube.
+  const clubRecordYears = timeline.events.filter((event) => event.sources.length === 0).map(eventYear);
 
   return (
     <div className="reveal-on-scroll mt-14 max-w-3xl border-t border-line pt-8">
@@ -125,30 +127,40 @@ function TimelineSources() {
               {source.title}
             </a>
             <p>
-              Usada em: {joinWithAnd(years)}. Consulta em {formatShortDate(source.consultedOn)}.
+              Vale para: {joinWithAnd(years)}. Consulta em {formatShortDate(source.consultedOn)}.
             </p>
           </li>
         ))}
+        {/* Registro interno: sem link. Mesma altura dos links acima (min-h-11). */}
+        <li>
+          <p className="flex min-h-11 items-center font-semibold text-foreground">{timeline.clubRecord.title}</p>
+          <p>
+            Vale para: {joinWithAnd(clubRecordYears)}. {timeline.clubRecord.note}
+          </p>
+        </li>
       </ul>
     </div>
   );
 }
 
+// O ano do marco. O "Hoje", que não tem data de máquina, entra pelo rótulo.
+function eventYear(event: TimelineEvent) {
+  return event.dateTime === undefined ? event.dateLabel : event.dateTime.slice(0, 4);
+}
+
 // Junta os marcos que têm a mesma fonte, na ordem em que aparecem na linha do tempo.
-// Cada marco entra pelo ano (o "Hoje", que não tem data de máquina, entra pelo rótulo).
+// Um marco com duas fontes aparece nas duas.
 function groupEventsBySource(events: TimelineEvent[]) {
-  const groups = new Map<string, { source: NonNullable<TimelineEvent["source"]>; years: string[] }>();
+  const groups = new Map<string, { source: TimelineEvent["sources"][number]; years: string[] }>();
 
   for (const event of events) {
-    if (event.source === undefined) {
-      continue;
-    }
-    const year = event.dateTime === undefined ? event.dateLabel : event.dateTime.slice(0, 4);
-    const group = groups.get(event.source.url);
-    if (group) {
-      group.years.push(year);
-    } else {
-      groups.set(event.source.url, { source: event.source, years: [year] });
+    for (const source of event.sources) {
+      const group = groups.get(source.url);
+      if (group) {
+        group.years.push(eventYear(event));
+      } else {
+        groups.set(source.url, { source, years: [eventYear(event)] });
+      }
     }
   }
   return [...groups.values()];
