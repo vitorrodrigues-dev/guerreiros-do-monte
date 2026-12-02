@@ -83,17 +83,17 @@ export function ScarfDiagram() {
       </g>
 
       {/* números: círculo #FACC15 (cta) e algarismo #0B0F0C (background), 12,61:1 */}
-      <g fontFamily="system-ui, sans-serif" fontSize={17} fontWeight={700} textAnchor="middle">
-        <circle cx={34} cy={212} r={14} className="fill-cta" />
-        <text x={34} y={218} className="fill-background">
+      <g fontFamily="system-ui, sans-serif" fontSize={22} fontWeight={700} textAnchor="middle">
+        <circle cx={34} cy={212} r={18} className="fill-cta" />
+        <text x={34} y={220} className="fill-background">
           1
         </text>
-        <circle cx={426} cy={183} r={14} className="fill-cta" />
-        <text x={426} y={189} className="fill-background">
+        <circle cx={426} cy={183} r={18} className="fill-cta" />
+        <text x={426} y={191} className="fill-background">
           2
         </text>
-        <circle cx={352} cy={22} r={14} className="fill-cta" />
-        <text x={352} y={28} className="fill-background">
+        <circle cx={352} cy={22} r={18} className="fill-cta" />
+        <text x={352} y={30} className="fill-background">
           3
         </text>
       </g>
