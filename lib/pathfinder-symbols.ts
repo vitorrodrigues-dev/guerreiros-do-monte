@@ -135,13 +135,15 @@ export const flagAndAnthem = flagAndAnthemSchema.parse({
 // Sem medida, tecido nem código de emblema: o PDF do Regulamento de Uniformes (RUD) estava
 // fora do ar em 01/12/2026.
 // [A CONFIRMAR] foto do lenço: precisa ser refeita pelo clube, só o objeto, sem ninguém.
+//   Até lá, /sobre usa o esquema ilustrativo (design-ref/lenco-diagrama.svg).
 export const scarf = scarfSchema.parse({
+  // diagramNumber: o número que aponta para este item no esquema do lenço, em /sobre.
   practices: [
-    "É amarelo.",
-    "Traz o emblema bordado.",
-    "É preso por um prendedor.",
-    "É entregue na cerimônia de investidura.",
-    "Identifica o desbravador no mundo inteiro.",
+    { text: "É amarelo.", diagramNumber: 1 },
+    { text: "Traz o emblema bordado.", diagramNumber: 2 },
+    { text: "É preso por um prendedor.", diagramNumber: 3 },
+    { text: "É entregue na cerimônia de investidura." },
+    { text: "Identifica o desbravador no mundo inteiro." },
   ],
   leaderScarf: "O lenço de líder tem borda vermelha e tarjas das classes.",
   tradition: {

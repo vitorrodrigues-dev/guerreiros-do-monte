@@ -294,7 +294,7 @@ export const aboutContentSchema = z.strictObject({
     practicesTitle: displayText,
     leaderTitle: displayText,
     // Foto do lenço, só o objeto, sem ninguém: o clube ainda vai tirar. Enquanto não existir,
-    // fica de fora (nada de desenho nem de espaço reservado no lugar).
+    // fica de fora, sem espaço reservado; o esquema do lenço explica a peça.
     photo: pagePhotoSchema.optional(),
   }),
   flags: textSectionSchema.extend({
@@ -659,7 +659,17 @@ export const flagAndAnthemSchema = z.strictObject({
 // O lenço, separando o que é prática do movimento do que é tradição. Sem medida, tecido nem
 // código de emblema: o Regulamento de Uniformes (RUD) estava fora do ar em 01/12/2026.
 export const scarfSchema = z.strictObject({
-  practices: z.array(displayText).min(1),
+  // diagramNumber: o número do esquema do lenço (components/about/scarf-diagram.tsx) que aponta
+  // para este item. O esquema tem 1 (amarelo), 2 (emblema bordado) e 3 (prendedor): cada um
+  // precisa estar em exatamente um item, senão o número do desenho fica sem explicação.
+  practices: z
+    .array(z.strictObject({ text: displayText, diagramNumber: z.int().min(1).max(3).optional() }))
+    .min(1)
+    .refine(
+      (practices) =>
+        [1, 2, 3].every((number) => practices.filter((practice) => practice.diagramNumber === number).length === 1),
+      { message: "os números 1, 2 e 3 do esquema do lenço precisam aparecer uma vez cada" },
+    ),
   leaderScarf: displayText,
   // O rótulo aparece na tela, para ninguém ler tradição como norma publicada.
   tradition: z.strictObject({ label: shortLabel, items: z.array(displayText).min(1) }),

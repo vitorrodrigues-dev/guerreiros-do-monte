@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 //
 // REGRA (design-ref/revisao-conteudo.md, "Correção dos diagramas"):
 // - Objeto real usa a arte oficial ou uma foto. Só relação abstrata vira desenho à mão.
-//   Nunca redesenhar emblema, lenço, bandeira ou distintivo em SVG.
+//   Nunca redesenhar insígnia com arte oficial (emblema, bandeira, distintivo) em SVG.
+//   Exceção revista em 02/12/2026: o lenço não tem arte oficial, e o esquema dele é o desenho
+//   pronto de design-ref/lenco-diagrama.svg (components/about/scarf-diagram.tsx).
 // - Números de chamada ficam FORA da imagem, em volta, com linha de chamada curta; nunca por
 //   cima do desenho.
 //

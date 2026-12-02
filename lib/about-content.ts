@@ -119,7 +119,8 @@ export const aboutContent = aboutContentSchema.parse({
     // [A CONFIRMAR] foto do lenço, que o clube vai tirar (só o objeto, sem ninguém). Quando ela
     // chegar: entrar em scripts/gallery-photos.json com pageOnly e um slug sem nome de ninguém,
     // rodar npm run fotos e preencher aqui: photo: { slug: "...", framing: "original" }.
-    // A seção já mostra a foto ao lado das listas; nada mais precisa mudar.
+    // Por ora ela aparece embaixo do esquema do lenço; se fica ao lado do desenho ou no lugar
+    // dele, decide-se quando a foto existir.
   },
 
   flags: {
