@@ -415,6 +415,13 @@ export const clubPortalSchema = z.strictObject({
     }),
 });
 
+// Perfis do próprio clube em outros sites (entram no sameAs do JSON-LD).
+export const clubProfilesSchema = z.strictObject({
+  instagram: httpsUrl.refine((url) => new URL(url).hostname === "www.instagram.com", {
+    message: "o endereço precisa ser de www.instagram.com",
+  }),
+});
+
 // ---------- Escala do movimento e Campori (lib/movement-facts.ts) ----------
 
 const movementCountSchema = z.strictObject({

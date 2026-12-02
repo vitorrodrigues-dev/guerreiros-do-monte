@@ -62,7 +62,7 @@ Nenhum nome de menor na linha do tempo. Nomes de adultos com cargo público na i
 - `metadata` com `metadataBase`, Open Graph, `twitter: summary_large_image` e `canonical`.
 - Imagem OG gerada com `app/opengraph-image.tsx` (`next/og`): card verde e preto com o brasão.
 - `app/sitemap.ts` e `app/robots.ts`, os dois respeitando a flag `ALLOW_INDEXING`.
-- JSON-LD `Organization`/`NGO` com `foundingDate` 2016-02-27, `parentOrganization` (AML), `sameAs` (página do clube no portal oficial; Instagram quando o endereço for confirmado) e `addressLocality` "Machado Mineiro". Nunca `LocalBusiness`.
+- JSON-LD `Organization`/`NGO` com `foundingDate` 2016-02-27, `parentOrganization` (AML), `sameAs` (página do clube no portal oficial e Instagram) e `addressLocality` "Machado Mineiro". Nunca `LocalBusiness`.
 - Compartilhamento com `navigator.share`, com fallback para `wa.me/?text=` e "copiar link". Nenhum widget de terceiros.
 
 ## Design

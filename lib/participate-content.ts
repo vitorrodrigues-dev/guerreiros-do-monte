@@ -62,15 +62,18 @@ export const participateContent = participateContentSchema.parse({
       },
       {
         // Religião: fundação na IASD e AML (CLAUDE.md) + a frente espiritual do tripé (Home)
-        // + a fonte oficial: meninos e meninas de qualquer fé podem participar (etapa 9).
-        // [A CONFIRMAR] link da página oficial que diz "de qualquer fé" (vira o link desta
-        //   resposta quando chegar).
+        // + a fonte oficial: "Meninos e meninas de qualquer fé religiosa podem participar"
+        // (página "Quem somos" dos Desbravadores, link abaixo).
         question: "O clube é ligado a alguma igreja?",
         answer: [
           "Sim. O clube foi fundado na Igreja Adventista do Sétimo Dia de Machado Mineiro e faz parte da Associação Mineira Leste.",
-          "Meninos e meninas de qualquer fé podem participar.",
+          "Meninos e meninas de qualquer fé religiosa podem participar.",
           "A fé é uma das três frentes do desbravador, ao lado do corpo e da mente, com Bíblia, oração e louvor.",
         ],
+        link: {
+          text: "Quem somos, no portal oficial dos Desbravadores",
+          url: "https://www.adventistas.org/pt/desbravadores/quem-somos/",
+        },
       },
       {
         // Não existe taxa nacional: cada clube define a sua. Acampamentos e camporis à parte.
@@ -86,20 +89,27 @@ export const participateContent = participateContentSchema.parse({
       {
         // Faixa de preço de mercado: R$ 300 a R$ 400, consulta de 01/12/2026 (número de fonte
         // externa: sempre com a data).
-        // [A CONFIRMAR] peças do uniforme de gala. Saem do Regulamento de Uniformes (RUD),
-        //   que estava fora do ar em 01/12/2026. Não listar de cabeça.
-        // [A CONFIRMAR] link da lista de fornecedores no portal oficial (vira o link desta
-        //   resposta quando chegar).
+        // Peças do uniforme de gala: a lista vem de lojas e de material de clube, NÃO do
+        // Regulamento de Uniformes (RUD), que estava fora do ar em 01/12/2026. Por isso a
+        // resposta diz de onde ela vem e qual é a referência oficial (revisão de conteúdo).
         question: "Precisa de uniforme?",
         answer: [
           "Para visitar, não precisa.",
           // "Uniforme oficial, ou uniforme de gala": página oficial de Símbolos.
-          "O uniforme oficial dos Desbravadores é o de gala. Em consulta de 1º de dezembro de 2026, ele custava entre R$ 300 e R$ 400 no mercado.",
-          "O portal oficial dos Desbravadores tem uma lista de fornecedores.",
+          "O uniforme oficial dos Desbravadores é o de gala: camisa cáqui, calça ou saia verde, cinto com fivela, lenço com prendedor, tiras com o nome e o nome do clube, faixa de especialidades e boné opcional.",
+          "Essa lista vem de lojas e de material de clube. A referência oficial é o Regulamento de Uniformes da Divisão Sul-Americana.",
+          "Em consulta de 1º de dezembro de 2026, o uniforme de gala custava entre R$ 300 e R$ 400 no mercado.",
         ],
+        link: {
+          text: "Fornecedores oficiais de uniforme, no portal dos clubes",
+          url: "https://clubes.adventistas.org/br/suppliers/",
+        },
       },
       {
-        // Tudo previsto no Manual Administrativo de Desbravadores (link abaixo).
+        // Tudo previsto no Manual Administrativo de Desbravadores. O PDF do manual só abre em
+        // http (http://deptos.adventistas.org.s3.us-east-1.amazonaws.com/desbravadores/
+        // ManualAdministrativoDesbravadores.pdf); o link abaixo é a página oficial do manual,
+        // em https, como o schema exige.
         question: "E a segurança nas saídas e nos acampamentos?",
         answer: [
           "O Manual Administrativo dos Desbravadores prevê ficha de saúde, autorização de saída assinada pelos responsáveis, seguro anual e normas para caminhadas e acampamentos.",

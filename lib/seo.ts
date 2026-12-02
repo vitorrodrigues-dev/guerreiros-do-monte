@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { clubPortal } from "@/lib/club-facts";
+import { clubPortal, clubProfiles } from "@/lib/club-facts";
 import { siteConfig } from "@/lib/site-config";
 
 // SEO (etapa 6): metadata de cada página, robots por modo e o JSON-LD do clube.
@@ -89,10 +89,8 @@ export function buildPageMetadata({ title, description, path, ...robotsOptions }
 // JSON-LD do clube (schema.org). Vai só na Home.
 // - "NGO" (organização sem fins lucrativos), nunca "LocalBusiness" (CLAUDE.md).
 // - Só fatos verificados: fundação e associação (portal oficial, lib/club-facts.ts) e localidade.
-// - sameAs: outras páginas que são do MESMO clube. Ajuda o buscador a ligar o site ao perfil
-//   do clube no portal oficial (etapa 9).
-//   [A CONFIRMAR] endereço do Instagram do clube: entra em sameAs ao lado do portal. O endereço
-//   não está nos dados verificados da revisão de conteúdo, então não foi adivinhado.
+// - sameAs: outras páginas que são do MESMO clube (a página no portal oficial e o Instagram).
+//   Ajuda o buscador a ligar o site a esses perfis (etapa 9).
 export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -113,6 +111,6 @@ export function buildOrganizationJsonLd() {
       "@type": "Organization",
       name: clubPortal.association,
     },
-    sameAs: [clubPortal.source.url],
+    sameAs: [clubPortal.source.url, clubProfiles.instagram],
   };
 }

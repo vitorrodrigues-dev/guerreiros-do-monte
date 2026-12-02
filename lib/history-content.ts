@@ -5,6 +5,8 @@ import { historyContentSchema } from "@/lib/content-schemas";
 // confirmados na revisão de conteúdo (etapa 9: 1926, 1948, 1954, 1961 e o I Campori da DSA),
 // numa lista única que intercala os Desbravadores e o clube.
 // A página de Símbolos grafa "Berg" e "Bergh": a escolha é "Bergh", sempre.
+// Fonte dos marcos de 1926 a 1984: página "Origem histórica" dos Desbravadores
+// (https://www.adventistas.org/pt/desbravadores/origem-historica/), conferida em 01/12/2026.
 //
 // Regras do CLAUDE.md:
 // - Nenhum nome de menor. Só entra nome de adulto com cargo público na igreja.

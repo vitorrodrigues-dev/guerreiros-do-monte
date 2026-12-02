@@ -29,10 +29,9 @@ export const movementScale = movementScaleSchema.parse({
 // NUNCA escrever que 120 mil já participaram: o VI Campori ainda não aconteceu, e 120 mil é
 // previsão. O schema recusa público "informado" para evento depois da data da consulta.
 //
-// [A CONFIRMAR] link da notícia da agência oficial de 25/01/2019 sobre o V Campori (está no
-//   documento do projeto no Claude, que não foi passado para o repositório).
-// [A CONFIRMAR] fonte da previsão de 120 mil para o VI Campori (link da página ou do boletim
-//   oficial do evento).
+// O número do V Campori ("quase 100 mil, somando as duas edições") vem da agência oficial em
+// espanhol. A cobertura em português do mesmo Campori, para quem quiser ler mais:
+// https://noticias.adventistas.org/pt/noticia/eventos/apos-cinco-anos-desbravadores-sul-americanos-voltam-a-lotar-arena-em-barretos/
 export const camporiFacts = camporiFactsSchema.parse({
   intervalYears: 5,
   consultedOn: "2026-12-01",
@@ -53,8 +52,8 @@ export const camporiFacts = camporiFactsSchema.parse({
         count: 100_000,
         label: "quase 100 mil pessoas, somando as duas edições",
         source: {
-          title: "Agência oficial de notícias adventista",
-          url: null,
+          title: "Noticias Adventistas (agência oficial, em espanhol): V Campori Sul-Americano",
+          url: "https://noticias.adventistas.org/es/noticia/eventos/mas-de-cuatro-mil-conquistadores-de-argentina-participaron-del-campori-sudamericano/",
           publishedOn: "2019-01-25",
           consultedOn: "2026-12-01",
         },
@@ -71,8 +70,8 @@ export const camporiFacts = camporiFactsSchema.parse({
         count: 120_000,
         label: "previsão de 120 mil pessoas",
         source: {
-          title: "Previsão oficial do VI Campori da DSA",
-          url: null,
+          title: "Notícias Adventistas: VI Campori Sul-Americano será em 2027",
+          url: "https://noticias.adventistas.org/pt/vi-campori-sul-americano-de-desbravadores-sera-em-2027/",
           consultedOn: "2026-12-01",
         },
       },

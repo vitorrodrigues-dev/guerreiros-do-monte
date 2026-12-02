@@ -1,4 +1,4 @@
-import { clubPortalSchema, meetingScheduleSchema } from "@/lib/content-schemas";
+import { clubPortalSchema, clubProfilesSchema, meetingScheduleSchema } from "@/lib/content-schemas";
 
 // Dia e horário das reuniões (CLAUDE.md: domingos, das 8h30 às 11h).
 // É o ÚNICO lugar para trocar o horário: a ficha da Home (club-facts-section.tsx), o texto
@@ -33,6 +33,11 @@ export const clubPortal = clubPortalSchema.parse({
   pathfinderRegion: 11,
   fiveStarYears: [2025],
   headcount: { members: 29, leadership: 22, total: 51 },
+});
+
+// Perfis do clube em outros sites. Instagram confirmado pelo Vitor em 02/12/2026.
+export const clubProfiles = clubProfilesSchema.parse({
+  instagram: "https://www.instagram.com/guerreirosdomontedbv/",
 });
 
 // Ano mais recente em que o clube foi 5 estrelas (o selo mostra este ano).

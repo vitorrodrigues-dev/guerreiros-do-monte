@@ -14,7 +14,8 @@ import { honorCatalogSchema } from "@/lib/content-schemas";
 // lidas de uma digitalização (são aproximadas) e ajustadas para passar no contraste.
 // Não existe área "animais": especialidades de animais ficam em Estudos da Natureza (EN).
 //
-// [A CONFIRMAR] link do Manual de Especialidades da DSA, edição 2025.
+// O manual não tem link: o PDF veio por arquivo, sem URL pública confirmada. A revisão de
+// conteúdo manda citar o título completo, sem link (por isso url: null).
 // [A CONFIRMAR] nomes de especialidades das áreas ADRA (AD), Atividades Missionárias e
 //   Comunitárias (AM), Ciência e Saúde (CS) e Estudos da Natureza (EN). Até lá, essas
 //   quatro áreas ficam sem especialidade na faixa.
@@ -23,7 +24,7 @@ import { honorCatalogSchema } from "@/lib/content-schemas";
 //   mostra nome e cor da área, sem distintivo.
 export const honorCatalog = honorCatalogSchema.parse({
   source: {
-    title: "Manual de Especialidades da Divisão Sul-Americana, edição 2025",
+    title: "Manual de Especialidades, Ministério de Desbravadores, Divisão Sul-Americana, edição 2025",
     url: null,
     consultedOn: "2026-12-01",
   },
