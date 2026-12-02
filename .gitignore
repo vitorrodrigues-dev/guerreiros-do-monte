@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# capturas de tela dos testes: mostram fotos de pessoas (o resto de design-ref/ é versionado)
+/design-ref/telas/

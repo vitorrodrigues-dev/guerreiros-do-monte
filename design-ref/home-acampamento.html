@@ -1,0 +1,285 @@
+<!-- REFERENCIA VISUAL (mockup do canvas). Nao copiar a marcacao: os estilos inline sao do editor de design. Implementar com tokens do Tailwind, componentes e Server Components. -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Home: Acampamento (desktop)</title>
+</head>
+<body>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Saira+Stencil+One&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+.gm{container-type:inline-size;width:100%;background:#0B0F0C;color:#F5F5F0;font:400 17px/1.6 'Source Sans 3',system-ui,sans-serif}
+.gm *{box-sizing:border-box}
+.gm h1,.gm h2,.gm h3,.gm .d{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;margin:0}
+.gm .s{font-family:'Saira Stencil One',sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.gm a{color:inherit}.gm p{margin:0}
+.gm .w{max-width:1180px;margin:0 auto}
+.gm .nav{display:none}
+.gm .hero{display:grid;gap:20px;padding:28px 20px 40px}
+.gm .crest{order:-1;justify-self:center}
+.gm .g3,.gm .g6{display:grid;gap:20px}
+.gm .g6{gap:44px}
+.gm .badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
+.gm .trail{display:grid;list-style:none;margin:0;padding:0}
+.gm .trail li{display:flex;gap:16px;align-items:center;padding:12px 0 12px 28px;border-left:2px dashed #4B6B53;margin-left:31px}
+.gm .dot{flex:none;margin-left:-62px}
+.gm .ficha{display:grid}
+.gm .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1.5px solid #4ADE80;color:#4ADE80}
+@container (min-width:768px){
+.gm .nav{display:flex}.gm .menu{display:none}
+.gm .hero{grid-template-columns:1.1fr .9fr;gap:40px;padding:64px 48px 120px;align-items:center}
+.gm .crest{order:0;justify-self:end}
+.gm .g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gm .g6{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px}
+.gm .badges{grid-template-columns:repeat(6,minmax(0,1fr))}
+.gm .trail{grid-template-columns:repeat(6,minmax(0,1fr))}
+.gm .trail li{display:grid;justify-items:center;text-align:center;border-left:0;border-top:2px dashed #4B6B53;margin:0;padding:0 8px;gap:10px}
+.gm .dot{margin:-33px 0 0}
+.gm .ficha{grid-template-columns:1.2fr .8fr}
+}
+@media (prefers-reduced-motion:no-preference){
+.gm .fogo{animation:fogo 2.6s ease-in-out infinite alternate}
+@keyframes fogo{0%{opacity:.8;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}100%{opacity:.85;transform:scale(1)}}
+.gm .tw{animation:tw 2.4s ease-in-out infinite alternate}.gm .tw2{animation-delay:1.2s}
+@keyframes tw{to{opacity:.12}}
+.gm .foto{transition:transform .2s ease-out}.gm .foto:hover{transform:rotate(0deg) translateY(-6px)}
+@supports (animation-timeline:view()){.gm .sobe{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes sobe{from{opacity:0;transform:translateY(28px)}}}
+}
+</style>
+
+<div class="gm">
+
+<div style="background:#14532D;font-size:13px;text-align:center;padding:6px 16px;letter-spacing:.04em">Versão de demonstração</div>
+
+<header style="border-bottom:1px solid #1f2b23">
+<div class="w" style="display:flex;align-items:center;justify-content:space-between;padding:10px 20px">
+<a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px">
+<img src="../public/brasao-960.webp" alt="" width="48" height="43" style="width:48px;height:auto">
+<span class="d" style="font-size:22px;font-weight:700;letter-spacing:.02em">Guerreiros do Monte</span>
+</a>
+<nav class="nav" aria-label="Principal" style="gap:28px;font-weight:600;align-items:center">
+<a href="#" style="text-decoration:none;color:#4ADE80">Início</a>
+<a href="#" style="text-decoration:none">Sobre</a>
+<a href="#" style="text-decoration:none">História</a>
+<a href="#" style="text-decoration:none">Galeria</a>
+<a href="#" style="text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #FACC15;border-radius:12px;color:#FACC15">Participe</a>
+</nav>
+<button class="menu" aria-label="Abrir menu" style="width:44px;height:44px;border:1px solid #4B6B53;border-radius:12px;background:transparent;color:#F5F5F0;display:flex;align-items:center;justify-content:center">
+<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
+</button>
+</div>
+</header>
+
+<section aria-labelledby="titulo-home" style="position:relative;overflow:hidden">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;width:100%;height:100%">
+<g fill="#F5F5F0">
+<circle class="tw" cx="80" cy="60" r="1.5"/><circle cx="210" cy="140" r="1" opacity=".5"/><circle class="tw tw2" cx="330" cy="40" r="1.7"/><circle cx="460" cy="110" r="1" opacity=".5"/><circle class="tw" cx="560" cy="30" r="1.3"/><circle cx="690" cy="160" r="1" opacity=".4"/><circle class="tw tw2" cx="780" cy="70" r="1.6"/><circle cx="900" cy="20" r="1" opacity=".5"/><circle class="tw" cx="1010" cy="120" r="1.4"/><circle cx="1120" cy="50" r="1" opacity=".5"/><circle class="tw tw2" cx="1240" cy="150" r="1.7"/><circle cx="1360" cy="80" r="1.1" opacity=".6"/><circle cx="150" cy="250" r="1" opacity=".4"/><circle class="tw" cx="620" cy="240" r="1.2"/><circle cx="1300" cy="260" r="1" opacity=".4"/><circle class="tw tw2" cx="40" cy="190" r="1.3"/>
+</g>
+<path fill="#0f2417" d="M0 800V470L140 400L260 450L420 330L560 420L700 300L860 410L1000 340L1160 430L1300 360L1440 420V800Z"/>
+<path fill="#12341f" d="M0 800V560L120 520L240 560L380 470L520 540L640 500L760 560L900 480L1040 550L1200 500L1320 540L1440 510V800Z"/>
+<path fill="#14532D" d="M0 800V660L150 630L300 670L460 610L620 660L760 640L920 680L1080 620L1240 670L1440 640V800Z"/>
+<g fill="#0B0F0C"><path d="M150 690L195 630L240 690Z"/><path d="M215 695L250 648L285 695Z"/><path d="M1180 690L1230 622L1280 690Z"/><path d="M1255 696L1292 646L1329 696Z"/></g>
+</svg>
+<div class="w hero" style="position:relative">
+<div>
+<p class="s" style="font-size:15px;color:#F7931E;margin-bottom:14px">Clube de Desbravadores · 10 a 15 anos</p>
+<h1 id="titulo-home" style="font-size:clamp(58px,12.5cqw,140px)">Guerreiros<br>do Monte</h1>
+<p class="d" style="margin-top:18px;font-size:clamp(28px,4.4cqw,46px);font-weight:700;color:#FACC15">Barraca, fogueira, trilha e lama.</p>
+<p style="margin-top:14px;max-width:36ch;color:#C9D1CA;font-size:clamp(17px,2cqw,20px)">Desbravador cresce em três frentes: no corpo, na mente e na fé. Em Machado Mineiro&nbsp;(MG), todo domingo.</p>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px">
+<a href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:12px;background:#FACC15;color:#000;font-weight:700;font-size:19px;text-decoration:none">Quero participar</a>
+<a href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:12px;border:2px solid #4B6B53;font-weight:600;text-decoration:none;background:rgba(11,15,12,.6)">Sou pai, mãe ou responsável</a>
+</div>
+</div>
+<div class="crest" style="position:relative;width:min(68cqw,480px)">
+<div class="fogo" aria-hidden="true" style="position:absolute;inset:-22% -18% -30%;background:radial-gradient(closest-side,rgba(247,147,30,.4),rgba(247,147,30,.1) 55%,rgba(247,147,30,0))"></div>
+<img src="../public/brasao-960.webp" alt="Brasão do Clube de Desbravadores Guerreiros do Monte" width="768" height="693" style="position:relative;display:block;width:100%;height:auto">
+</div>
+</div>
+</section>
+
+<svg aria-hidden="true" focusable="false" viewBox="0 0 1440 24" preserveAspectRatio="none" style="display:block;width:100%;height:18px;margin-bottom:-1px"><path fill="#F2EBDD" d="M0 24V14L40 8L85 15L130 6L170 12L230 4L280 13L330 9L390 16L440 5L500 11L560 7L610 15L670 4L730 12L790 8L850 16L900 6L960 13L1020 9L1080 15L1130 5L1190 12L1250 7L1310 14L1370 6L1440 11V24Z"/></svg>
+<section aria-labelledby="tripe" style="position:relative;background:#F2EBDD;color:#0B0F0C;padding:56px 20px 76px">
+<svg aria-hidden="true" focusable="false" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none"><filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .35 0"/></filter><rect width="100%" height="100%" filter="url(#grao)"/></svg>
+<div class="w" style="position:relative">
+<p class="s" style="font-size:15px;color:#14532D">O tripé do desbravador</p>
+<h2 id="tripe" style="margin-top:8px;font-size:clamp(44px,8cqw,84px)">Físico, mental<br>e espiritual</h2>
+<p style="margin-top:14px;max-width:46ch;color:#2b3a2f">Tem brincadeira e tem coisa séria. Tudo no clube trabalha as três frentes ao mesmo tempo: quem entra criança sai mais forte, mais preparado e mais firme na fé.</p>
+<div class="g3" style="margin-top:36px">
+<article class="sobe" style="background:#14532D;color:#F5F5F0;border-radius:18px;padding:26px 24px 28px;outline:2px dashed rgba(245,245,240,.45);outline-offset:-9px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<svg aria-hidden="true" focusable="false" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21L10 7l4 6 2-3 6 11Z"/><path d="M10 7V2l4 1.6L10 5"/></svg>
+<span class="s" style="font-size:28px;color:#4ADE80">01</span>
+</div>
+<h3 style="margin-top:18px;font-size:40px">Físico</h3>
+<p style="margin-top:8px;color:#C9D1CA">Trilha, acampamento, prova de campo e Ordem Unida. Corpo forte e disciplina.</p>
+</article>
+<article class="sobe" style="background:#14532D;color:#F5F5F0;border-radius:18px;padding:26px 24px 28px;outline:2px dashed rgba(245,245,240,.45);outline-offset:-9px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<svg aria-hidden="true" focusable="false" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5L13.4 13.4 8.5 15.5l2.1-4.9Z"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></svg>
+<span class="s" style="font-size:28px;color:#4ADE80">02</span>
+</div>
+<h3 style="margin-top:18px;font-size:40px">Mental</h3>
+<p style="margin-top:8px;color:#C9D1CA">Caderno de classe, especialidades, primeiros socorros, nós e orientação.</p>
+</article>
+<article class="sobe" style="background:#14532D;color:#F5F5F0;border-radius:18px;padding:26px 24px 28px;outline:2px dashed rgba(245,245,240,.45);outline-offset:-9px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<svg aria-hidden="true" focusable="false" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5c.8 3.6 5 5.6 5 10.2A5 5 0 0 1 7 12.7c0-2.2 1.2-3.6 2.4-4.6.2 1.8 1 2.8 2 3.2C11 8.6 11.2 5.2 12 2.5Z"/><path d="M5 21.5h14"/></svg>
+<span class="s" style="font-size:28px;color:#4ADE80">03</span>
+</div>
+<h3 style="margin-top:18px;font-size:40px">Espiritual</h3>
+<p style="margin-top:8px;color:#C9D1CA">Bíblia, oração, louvor na fogueira e serviço à comunidade.</p>
+</article>
+</div>
+</div>
+</section>
+<svg aria-hidden="true" focusable="false" viewBox="0 0 1440 24" preserveAspectRatio="none" style="display:block;width:100%;height:18px;margin-top:-1px;transform:scaleY(-1)"><path fill="#F2EBDD" d="M0 24V12L50 6L100 14L150 5L210 13L260 8L320 15L380 4L430 12L490 7L550 16L600 6L660 11L720 5L780 14L840 8L890 15L950 6L1010 12L1070 4L1120 13L1180 8L1240 15L1300 5L1360 12L1440 8V24Z"/></svg>
+
+<section aria-labelledby="classes" style="padding:72px 20px">
+<div class="w">
+<p class="s" style="font-size:15px;color:#F7931E">Progressão</p>
+<h2 id="classes" style="margin-top:8px;font-size:clamp(44px,8cqw,84px)">Suba de classe</h2>
+<p style="margin-top:12px;max-width:48ch;color:#C9D1CA">Cada idade tem sua classe e seu caderno de requisitos. Do primeiro acampamento até guiar os mais novos.</p>
+<ol class="trail sobe" style="margin-top:44px">
+<li><span class="s dot" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#14532D;border:2px solid #4ADE80;font-size:24px">10</span><span class="d" style="font-size:26px">Amigo</span></li>
+<li><span class="s dot" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#14532D;border:2px solid #4ADE80;font-size:24px">11</span><span class="d" style="font-size:26px">Companheiro</span></li>
+<li><span class="s dot" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#14532D;border:2px solid #4ADE80;font-size:24px">12</span><span class="d" style="font-size:26px">Pesquisador</span></li>
+<li><span class="s dot" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#14532D;border:2px solid #4ADE80;font-size:24px">13</span><span class="d" style="font-size:26px">Pioneiro</span></li>
+<li><span class="s dot" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#14532D;border:2px solid #4ADE80;font-size:24px">14</span><span class="d" style="font-size:26px">Excursionista</span></li>
+<li><span class="s dot" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#FACC15;color:#000;border:2px solid #FACC15;font-size:24px">15</span><span class="d" style="font-size:26px;color:#FACC15">Guia</span></li>
+</ol>
+<div style="margin-top:64px;padding-top:40px;border-top:1px solid #1f2b23">
+<h3 style="font-size:clamp(32px,5cqw,48px)">E as especialidades</h3>
+<p style="margin-top:8px;max-width:50ch;color:#C9D1CA">Centenas de temas pra aprender. Cada um vira um distintivo costurado na faixa.</p>
+<ul class="badges sobe" style="list-style:none;margin:32px 0 0;padding:0">
+<li style="display:grid;justify-items:center;gap:10px;text-align:center"><span style="width:88px;height:88px;border-radius:50%;background:#14532D;outline:2px dashed #FACC15;outline-offset:-7px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" focusable="false" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c0-4 4-6 7-3l4 6c3 3 7 1 7-3s-4-6-7-3l-4 6c-3 3-7 1-7-3Z"/></svg></span><span style="font-weight:600;font-size:15px;line-height:1.25">Nós e Amarras</span></li>
+<li style="display:grid;justify-items:center;gap:10px;text-align:center"><span style="width:88px;height:88px;border-radius:50%;background:#14532D;outline:2px dashed #FACC15;outline-offset:-7px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" focusable="false" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7.5v9M7.5 12h9"/></svg></span><span style="font-weight:600;font-size:15px;line-height:1.25">Primeiros Socorros</span></li>
+<li style="display:grid;justify-items:center;gap:10px;text-align:center"><span style="width:88px;height:88px;border-radius:50%;background:#14532D;outline:2px dashed #FACC15;outline-offset:-7px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" focusable="false" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L12 4l10 16Z"/><path d="M9 20l3-5 3 5"/></svg></span><span style="font-weight:600;font-size:15px;line-height:1.25">Arte de Acampar</span></li>
+<li style="display:grid;justify-items:center;gap:10px;text-align:center"><span style="width:88px;height:88px;border-radius:50%;background:#14532D;outline:2px dashed #FACC15;outline-offset:-7px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" focusable="false" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5L13.4 13.4 8.5 15.5l2.1-4.9Z"/></svg></span><span style="font-weight:600;font-size:15px;line-height:1.25">Orientação</span></li>
+<li style="display:grid;justify-items:center;gap:10px;text-align:center"><span style="width:88px;height:88px;border-radius:50%;background:#14532D;outline:2px dashed #FACC15;outline-offset:-7px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" focusable="false" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3a8.5 8.5 0 1 0 7 12.5A7 7 0 0 1 14 3Z"/><path d="M18 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z"/></svg></span><span style="font-weight:600;font-size:15px;line-height:1.25">Astronomia</span></li>
+<li style="display:grid;justify-items:center;gap:10px;text-align:center"><span style="width:88px;height:88px;border-radius:50%;background:#14532D;outline:2px dashed #FACC15;outline-offset:-7px;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" focusable="false" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F5F5F0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span style="font-weight:600;font-size:15px;line-height:1.25">Computação</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="provas" style="background:#101812;padding:72px 20px 88px;border-top:1px solid #1f2b23">
+<div class="w">
+<p class="s" style="font-size:15px;color:#F7931E">Campo de provas</p>
+<h2 id="provas" style="margin-top:8px;font-size:clamp(44px,8cqw,84px)">O que rola no clube</h2>
+<p style="margin-top:12px;max-width:46ch;color:#C9D1CA">Uma parte é zoeira, outra é coisa séria. As duas ensinam.</p>
+<div class="g6" style="margin-top:48px">
+<article class="sobe">
+<figure class="foto" style="margin:0;background:#F2EBDD;padding:10px 10px 14px;border-radius:4px;transform:rotate(-1.6deg);position:relative;box-shadow:0 12px 26px rgba(0,0,0,.5)">
+<span aria-hidden="true" style="position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(250,204,21,.6);transform:rotate(-4deg)"></span>
+<div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#1c2a20 0 12px,#17231b 12px 24px);display:flex;align-items:center;justify-content:center;padding:18px;text-align:center"><span class="s" style="font-size:13px;color:#F2EBDD;line-height:1.5">Aqui vai: o grupo montando as barracas</span></div>
+</figure>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Físico</span><span class="tag">Espiritual</span></p>
+<h3 style="margin-top:12px;font-size:34px">Acampamentos</h3>
+<p style="margin-top:4px;color:#C9D1CA">Dois, três dias de barraca, comida na fogueira e céu cheio de estrela.</p>
+</article>
+<article class="sobe">
+<figure class="foto" style="margin:0;background:#F2EBDD;padding:10px 10px 14px;border-radius:4px;transform:rotate(1.4deg);position:relative;box-shadow:0 12px 26px rgba(0,0,0,.5)">
+<span aria-hidden="true" style="position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(250,204,21,.6);transform:rotate(3deg)"></span>
+<div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#1c2a20 0 12px,#17231b 12px 24px);display:flex;align-items:center;justify-content:center;padding:18px;text-align:center"><span class="s" style="font-size:13px;color:#F2EBDD;line-height:1.5">Aqui vai: o clube no Campori regional</span></div>
+</figure>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Físico</span><span class="tag">Mental</span><span class="tag">Espiritual</span></p>
+<h3 style="margin-top:12px;font-size:34px">Campori</h3>
+<p style="margin-top:4px;color:#C9D1CA">O acampamentão: clubes de todo canto, provas que valem ponto e uma multidão de lenço no pescoço.</p>
+</article>
+<article class="sobe">
+<figure class="foto" style="margin:0;background:#F2EBDD;padding:10px 10px 14px;border-radius:4px;transform:rotate(-.8deg);position:relative;box-shadow:0 12px 26px rgba(0,0,0,.5)">
+<span aria-hidden="true" style="position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(250,204,21,.6);transform:rotate(-2deg)"></span>
+<div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#1c2a20 0 12px,#17231b 12px 24px);display:flex;align-items:center;justify-content:center;padding:18px;text-align:center"><span class="s" style="font-size:13px;color:#F2EBDD;line-height:1.5">Aqui vai: o pelotão em formação</span></div>
+</figure>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Físico</span><span class="tag">Mental</span></p>
+<h3 style="margin-top:12px;font-size:34px">Ordem Unida</h3>
+<p style="margin-top:4px;color:#C9D1CA">Comando, postura e o pelotão inteiro num passo só. Aqui é coisa séria.</p>
+</article>
+<article class="sobe">
+<figure class="foto" style="margin:0;background:#F2EBDD;padding:10px 10px 14px;border-radius:4px;transform:rotate(1.8deg);position:relative;box-shadow:0 12px 26px rgba(0,0,0,.5)">
+<span aria-hidden="true" style="position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(250,204,21,.6);transform:rotate(4deg)"></span>
+<div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#1c2a20 0 12px,#17231b 12px 24px);display:flex;align-items:center;justify-content:center;padding:18px;text-align:center"><span class="s" style="font-size:13px;color:#F2EBDD;line-height:1.5">Aqui vai: a turma na lama, numa prova</span></div>
+</figure>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Físico</span></p>
+<h3 style="margin-top:12px;font-size:34px">Provas de campo</h3>
+<p style="margin-top:4px;color:#C9D1CA">Lama, obstáculo e trabalho em equipe. Ninguém termina sozinho.</p>
+</article>
+<article class="sobe">
+<figure class="foto" style="margin:0;background:#F2EBDD;padding:10px 10px 14px;border-radius:4px;transform:rotate(-1.9deg);position:relative;box-shadow:0 12px 26px rgba(0,0,0,.5)">
+<span aria-hidden="true" style="position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(250,204,21,.6);transform:rotate(-3deg)"></span>
+<div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#1c2a20 0 12px,#17231b 12px 24px);display:flex;align-items:center;justify-content:center;padding:18px;text-align:center"><span class="s" style="font-size:13px;color:#F2EBDD;line-height:1.5">Aqui vai: uma gincana no domingo</span></div>
+</figure>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Físico</span><span class="tag">Mental</span></p>
+<h3 style="margin-top:12px;font-size:34px">Gincanas</h3>
+<p style="margin-top:4px;color:#C9D1CA">Desbravador também é zoeira: jogo, desafio por unidade e muita risada.</p>
+</article>
+<article class="sobe">
+<figure class="foto" style="margin:0;background:#F2EBDD;padding:10px 10px 14px;border-radius:4px;transform:rotate(1.1deg);position:relative;box-shadow:0 12px 26px rgba(0,0,0,.5)">
+<span aria-hidden="true" style="position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(250,204,21,.6);transform:rotate(2deg)"></span>
+<div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#1c2a20 0 12px,#17231b 12px 24px);display:flex;align-items:center;justify-content:center;padding:18px;text-align:center"><span class="s" style="font-size:13px;color:#F2EBDD;line-height:1.5">Aqui vai: a roda em volta da fogueira</span></div>
+</figure>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:6px"><span class="tag">Espiritual</span></p>
+<h3 style="margin-top:12px;font-size:34px">Fogueira</h3>
+<p style="margin-top:4px;color:#C9D1CA">A noite fecha com a turma em volta do fogo: louvor, história e uma palavra.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="ficha" style="padding:72px 20px">
+<div class="w ficha sobe" style="border:2px solid #4B6B53;border-radius:20px;overflow:hidden">
+<div style="padding:28px 24px">
+<p class="s" style="font-size:15px;color:#F7931E">Ficha do clube</p>
+<h2 id="ficha" style="margin-top:8px;font-size:clamp(40px,6cqw,64px)">Reuniões todo domingo</h2>
+<dl style="margin:24px 0 0;display:grid;gap:16px">
+<div><dt style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4ADE80">Horário</dt><dd class="d" style="margin:2px 0 0;font-size:36px">Domingos, <time>8h30</time> às <time>11h</time></dd></div>
+<div><dt style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4ADE80">Local</dt><dd style="margin:2px 0 0">Machado Mineiro, Águas Vermelhas&nbsp;(MG)<br><span style="color:#C9D1CA;font-size:15px">[A CONFIRMAR] endereço do ponto de encontro</span></dd></div>
+<div><dt style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4ADE80">Fundação</dt><dd style="margin:2px 0 0"><time datetime="2016-02-27">27 de fevereiro de 2016</time>, na Igreja Adventista do Sétimo Dia de Machado Mineiro</dd></div>
+<div><dt style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4ADE80">Associação</dt><dd style="margin:2px 0 0">Associação Mineira Leste</dd></div>
+</dl>
+</div>
+<div style="background:#14532D;display:flex;align-items:center;justify-content:center;padding:40px 24px">
+<div style="width:220px;height:220px;border-radius:50%;border:4px double #FACC15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform:rotate(-8deg);text-align:center">
+<svg role="img" aria-label="5 estrelas" viewBox="0 0 120 24" style="width:150px;height:auto" fill="#FACC15"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/><polygon transform="translate(24 0)" points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/><polygon transform="translate(48 0)" points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/><polygon transform="translate(72 0)" points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/><polygon transform="translate(96 0)" points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+<span class="s" style="font-size:26px;color:#FACC15;line-height:1.1">Clube<br>5 estrelas</span>
+</div>
+</div>
+</div>
+</section>
+
+<svg aria-hidden="true" focusable="false" viewBox="0 0 1440 120" preserveAspectRatio="none" style="display:block;width:100%;height:clamp(44px,8cqw,112px);margin-bottom:-1px">
+<path fill="#14532D" fill-opacity=".45" d="M0 120L0 70L150 90L300 40L420 74L560 22L700 70L860 30L1000 78L1160 36L1300 72L1440 50L1440 120Z"/>
+<path fill="#14532D" d="M0 120L0 92L120 74L210 86L360 48L450 66L560 36L640 52L720 6L800 46L880 30L990 62L1100 44L1220 80L1330 68L1440 90L1440 120Z"/>
+</svg>
+<section aria-labelledby="chamada" style="background:#14532D;padding:24px 20px 80px">
+<div class="w" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px">
+<div>
+<h2 id="chamada" style="font-size:clamp(48px,9cqw,96px)">Tem de 10 a 15 anos?<br><span style="color:#FACC15">Seu lugar é aqui.</span></h2>
+<p style="margin-top:16px;color:#C9D1CA">Pais e responsáveis: idade, custo, uniforme e segurança em <a href="#" style="color:#F5F5F0;text-underline-offset:4px">Participe</a>. Mora em outra cidade? <a href="#" style="color:#F5F5F0;text-underline-offset:4px">Encontre um clube</a> perto de você.</p>
+</div>
+<a href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 34px;border-radius:12px;background:#FACC15;color:#000;font-weight:700;font-size:20px;text-decoration:none">Quero participar</a>
+</div>
+</section>
+
+<footer style="border-top:1px solid #1f2b23;padding:36px 20px">
+<div class="w" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<div style="display:flex;align-items:center;gap:14px">
+<img src="../public/brasao-960.webp" alt="" width="48" height="43" style="width:48px;height:auto">
+<p style="color:#C9D1CA;font-size:15px;max-width:320px">Clube de Desbravadores Guerreiros do Monte · Machado Mineiro, Águas Vermelhas (MG)</p>
+</div>
+<nav aria-label="Rodapé" style="display:flex;flex-wrap:wrap;gap:0 22px;font-weight:600">
+<a href="#" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">Início</a>
+<a href="#" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">Sobre</a>
+<a href="#" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">História</a>
+<a href="#" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">Galeria</a>
+<a href="#" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">Participe</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
