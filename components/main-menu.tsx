@@ -72,7 +72,7 @@ export function MainMenu() {
         type="button"
         aria-expanded={isMenuOpen}
         aria-controls="menu-principal"
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        onClick={() => setIsMenuOpen((aberto) => !aberto)}
         className="ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl px-3 font-semibold hover:bg-surface md:hidden"
       >
         <svg
