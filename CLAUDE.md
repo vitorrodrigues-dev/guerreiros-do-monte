@@ -15,14 +15,14 @@
 - Contato no MVP: botão de WhatsApp (`wa.me`) com o número do Vitor, só para demonstração. O número fica em variável de ambiente (`NEXT_PUBLIC_WHATSAPP`), em `.env.local` (fora do Git) e nas env vars da Vercel. Nunca hardcoded e nunca commitado. Se aprovado, troca para o número do diretor sem mexer no código.
 - `.env.example` só com placeholders; nunca copiar de `.env.local`.
 - "Encontre um clube" aponta para clubes.adventistas.org. A página do próprio clube no portal entra como link em "Sobre".
-- O brasão próprio do clube é o elemento principal. Emblema oficial dos Desbravadores no rodapé (`public/emblema-desbravadores-256.webp`, etapa 9) e, como explicação, no diagrama e na foto da seção do emblema em `/sobre` (etapa 11, decidido pelo Vitor em 02/12/2026). Tudo sai junto se a AML não autorizar.
+- O brasão próprio do clube é o elemento principal. Emblema oficial dos Desbravadores no rodapé (`public/emblema-desbravadores-256.webp`, etapa 9) e, como explicação, no diagrama e na foto da seção do emblema em `/sobre` (etapa 11, decidido pelo Vitor em 02/12/2026). A AML autorizou o uso do emblema em 02/12/2026.
 - O site não anuncia o que o clube ainda não fez: eventos entram depois de acontecerem. O Campori de 2027 aparece só como parte do movimento, com a previsão atribuída à fonte, sem dar a entender que o clube estará lá (regra do Vitor, 02/12/2026).
 - Fase 2: formulário (Server Action + Resend + Turnstile, sem banco), Keystatic e domínio próprio.
 
 ## Modo demonstração (até a diretoria aprovar)
 - O site continua sendo uma demonstração até a diretoria aprovar, mas isso não aparece mais na tela: a faixa "Versão de demonstração" saiu na etapa 9 (revisão de conteúdo).
 - A indexação tem uma flag própria, `ALLOW_INDEXING`, lida só no build (sem o prefixo `NEXT_PUBLIC_`, não vai para o navegador). Só o valor exato `true` libera. Ausente ou qualquer outro valor: o site inteiro fica `noindex, nofollow`, o robots bloqueia tudo e o sitemap sai vazio.
-- Continua desligada até a etapa de deploy e o aval da diretoria. Com `true`, `NEXT_PUBLIC_SITE_URL` passa a ser obrigatória (o build para sem ela).
+- Ligada na Vercel a partir do deploy de 02/12/2026 (ALLOW_INDEXING=true), com a autorização da diretoria. Com `true`, `NEXT_PUBLIC_SITE_URL` passa a ser obrigatória (o build para sem ela).
 - A `/galeria` fica fora do índice mesmo com `ALLOW_INDEXING=true`.
 - `NEXT_PUBLIC_SITE_MODE` não é mais usada. Se ainda estiver definida, o build avisa.
 
@@ -55,7 +55,7 @@ Todo marco dos Desbravadores tem fonte (etapa 12): o zod exige, e a página list
 
 ## Regras inegociáveis (fotos de menores)
 - Só fotos de grupo. Nenhuma foto individual de criança ou adolescente.
-- A autorização de imagem do clube cobre o Instagram. A extensão para o site é confirmada com a diretoria na apresentação. Se não houver autorização, as fotos saem.
+- A autorização de imagem foi estendida para o site pela diretoria em 02/12/2026. As outras regras desta seção continuam valendo: só fotos de grupo, nenhum nome de menor em alt, legenda, arquivo ou metadado, e nenhuma foto de pessoas na imagem OG.
 - Fotos originais nunca vão para o repositório. Só as versões processadas pelo script, que entram no repositório (privado).
 - Nenhum nome de criança no `alt`, em legenda, em nome de arquivo ou em metadado. O `alt` descreve a cena.
 - Nada de foto de pessoas na imagem OG: só o brasão.
@@ -111,7 +111,7 @@ Todo marco dos Desbravadores tem fonte (etapa 12): o zod exige, e a página list
 ## Pendências
 - Revisão de conteúdo (etapas 9 a 14): `design-ref/revisao-conteudo.md`. Os dados de referência ficam em arquivos validados com zod (`lib/club-facts.ts`, `lib/movement-facts.ts`, `lib/pathfinder-symbols.ts`, `lib/honor-areas.ts`, `lib/impact-cases.ts`, `lib/official-pages.ts`), cada um com a fonte e a data da consulta. Etapas 9 a 14 concluídas em 02/12/2026.
 - Brasão em alta resolução: o ideal é o arquivo original de quem desenhou. Se só houver foto, vetorizar antes de usar.
-- Na apresentação à diretoria: estender a autorização de imagem para o site, decidir o número de WhatsApp oficial e saber se a AML autoriza o emblema (rodapé e `/sobre`). Junto, pedir à AML os distintivos de especialidade em arquivo digital: a faixa da Home já aceita um `badge` por especialidade (`lib/honor-areas.ts`).
+- Na apresentação à diretoria: decidir o número de WhatsApp oficial. Pedir à AML os distintivos de especialidade em arquivo digital: a faixa da Home já aceita um `badge` por especialidade (`lib/honor-areas.ts`).
 - Confirmar o que é "clube remanescente" no registro da uniformização de 2019.
 - Onde `design-ref/revisao-conteudo.md` e este arquivo divergem, vale este. Decisões do Vitor depois daquele documento (02/12/2026): o clube não tem mensalidade fixa; "5 estrelas" é explicado numa linha, com as regras do portal; a foto `grupo-rostos-pintados-2026` entrou na galeria com a autorização do responsável pela criança de colo.
 - Vida por Vidas: o site e `design-ref/revisao-conteudo.md` dizem "mais de 1 milhão e 200 mil doadores" (corrigido em 02/12/2026, etapa 14). Usar sempre o número que está na página do projeto, com a data da consulta.

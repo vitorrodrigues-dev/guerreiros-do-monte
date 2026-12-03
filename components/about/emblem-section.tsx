@@ -10,8 +10,7 @@ import { emblem } from "@/lib/pathfinder-symbols";
 // (lib/pathfinder-symbols.ts).
 //
 // O emblema oficial aparece aqui como EXPLICAÇÃO (diagrama e foto), além do rodapé. Decidido
-// pelo Vitor em 02/12/2026. [A CONFIRMAR] autorização da AML: se não vier, esta seção perde o
-// diagrama e a foto (os significados ficam, em texto), junto com o emblema do rodapé.
+// pelo Vitor em 02/12/2026. A AML autorizou o uso do emblema em 02/12/2026.
 
 // Amostras de cor ao lado do nome de cada cor, na lista: aproximações das cores da arte, só
 // enfeite (o nome da cor está escrito ao lado).

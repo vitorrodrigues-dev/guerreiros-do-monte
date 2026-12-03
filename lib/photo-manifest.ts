@@ -6,8 +6,8 @@ import { photoFileUrl } from "@/lib/photo-urls";
 // Lê public/galeria/manifest.json no build (só servidor: usa node:fs).
 //
 // - Sem o arquivo: o build passa. A /galeria mostra o estado vazio e as páginas mostram o
-//   espaço reservado no lugar das fotos. É o caminho se a autorização de imagem não vier:
-//   apagar public/galeria/ tira todas as fotos do site de uma vez.
+//   espaço reservado no lugar das fotos. Apagar public/galeria/ tira todas as fotos do site de
+//   uma vez. A diretoria estendeu a autorização de imagem para o site em 02/12/2026.
 // - Arquivo fora do formato (zod) ou citando um arquivo que não existe: o build QUEBRA.
 //   Um manifest errado nunca chega ao ar.
 //

@@ -13,11 +13,12 @@ import { privacyContentSchema } from "@/lib/content-schemas";
 // - galeria fora dos buscadores: noindex na página (app/galeria/page.tsx), Disallow das
 //   fotos em "/galeria/" (app/robots.ts) e X-Robots-Tag na página e nas fotos (vercel.json).
 //
+// Autorização de imagem: já cobria o Instagram, e a diretoria estendeu para o site em 02/12/2026.
+//
 // Fica de fora até alguém confirmar (só em comentário, nunca na tela):
 // [A CONFIRMAR] quem é o responsável pelos dados (controlador, pela LGPD) e um e-mail de contato.
 // [A CONFIRMAR] o que a hospedagem (Vercel) registra de cada acesso e por quanto tempo.
 // [A CONFIRMAR] em quanto tempo a foto sai do site depois do pedido.
-// [A CONFIRMAR] a autorização de imagem do clube cobre o site? (hoje cobre o Instagram)
 // [A CONFIRMAR] canal para pedir remoção quando o site estiver sem número de WhatsApp.
 export const privacyContent = privacyContentSchema.parse({
   intro: {

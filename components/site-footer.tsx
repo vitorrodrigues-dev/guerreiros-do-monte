@@ -15,8 +15,7 @@ const buildYear = new Date().getFullYear();
 // Arquivo: public/emblema-desbravadores-256.webp, gerado com sharp a partir do arquivo do
 // acervo (emblema-oficial-desbravadores.webp, 898 × 917), com 256px de largura, sem metadados
 // e com o fundo transparente.
-// [A CONFIRMAR] autorização da AML para o uso do emblema (sai na apresentação à diretoria).
-//   Se não vier: apagar o <Image> do emblema e o arquivo.
+// A AML autorizou o uso do emblema em 02/12/2026.
 export function SiteFooter() {
   return (
     <footer className="border-t border-border">

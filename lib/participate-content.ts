@@ -14,9 +14,10 @@ import { officialPages } from "@/lib/official-pages";
 // (design-ref/revisao-conteudo.md), e foram revistos na etapa 13. O que ainda falta fica
 // marcado em cada resposta.
 //
-// [A CONFIRMAR] O site publica foto do meu filho? O site já tem fotos de grupo, mas a
-//   autorização de imagem para o site ainda depende da diretoria. Por enquanto o tema fica
-//   só em /privacidade (só fotos de grupo, nenhum nome, pedido de remoção pelo WhatsApp).
+// [PERGUNTA LIBERADA, resposta a ser escrita pelo Vitor] O site publica foto do meu filho? O
+//   site já tem fotos de grupo, e a diretoria estendeu a autorização de imagem para o site em
+//   02/12/2026. Por enquanto o tema fica só em /privacidade (só fotos de grupo, nenhum nome,
+//   pedido de remoção pelo WhatsApp).
 // [A CONFIRMAR] Como é a inscrição? (ficha, documentos, autorização dos responsáveis)
 // [A CONFIRMAR] Endereço do ponto de encontro. Por isso o link do mapa aponta para a
 //   localidade (Machado Mineiro), não para um endereço.
@@ -131,8 +132,8 @@ export const participateContent = participateContentSchema.parse({
     // Portal de bambu num Campori, sem pessoas (fora da /galeria: pageOnly no manifest).
     // Recorte 4:3 perto do topo (mostra de 7% a 63% da altura): a bandeira e o portal ficam,
     // o gramado de baixo sai.
-    // [A CONFIRMAR] o portal mostra o emblema oficial dos Desbravadores; o CLAUDE.md
-    //   condiciona o uso do emblema à autorização da AML.
+    // O portal mostra o emblema oficial dos Desbravadores. A AML autorizou o uso do emblema em
+    // 02/12/2026.
     photo: { slug: "portal-governadorvaldares1-2024", framing: "4:3", focus: "50% 15%" },
   },
   // Só aparece quando há número de WhatsApp válido (ver app/participe/page.tsx).
